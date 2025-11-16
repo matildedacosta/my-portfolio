@@ -22,7 +22,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="h-full w-screen antialiased">{children}</body>
+      <body className="h-screen w-screen antialiased">{children}</body>
     </html>
   );
 }
