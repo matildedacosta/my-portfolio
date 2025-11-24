@@ -66,7 +66,7 @@ export function Contact() {
                   </div>
                   <div>
                     <div className="text-gray-900 mb-1">Location</div>
-                    <div className="text-gray-600">London, UK</div>
+                    <div className="text-gray-600">Lisbon, PT</div>
                     <div className="text-gray-500">Open to remote work</div>
                   </div>
                 </div>
@@ -77,7 +77,7 @@ export function Contact() {
                   </div>
                   <div>
                     <div className="text-gray-900 mb-1">Response Time</div>
-                    <div className="text-gray-600">Within 24 hours</div>
+                    <div className="text-gray-600">Within 48 hours</div>
                   </div>
                 </div>
 
@@ -96,7 +96,7 @@ export function Contact() {
             <div className="p-6 bg-linear-to-br from-ivory to-dusty-rose-light rounded-2xl">
               <h3 className="text-gray-900 mb-3">Quick Response Promise</h3>
               <p className="text-gray-600">
-                I understand that time is valuable. You can expect a thoughtful response within 24
+                I understand that time is valuable. You can expect a thoughtful response within 48
                 hours, even if it's just to schedule a proper call.
               </p>
             </div>
@@ -178,7 +178,7 @@ export function Contact() {
 
                 <button
                   type="submit"
-                  className="w-full px-6 py-4 bg-linear-to-r from-dusty-rose to-dusty-rose-dark text-white rounded-xl hover:shadow-lg hover:scale-[1.02] transition-all flex items-center justify-center gap-2"
+                  className="w-full cursor-pointer px-6 py-4 bg-linear-to-r from-dusty-rose to-dusty-rose-dark text-white rounded-xl hover:shadow-lg hover:scale-[1.02] transition-all flex items-center justify-center gap-2"
                 >
                   <span>Send Message</span>
                   <Send size={18} />
