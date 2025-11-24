@@ -36,7 +36,7 @@ export function About() {
             </div>
 
             <div className="grid grid-cols-1 gap-4 pt-4">
-              <div className="flex items-start gap-4 p-4 bg-linear-to-br from-ivory to-ivory rounded-2xl">
+              <div className="flex items-start gap-4 p-4 bg-linear-to-br from-ivory to-dusty-rose-light rounded-2xl">
                 <div className="text-warm-gold-dark mt-1">
                   <Briefcase size={24} />
                 </div>
@@ -46,8 +46,8 @@ export function About() {
                 </div>
               </div>
 
-              <div className="flex items-start gap-4 p-4 bg-linear-to-br from-blue-50 to-purple-50 rounded-2xl">
-                <div className="text-deep-navy-light mt-1">
+              <div className="flex items-start gap-4 p-4 bg-linear-to-br from-ivory to-dusty-rose-light  rounded-2xl">
+                <div className="text-deep-navy mt-1">
                   <GraduationCap size={24} />
                 </div>
                 <div>
@@ -58,8 +58,8 @@ export function About() {
                 </div>
               </div>
 
-              <div className="flex items-start gap-4 p-4 bg-linear-to-br from-pink-50 to-purple-50 rounded-2xl">
-                <div className="text-dusty-rose-dark mt-1">
+              <div className="flex items-start gap-4 p-4 bg-linear-to-br from-ivory to-dusty-rose-light rounded-2xl">
+                <div className="text-dusty-rose mt-1">
                   <Heart size={24} />
                 </div>
                 <div>

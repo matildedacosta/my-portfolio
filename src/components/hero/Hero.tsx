@@ -1,5 +1,6 @@
 'use client';
 import { Github, Linkedin, Mail } from 'lucide-react';
+import TypewriterText from '../text/TypewriterText';
 
 export function Hero() {
   const scrollToSection = (id: string) => {
@@ -12,13 +13,16 @@ export function Hero() {
   return (
     <section
       id="hero"
-      className="min-h-screen flex items-center justify-center bg-linear-to-br from-ivory to-dusty-rose-light pt-16"
+      className="min-h-screen flex items-center justify-center bg-linear-to-br from-ivory via-soft-gray to-dusty-rose-light pt-16"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         <div className="text-center space-y-8">
           <div className="space-y-4">
-            <h1 className="text-gray-900 max-w-4xl mx-auto text-2xl font-semibold">
-              Hi, my name is <span className="text-dusty-rose-dark">Matilde da Costa</span>
+            <h1 className="text-gray-900 mx-auto text-2xl font-semibold">
+              Hi, my name is{' '}
+              <span className="text-dusty-rose-dark">
+                <TypewriterText text="Matilde da Costa" loop={true} />
+              </span>
             </h1>
 
             <section id="hero-description" className="text-gray-600 text-lg">
@@ -35,12 +39,12 @@ export function Hero() {
               <div className="text-gray-900 mb-1">Specialising in</div>
               <div className="text-gray-600">React Development</div>
             </div>
-            <div className="w-px bg-gray-300"></div>
+            <div className="w-px bg-dusty-rose"></div>
             <div className="text-center">
               <div className="text-gray-900 mb-1">Also offering</div>
               <div className="text-gray-600">Webflow & Framer</div>
             </div>
-            <div className="w-px bg-gray-300"></div>
+            <div className="w-px bg-dusty-rose"></div>
             <div className="text-center">
               <div className="text-gray-900 mb-1">Plus</div>
               <div className="text-gray-600">Claude-Assisted Debugging</div>
@@ -50,13 +54,13 @@ export function Hero() {
           <div className="flex flex-wrap justify-center gap-4 pt-8">
             <button
               onClick={() => scrollToSection('contact')}
-              className="cursor-pointer px-8 py-3 bg-linear-to-r from-warm-gold to-warm-gold-light text-white rounded-full hover:shadow-lg hover:scale-105 transition-all"
+              className="cursor-pointer font-semibold px-8 py-3 bg-linear-to-r from-dusty-rose to-dusty-rose-dark text-white rounded-full hover:shadow-lg hover:scale-105 transition-all"
             >
               Let's Work Together
             </button>
             <button
               onClick={() => scrollToSection('services')}
-              className="cursor-pointer px-8 py-3 bg-white text-gray-700 rounded-full border border-soft-gray hover:border-warm-gold hover:shadow-md transition-all"
+              className="cursor-pointer px-8 py-3 bg-white text-gray-700 rounded-full border border-dusty-rose hover:border-dusty-rose-dark hover:shadow-md transition-all"
             >
               View Services
             </button>
@@ -67,7 +71,7 @@ export function Hero() {
               href="https://github.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-gray-500 hover:text-warm-gold transition-colors"
+              className="text-gray-500 hover:text-dusty-rose transition-colors"
             >
               <Github size={22} />
             </a>
@@ -75,13 +79,13 @@ export function Hero() {
               href="https://linkedin.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-gray-500 hover:text-warm-gold transition-colors"
+              className="text-gray-500 hover:text-dusty-rose transition-colors"
             >
               <Linkedin size={22} />
             </a>
             <a
-              href="mailto:matildedacosta@example.com"
-              className="text-gray-500 hover:text-warm-gold transition-colors"
+              href="mailto:matildecosta.freelancing@gmail.com"
+              className="text-gray-500 hover:text-dusty-rose transition-colors"
             >
               <Mail size={22} />
             </a>
