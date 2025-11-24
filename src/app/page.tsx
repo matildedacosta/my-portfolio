@@ -1,3 +1,5 @@
+import { About } from '@/components/about/About';
+import { Footer } from '@/components/footer/Footer';
 import Header from '@/components/header/Header';
 import { Hero } from '@/components/hero/Hero';
 
@@ -8,9 +10,10 @@ export default function Home() {
 
       <main>
         <Hero />
+        <About />
       </main>
 
-      <footer className="flex items-center justify-center p-sm">github and linkedin icons</footer>
+      <Footer />
     </>
   );
 }

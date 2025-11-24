@@ -17,7 +17,7 @@ export function Hero() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         <div className="text-center space-y-8">
           <div className="space-y-4">
-            <h1 className="text-gray-900 max-w-4xl mx-auto text-2xl">
+            <h1 className="text-gray-900 max-w-4xl mx-auto text-2xl font-semibold">
               Hi, my name is <span className="text-dusty-rose-dark">Matilde da Costa</span>
             </h1>
 
@@ -80,7 +80,7 @@ export function Hero() {
               <Linkedin size={22} />
             </a>
             <a
-              href="mailto:sarah@example.com"
+              href="mailto:matildedacosta@example.com"
               className="text-gray-500 hover:text-warm-gold transition-colors"
             >
               <Mail size={22} />

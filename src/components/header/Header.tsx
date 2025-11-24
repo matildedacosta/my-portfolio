@@ -7,7 +7,7 @@ interface SectionButton {
   id: string;
 }
 
-const SECTIONS: SectionButton[] = [
+export const NAV_SECTIONS: SectionButton[] = [
   { id: 'about', title: 'about' },
   { id: 'services', title: 'services' },
   { id: 'skills', title: 'skills' },
@@ -28,7 +28,7 @@ const Header = () => {
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 bg-white/90 backdrop-blur-lg z-50 border-b border-purple-100">
+    <header className="fixed top-0 left-0 right-0 bg-white/90 backdrop-blur-lg z-50 border-b border-ivory">
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           <div className="cursor-pointer" onClick={() => scrollToSection('hero')}>
@@ -39,12 +39,12 @@ const Header = () => {
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex space-x-8">
-            {SECTIONS.map((section) => (
+            {NAV_SECTIONS.map((section) => (
               <button
                 key={section.id}
                 id={`desktop-button-${section.id}`}
                 onClick={() => scrollToSection(section.id)}
-                className="text-gray-600 hover:text-warm-gold transition-colors cursor-pointer"
+                className="text-gray-600 hover:text-dusty-rose-dark transition-colors cursor-pointer"
               >
                 {section.title}
               </button>
@@ -63,7 +63,7 @@ const Header = () => {
         {/* Mobile Navigation */}
         {isMenuOpen && (
           <div className="md:hidden py-4 space-y-2">
-            {SECTIONS.map((section) => (
+            {NAV_SECTIONS.map((section) => (
               <button
                 key={section.id}
                 id={`mobile-button-${section.id}`}
