@@ -127,3 +127,7 @@ body {
 .animate-fade-in {
   animation: fade-in 0.05s forwards;
 }
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}

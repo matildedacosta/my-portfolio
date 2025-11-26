@@ -61,12 +61,12 @@ export default function TypewriterText({
   }, [index, isDeleting, loop, text, speed, deleteSpeed]);
 
   return (
-    <span>
-      {displayed}{' '}
+    <span className="inline-flex items-center">
+      {displayed}
       {showCursor && (
-        <div>
-          <CursorTextIcon />
-        </div>
+        <span className="inline-flex items-center animate-pulse ml-0.5">
+          <CursorTextIcon size={18} />
+        </span>
       )}
     </span>
   );

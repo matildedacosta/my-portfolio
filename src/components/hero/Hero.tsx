@@ -68,7 +68,7 @@ export function Hero() {
 
           <div className="flex justify-center gap-6 pt-6">
             <a
-              href="https://github.com"
+              href="https://github.com/matildedacosta"
               target="_blank"
               rel="noopener noreferrer"
               className="text-gray-500 hover:text-dusty-rose transition-colors"
@@ -76,7 +76,7 @@ export function Hero() {
               <Github size={22} />
             </a>
             <a
-              href="https://linkedin.com"
+              href="https://www.linkedin.com/in/matildedacosta/"
               target="_blank"
               rel="noopener noreferrer"
               className="text-gray-500 hover:text-dusty-rose transition-colors"

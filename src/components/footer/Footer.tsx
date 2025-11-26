@@ -35,7 +35,7 @@ export function Footer() {
             <h3 className="mb-4">Connect</h3>
             <div className="flex gap-4 mb-6">
               <a
-                href="https://github.com"
+                href="https://github.com/matildedacosta"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-2 bg-white/10 rounded-lg hover:bg-dusty-rose/20 transition-colors"
@@ -43,7 +43,7 @@ export function Footer() {
                 <Github size={20} />
               </a>
               <a
-                href="https://linkedin.com"
+                href="https://www.linkedin.com/in/matildedacosta/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-2 bg-white/10 rounded-lg hover:bg-dusty-rose/20 transition-colors"
@@ -51,7 +51,7 @@ export function Footer() {
                 <Linkedin size={20} />
               </a>
               <a
-                href="mailto:sarah@example.com"
+                href="mailto:matildecosta.freelancing@gmail.com"
                 className="p-2 bg-white/10 rounded-lg hover:bg-dusty-rose/20 transition-colors"
               >
                 <Mail size={20} />
