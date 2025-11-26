@@ -1,6 +1,6 @@
 'use client';
 
-import CursorTextIcon from '@/icons/CursorTextIcon';
+import { TextCursor } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
 interface Props {
@@ -65,7 +65,7 @@ export default function TypewriterText({
       {displayed}
       {showCursor && (
         <span className="inline-flex items-center animate-pulse ml-0.5">
-          <CursorTextIcon size={18} />
+          <TextCursor size={18} />
         </span>
       )}
     </span>
