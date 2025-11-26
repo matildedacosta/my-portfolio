@@ -32,7 +32,7 @@ export function Contact() {
     <section id="contact" className="py-24 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <h2 className="text-gray-900 mb-4">Let's Work Together</h2>
+          <h2 className="text-gray-900 mb-4 text-2xl font-semibold">Let's Work Together</h2>
           <p className="text-gray-600">
             Have a project in mind? I'd love to hear about it. Send me a message and let's create
             something amazing!
@@ -42,7 +42,7 @@ export function Contact() {
         <div className="grid lg:grid-cols-5 gap-12 max-w-6xl mx-auto">
           <div className="lg:col-span-2 space-y-8">
             <div>
-              <h3 className="text-gray-900 mb-6">Get in Touch</h3>
+              <h3 className="text-gray-900 mb-6 font-medium">Get in Touch</h3>
 
               <div className="space-y-6">
                 <div className="flex items-start gap-4">
@@ -50,7 +50,7 @@ export function Contact() {
                     <Mail size={20} />
                   </div>
                   <div>
-                    <div className="text-gray-900 mb-1">Email</div>
+                    <div className="text-gray-900 mb-1 font-medium">Email</div>
                     <a
                       href="mailto:sarah.chen@example.com"
                       className="text-gray-600 hover:text-dusty-rose transition-colors"
@@ -65,7 +65,7 @@ export function Contact() {
                     <MapPin size={20} />
                   </div>
                   <div>
-                    <div className="text-gray-900 mb-1">Location</div>
+                    <div className="text-gray-900 mb-1 font-medium">Location</div>
                     <div className="text-gray-600">Lisbon, PT</div>
                     <div className="text-gray-500">Open to remote work</div>
                   </div>
@@ -76,7 +76,7 @@ export function Contact() {
                     <Clock size={20} />
                   </div>
                   <div>
-                    <div className="text-gray-900 mb-1">Response Time</div>
+                    <div className="text-gray-900 mb-1 font-medium">Response Time</div>
                     <div className="text-gray-600">Within 48 hours</div>
                   </div>
                 </div>
@@ -86,7 +86,7 @@ export function Contact() {
                     <MessageSquare size={20} />
                   </div>
                   <div>
-                    <div className="text-gray-900 mb-1">Availability</div>
+                    <div className="text-gray-900 mb-1 font-medium">Availability</div>
                     <div className="text-gray-600">Currently accepting new projects</div>
                   </div>
                 </div>
@@ -94,7 +94,7 @@ export function Contact() {
             </div>
 
             <div className="p-6 bg-linear-to-br from-ivory to-dusty-rose-light rounded-2xl">
-              <h3 className="text-gray-900 mb-3">Quick Response Promise</h3>
+              <h3 className="text-gray-900 mb-3 font-medium">Quick Response Promise</h3>
               <p className="text-gray-600">
                 I understand that time is valuable. You can expect a thoughtful response within 48
                 hours, even if it's just to schedule a proper call.
