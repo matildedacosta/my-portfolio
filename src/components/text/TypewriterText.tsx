@@ -62,7 +62,12 @@ export default function TypewriterText({
 
   return (
     <span>
-      {displayed} {showCursor && <CursorTextIcon />}
+      {displayed}{' '}
+      {showCursor && (
+        <div>
+          <CursorTextIcon />
+        </div>
+      )}
     </span>
   );
 }

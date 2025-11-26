@@ -47,7 +47,7 @@ export function Hero() {
             <div className="w-px bg-dusty-rose"></div>
             <div className="text-center">
               <div className="text-gray-900 mb-1">Plus</div>
-              <div className="text-gray-600">Claude-Assisted Debugging</div>
+              <div className="text-gray-600">Technical Documentation</div>
             </div>
           </div>
 

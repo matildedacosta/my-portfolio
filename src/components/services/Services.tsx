@@ -43,7 +43,7 @@ export function Services() {
     <section id="services" className="py-24 bg-linear-to-br from-ivory via-white to-soft-gray">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <h2 className="text-gray-900 mb-4">Services I Offer</h2>
+          <h2 className="text-gray-900 mb-4 text-2xl font-semibold">Services I Offer</h2>
           <p className="text-gray-600">
             Flexible solutions tailored to your needs, from full development to specialised support
           </p>
