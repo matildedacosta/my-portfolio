@@ -1,13 +1,18 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState, useRef } from 'react';
 import { ImageWithFallback } from '../Image/ImageWithFallback';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { projects } from '@/utils/projects';
 
 export function Projects() {
   const [showLeftFade, setShowLeftFade] = useState(false);
   const [showRightFade, setShowRightFade] = useState(true);
+
+  // Drag-to-scroll state
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const [isDragging, setIsDragging] = useState(false);
+  const [startX, setStartX] = useState(0);
+  const [scrollLeft, setScrollLeft] = useState(0);
 
   const handleScroll = (e: React.UIEvent<HTMLDivElement>) => {
     const container = e.currentTarget;
@@ -21,13 +26,48 @@ export function Projects() {
     setShowRightFade(scrollLeft < maxScroll - 10);
   };
 
+  // Drag-to-scroll handlers
+  const handleMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!scrollRef.current) return;
+    setIsDragging(true);
+    setStartX(e.pageX - scrollRef.current.offsetLeft);
+    setScrollLeft(scrollRef.current.scrollLeft);
+    scrollRef.current.style.cursor = 'grabbing';
+    scrollRef.current.style.userSelect = 'none';
+  };
+
+  const handleMouseLeave = () => {
+    setIsDragging(false);
+    if (scrollRef.current) {
+      scrollRef.current.style.cursor = 'grab';
+    }
+  };
+
+  const handleMouseUp = () => {
+    setIsDragging(false);
+    if (scrollRef.current) {
+      scrollRef.current.style.cursor = 'grab';
+    }
+  };
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!isDragging || !scrollRef.current) return;
+    e.preventDefault();
+    const x = e.pageX - scrollRef.current.offsetLeft;
+    const walk = (x - startX) * 2; // Multiply for faster scroll
+    scrollRef.current.scrollLeft = scrollLeft - walk;
+  };
+
   return (
     <section id="work" className="py-24 bg-linear-to-br from-soft-gray to-ivory">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <h2 className="text-gray-900 text-2xl font-semibold mb-4">Projects</h2>
           <p className="text-gray-600">
-            What I developed or contributed to from my time at startups and early freelance work
+            A selection of <span className="font-semibold">real-world projects</span> built across
+            my work experience, showcasing my experience with{' '}
+            <span className="font-semibold">modern frontend development</span> and{' '}
+            <span className="font-semibold">UI design</span>
           </p>
         </div>
 
@@ -49,12 +89,18 @@ export function Projects() {
 
           {/* Scrollable Projects Container */}
           <div
+            ref={scrollRef}
             onScroll={handleScroll}
+            onMouseDown={handleMouseDown}
+            onMouseLeave={handleMouseLeave}
+            onMouseUp={handleMouseUp}
+            onMouseMove={handleMouseMove}
             className="flex gap-8 overflow-x-auto scrollbar-hide snap-x snap-mandatory scroll-smooth pb-4"
             style={{
               scrollbarWidth: 'none',
               msOverflowStyle: 'none',
               WebkitOverflowScrolling: 'touch',
+              cursor: 'grab',
             }}
           >
             {projects.map((project, index) => (

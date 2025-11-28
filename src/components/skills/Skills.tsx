@@ -66,8 +66,10 @@ export function Skills() {
         <div className="text-center mb-16">
           <h2 className="text-gray-900 text-2xl font-semibold mb-4">Skills & Technologies</h2>
           <p className="text-gray-600">
-            A <span className="font-semibold">versatile toolkit</span> built through hands-on
-            experience at startups and continuous learning
+            A <span className="font-semibold">versatile</span> and{' '}
+            <span className="font-semibold">modern frontend toolkit</span> shaped by hands-on work
+            in <span className="font-semibold">fast-moving startups</span> and{' '}
+            <span className="font-semibold">continuous skill growth</span>
           </p>
         </div>
 
