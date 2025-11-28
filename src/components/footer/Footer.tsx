@@ -8,7 +8,7 @@ export function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid md:grid-cols-3 gap-12 mb-12">
           <div>
-            <h3 className="mb-4">Matilde da Costa</h3>
+            <h3 className="mb-4 font-fraunces">Matilde da Costa</h3>
             <p className="text-gray-300">
               Frontend React Developer creating beautiful, functional web experiences. Available for
               freelance projects.

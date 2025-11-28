@@ -21,32 +21,38 @@ export function Hero() {
             <h1 className="text-gray-900 mx-auto text-2xl font-semibold">
               Hi, my name is{' '}
               <span className="text-dusty-rose-dark">
-                <TypewriterText text="Matilde da Costa" loop={true} />
+                <TypewriterText text="Matilde da Costa" loop={true} styles="font-fraunces" />
               </span>
             </h1>
 
             <section id="hero-description" className="text-gray-600 text-lg">
               <p>
-                Frontend React Developer with 3+ years of experience building products at startups
-                and tech companies.
+                <span className="font-semibold">Frontend React Developer</span> with{' '}
+                <span className="font-semibold">3+ years</span> of experience{' '}
+                <span className="font-semibold">building products</span> at startups and tech
+                companies.
               </p>
-              <p>Now offering freelance services to bring your digital vision to life.</p>
+              <p>
+                Now offering{' '}
+                <span className="font-semibold text-dusty-rose-dark">freelance services</span> to
+                bring your digital vision to life.
+              </p>
             </section>
           </div>
 
           <div className="flex flex-wrap justify-center gap-6 pt-4">
             <div className="text-center">
-              <div className="text-gray-900 mb-1">Specialising in</div>
+              <div className="text-gray-900 mb-1 font-medium">Specialising in</div>
               <div className="text-gray-600">React Development</div>
             </div>
             <div className="w-px bg-dusty-rose"></div>
             <div className="text-center">
-              <div className="text-gray-900 mb-1">Also offering</div>
+              <div className="text-gray-900 mb-1 font-medium">Also offering</div>
               <div className="text-gray-600">Webflow & Framer</div>
             </div>
             <div className="w-px bg-dusty-rose"></div>
             <div className="text-center">
-              <div className="text-gray-900 mb-1">Plus</div>
+              <div className="text-gray-900 mb-1 font-medium">Plus</div>
               <div className="text-gray-600">Technical Documentation</div>
             </div>
           </div>

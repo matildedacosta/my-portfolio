@@ -25,7 +25,7 @@ export function Services() {
     },
     {
       icon: <Bug size={32} />,
-      title: 'Frontend Debugging with Claude',
+      title: 'Frontend Debugging & Refactoring',
       description:
         'Expert debugging services leveraging AI to quickly identify and fix issues in your frontend codebase.',
       features: ['Bug Identification', 'Performance Issues', 'Code Review', 'Optimisation'],
@@ -34,8 +34,8 @@ export function Services() {
       icon: <FileText size={32} />,
       title: 'Documentation Services',
       description:
-        'Comprehensive, readable documentation created in collaboration with Claude to make your codebase accessible to everyone.',
-      features: ['Code Documentation', 'API Documentation', 'Setup Guides', 'Best Practices'],
+        'Comprehensive, readable documentation created in collaboration with AI tools to make your codebase accessible to everyone.',
+      features: ['Technical Documentation', 'Storybook', 'Setup Guides', 'Best Practices'],
     },
   ];
 
@@ -45,7 +45,12 @@ export function Services() {
         <div className="text-center mb-16">
           <h2 className="text-gray-900 mb-4 text-2xl font-semibold">Services I Offer</h2>
           <p className="text-gray-600">
-            Flexible solutions tailored to your needs, from full development to specialised support
+            I use <span className="font-semibold">AI-powered tools</span> throughout my workflow to{' '}
+            <span className="font-semibold">accelerate research</span>,{' '}
+            <span className="font-semibold">improve quality</span>, and{' '}
+            <span className="font-semibold">deliver highly polished results</span> — always{' '}
+            <span className="font-semibold">under my full technical</span> and{' '}
+            <span className="font-semibold">creative direction</span>
           </p>
         </div>
 
@@ -59,7 +64,7 @@ export function Services() {
                 {service.icon}
               </div>
 
-              <h3 className="text-gray-900 mb-3">{service.title}</h3>
+              <h3 className="text-gray-900 mb-3 font-semibold">{service.title}</h3>
               <p className="text-gray-600 mb-6">{service.description}</p>
 
               <div className="space-y-2">

@@ -25,8 +25,8 @@ export function Projects() {
     <section id="work" className="py-24 bg-linear-to-br from-soft-gray to-ivory">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <h2 className="text-gray-900 text-3xl font-semibold mb-4">Projects</h2>
-          <p className="text-gray-600 text-lg">
+          <h2 className="text-gray-900 text-2xl font-semibold mb-4">Projects</h2>
+          <p className="text-gray-600">
             What I developed or contributed to from my time at startups and early freelance work
           </p>
         </div>
@@ -96,11 +96,6 @@ export function Projects() {
               </div>
             ))}
           </div>
-        </div>
-
-        {/* Scroll Hint */}
-        <div className="text-center mt-8">
-          <p className="text-gray-400 text-xs font-light">← Scroll to explore more projects →</p>
         </div>
       </div>
     </section>

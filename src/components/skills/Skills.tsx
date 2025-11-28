@@ -7,39 +7,56 @@ export function Skills() {
     {
       icon: <Code2 size={28} />,
       title: 'Frontend Development',
-      skills: ['React', 'TypeScript', 'JavaScript', 'HTML/CSS', 'Tailwind CSS', 'Next.js', 'Redux'],
-    },
-    {
-      icon: <Palette size={28} />,
-      title: 'Design Tools',
       skills: [
-        'Webflow',
-        'Framer',
-        'Figma',
-        'Responsive Design',
-        'UI/UX Principles',
-        'Accessibility',
+        'React',
+        'Next.js',
+        'Vite',
+        'TypeScript',
+        'JavaScript',
+        'State Management',
+        'Form validation',
+        'HTML/CSS',
+        'Data visualisation',
       ],
     },
     {
+      icon: <Palette size={28} />,
+      title: 'Web Design Tools',
+      skills: ['Webflow', 'Framer', 'Figma', 'Prototyping / UI Layouts', 'Component Libraries'],
+    },
+    {
       icon: <Sparkles size={28} />,
-      title: 'AI-Assisted Development',
-      skills: ['Claude for Debugging', 'AI Documentation', 'Code Review', 'Problem Solving'],
+      title: 'UI Development & Styling',
+      skills: ['Chakra UI', 'TailwindCSS', 'Responsive Design', 'Design-to-Code Implementation'],
     },
     {
       icon: <Wrench size={28} />,
       title: 'Tools & Workflow',
-      skills: ['Git', 'GitHub', 'VS Code', 'npm/yarn', 'Vite', 'Agile Methodologies'],
+      skills: [
+        'Git / Github / Gitlab',
+        'Storybook',
+        'npm / yarn',
+        'Agile Methodologies',
+        'AI-Assisted Development',
+        'Jira',
+        'Notion',
+      ],
     },
     {
       icon: <Zap size={28} />,
-      title: 'Web Performance',
-      skills: ['Optimisation', 'Core Web Vitals', 'SEO Basics', 'Cross-browser Testing'],
+      title: 'Testing, Quality & Architecture',
+      skills: ['Jest', 'Playwright', 'Frontend Architecture', 'Unit Testing', 'Error Monitoring'],
     },
     {
       icon: <Users size={28} />,
       title: 'Soft Skills',
-      skills: ['Client Communication', 'Team Collaboration', 'Documentation', 'Time Management'],
+      skills: [
+        'Clear Communication',
+        'Documentation',
+        'Collaboration',
+        'Time Management',
+        'Diligence',
+      ],
     },
   ];
 
@@ -49,8 +66,8 @@ export function Skills() {
         <div className="text-center mb-16">
           <h2 className="text-gray-900 text-2xl font-semibold mb-4">Skills & Technologies</h2>
           <p className="text-gray-600">
-            A versatile toolkit built through hands-on experience at startups and continuous
-            learning
+            A <span className="font-semibold">versatile toolkit</span> built through hands-on
+            experience at startups and continuous learning
           </p>
         </div>
 
@@ -61,7 +78,7 @@ export function Skills() {
               className="bg-linear-to-br from-ivory to-white p-6 rounded-2xl border border-gray-200 hover:border-dusty-rose hover:shadow-lg transition-all"
             >
               <div className="text-dusty-rose mb-4">{category.icon}</div>
-              <h3 className="text-gray-900 mb-4">{category.title}</h3>
+              <h3 className="text-gray-900 mb-4 font-semibold">{category.title}</h3>
               <div className="flex flex-wrap gap-2">
                 {category.skills.map((skill, skillIndex) => (
                   <span

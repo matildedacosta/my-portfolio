@@ -13,7 +13,6 @@ export const NAV_SECTIONS: SectionButton[] = [
   { id: 'skills', title: 'skills' },
   { id: 'work', title: 'work' },
   { id: 'references', title: 'references' },
-  { id: 'contact', title: 'contact' },
 ];
 
 const Header = () => {
@@ -49,6 +48,13 @@ const Header = () => {
                 {section.title}
               </button>
             ))}
+            <button
+              id={`mobile-button-contact`}
+              onClick={() => scrollToSection('contact')}
+              className="block w-full text-left px-4 py-2 text-ivory cursor-pointer bg-dusty-rose border border-ivory hover:bg-ivory hover:border hover:border-dusty-rose hover:text-dusty-rose-dark rounded-lg transition-colors"
+            >
+              let's work together!
+            </button>
           </div>
 
           {/* Mobile Menu Button */}
@@ -73,6 +79,13 @@ const Header = () => {
                 {section.title}
               </button>
             ))}
+            <button
+              id={`mobile-button-contact`}
+              onClick={() => scrollToSection('contact')}
+              className="block w-full text-left px-4 py-2 text-ivory cursor-pointer bg-dusty-rose border border-ivory hover:bg-ivory hover:border hover:border-dusty-rose hover:text-dusty-rose-dark rounded-lg transition-colors"
+            >
+              let's work together!
+            </button>
           </div>
         )}
       </nav>

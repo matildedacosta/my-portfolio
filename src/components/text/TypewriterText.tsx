@@ -8,13 +8,15 @@ interface Props {
   loop?: boolean; // enables looping
   speed?: number; // typing speed (optional)
   deleteSpeed?: number; // deleting speed (optional)
+  styles?: string;
 }
 
 export default function TypewriterText({
   text,
   loop = false,
-  speed = 90,
-  deleteSpeed = 70,
+  speed = 140,
+  deleteSpeed = 100,
+  styles,
 }: Props) {
   const [index, setIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
@@ -61,7 +63,7 @@ export default function TypewriterText({
   }, [index, isDeleting, loop, text, speed, deleteSpeed]);
 
   return (
-    <span className="inline-flex items-center">
+    <span className={`inline-flex items-center ${styles}`}>
       {displayed}
       {showCursor && (
         <span className="inline-flex items-center animate-pulse ml-0.5">
