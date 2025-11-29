@@ -18,14 +18,14 @@ export function Hero() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         <div className="text-center space-y-8">
           <div className="space-y-4">
-            <h1 className="text-gray-900 mx-auto text-2xl font-semibold">
+            <h1 className="text-gray-900 mx-auto text-xl md:text-2xl lg:text-5xl font-semibold">
               Hi, my name is{' '}
               <span className="text-dusty-rose-dark">
                 <TypewriterText text="Matilde da Costa" loop={true} styles="font-fraunces" />
               </span>
             </h1>
 
-            <section id="hero-description" className="text-gray-600 text-lg">
+            <section id="hero-description" className="text-gray-600 text-sm md:text-md lg:text-xl">
               <p>
                 <span className="font-semibold">Frontend React Developer</span> with{' '}
                 <span className="font-semibold">3+ years</span> of experience{' '}
@@ -42,18 +42,26 @@ export function Hero() {
 
           <div className="flex flex-wrap justify-center gap-6 pt-4">
             <div className="text-center">
-              <div className="text-gray-900 mb-1 font-medium">Specialising in</div>
-              <div className="text-gray-600">React Development</div>
+              <div className="text-gray-900 text-sm md:text-lg lg:text-xl mb-1 font-medium">
+                Specialising in
+              </div>
+              <div className="text-gray-600 text-xs md:text-md lg:text-lg">React Development</div>
             </div>
             <div className="w-px bg-dusty-rose"></div>
             <div className="text-center">
-              <div className="text-gray-900 mb-1 font-medium">Also offering</div>
-              <div className="text-gray-600">Webflow & Framer</div>
+              <div className="text-gray-900 text-sm md:text-lg lg:text-xl  mb-1 font-medium">
+                Also offering
+              </div>
+              <div className="text-gray-600 text-xs md:text-md lg:text-lg">Webflow & Framer</div>
             </div>
             <div className="w-px bg-dusty-rose"></div>
             <div className="text-center">
-              <div className="text-gray-900 mb-1 font-medium">Plus</div>
-              <div className="text-gray-600">Technical Documentation</div>
+              <div className="text-gray-90 text-sm md:text-lg lg:text-xl mb-1 font-medium">
+                Plus
+              </div>
+              <div className="text-gray-600 text-xs md:text-md lg:text-lg">
+                Technical Documentation
+              </div>
             </div>
           </div>
 

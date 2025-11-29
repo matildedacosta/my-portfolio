@@ -79,12 +79,12 @@ export function About() {
             </div>
           </div>
 
-          <div className="relative">
+          <div className="relative h-full w-full">
             <div className="absolute inset-0 bg-linear-to-br from-dusty-rose-light to-dusty-rose rounded-3xl transform rotate-3"></div>
-            <div className="relative aspect-square rounded-3xl overflow-hidden bg-gray-200">
+            <div className="relative h-full w-full aspect-square rounded-3xl overflow-hidden bg-gray-200">
               <ImageWithFallback
-                src="/stock-image.jpg"
-                alt="computer-image"
+                src="/matilde-da-costa.jpeg"
+                alt="portrait-image"
                 className="w-full h-full object-cover"
               />
             </div>

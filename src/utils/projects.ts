@@ -1,3 +1,4 @@
+// TODO: Create an interface for the projects and add url to each object. Add click on the company to lead to the url
 export const projects = [
   {
     title: 'Rent-a-car Platform',
