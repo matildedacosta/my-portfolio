@@ -1,65 +1,108 @@
-// TODO: Create an interface for the projects and add url to each object. Add click on the company to lead to the url
-export const projects = [
+// Project interface
+export interface Project {
+  title: string;
+  company: string;
+  description: string;
+  image: string;
+  tech: string[];
+  type: 'Company Project' | 'Personal Project';
+  url: string;
+}
+
+// Projects data with interface
+export const projects: Project[] = [
   {
     title: 'Rent-a-car Platform',
     company: 'Rummo',
     description:
-      'Led frontend development for an admin dashboard managing 10K+ products. Built with React, TypeScript, and integrated real-time analytics.',
+      'Integrated into a long-running project, where I modernised legacy code, resolved complex technical issues, and built new features within a dense and highly interdependent codebase.',
     image: '/rummo.png',
-    tech: ['React', 'TypeScript', 'Jest', 'Firebase', 'Chakra UI', 'Legacy code', 'Responsive'],
+    tech: ['React', 'TypeScript', 'Jest', 'Legacy code', 'Responsive', 'Notion'],
     type: 'Company Project',
+    url: 'https://example.com',
   },
   {
     title: 'Factory backoffice platforms',
     company: 'Procimo',
     description:
-      'Designed and built a high-converting landing page in Webflow with custom animations and fully responsive design.',
-    image:
-      'https://images.unsplash.com/photo-1669062897193-f8a4215c2033?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjB3ZWIlMjBkZXNpZ258ZW58MXx8fHwxNzYzODMzNjY3fDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral',
-    tech: ['React', 'Chakra UI', 'Client Communication', 'yup', 'Copy translation'],
-    type: 'Freelance Work',
+      'Developed multiple back-office frontend platforms for a factory environment, collaborated with the client and team lead to scope and specify a complex third-party door-tracking feature, and contributed to a real-time system for monitoring machine positioning and movement.',
+    image: '/factory.jpg',
+    tech: ['React', 'Chakra UI', 'Client Communication', 'Copy translation', 'Firebase', 'Jira'],
+    type: 'Company Project',
+    url: 'https://www.procimo.com/',
   },
   {
     title: 'Component Library for Modern Backoffice',
     company: 'Procimo',
     description:
-      'Developed key features for a social platform including real-time messaging, notifications, and content feed with infinite scroll.',
-    image: '/procimo-logo.png',
-    tech: ['React', 'Chakra UI', 'CSS', 'Storybook', 'Atomic Design', 'Design x Dev Collaboration'],
+      'Partnered with the product design team to convert a Figma design system into a production-ready component library, structuring the system with Atomic Design, TypeScript, and clean code best practices, and presenting it through a custom Storybook setup.',
+    image: '/atomic.jpg',
+    tech: ['React', 'Chakra UI', 'Storybook', 'Atomic Design', 'Design x Dev Collaboration'],
     type: 'Company Project',
+    url: 'https://www.procimo.com/',
   },
   {
     title: 'Environmental Project',
     company: 'Procimo',
     description:
-      'Developed key features for a social platform including real-time messaging, notifications, and content feed with infinite scroll.',
-    image:
-      'https://images.unsplash.com/photo-1611643704520-1631342983e4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtaW5pbWFsaXN0JTIwd2Vic2l0ZXxlbnwxfHx8fDE3NjM4NDU5Mjl8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral',
+      'Led frontend development, collaborating closely with backend, product, and design to scope and specify the technical approach. Implemented complex UI flows and data visualizations using Google Charts and Chakra UI, supported by a custom frontend architecture I researched, documented, and introduced to the team.',
+    image: '/nature.jpg',
     tech: ['React', 'Chakra UI', 'Design System', 'Frontend Architecture', 'API Integration'],
     type: 'Company Project',
+    url: 'https://www.procimo.com/',
   },
   {
-    title: 'Mobile App',
+    title: 'Fintech Mobile App',
     company: 'Rauva',
     description:
-      'Developed key features for a social platform including real-time messaging, notifications, and content feed with infinite scroll.',
+      'Developed new features for a React Native mobile application, implementing platform-consistent UI for iOS and Android. Deployed feature releases to the Apple App Store and Google Play Store, and presented development demos across the company.',
     image: '/rauva-app.png',
-    tech: ['React', 'Chakra UI', 'Design System', 'Frontend Architecture', 'API Integration'],
+    tech: [
+      'ReactNative',
+      'StyleSheet',
+      'MobX',
+      'Form validation',
+      'Product x Dev Collaboration',
+      'Agile Methodologies',
+    ],
     type: 'Company Project',
+    url: 'https://apps.apple.com/pt/app/rauva-plataforma-empresarial/id6444049084',
   },
   {
-    title: 'Backoffice',
+    title: 'Fintech CRM Platform',
     company: 'Rauva',
     description:
-      'Developed key features for a social platform including real-time messaging, notifications, and content feed with infinite scroll.',
+      "Kickstarted the development of a fintech CRM system, implementing a structured frontend architecture using separation of concerns, Atomic Design, clean code practices, and a Facade pattern for API orchestration and error management. Worked closely with the product owner and backend engineer throughout the product's development.",
     image: '/rauva-site.png',
-    tech: ['React', 'Chakra UI', 'Design System', 'Frontend Architecture', 'API Integration'],
+    tech: [
+      'Next.js',
+      'TailwindCSS',
+      'State Management',
+      'Error Handling Architecture',
+      'API Integration',
+      'Playwright',
+    ],
     type: 'Company Project',
+    url: 'https://get.rauva.com/home/',
+  },
+  {
+    title: 'Personal & Professional Growth Platform',
+    company: 'TiJUBU',
+    description:
+      'Collaborated with the Product Manager, CEO, and backend engineer to ship complex features at a rapid pace, including data-driven dashboards and analytic components. Leveraged AI tools for planning and iterative implementation while retaining full control over architecture, logic, and verification. Designed engineering-oriented Figma mockups with precise layout systems, spacing rules, and component structure to support a clean and scalable frontend build.',
+    image: '/tijubu-photo.png',
+    tech: ['Vite', 'CSS', 'D3', 'Fast-paced', 'Framer', 'Figma'],
+    type: 'Company Project',
+    url: 'https://tijubu.com/',
+  },
+  {
+    title: 'The Lullaby Cat',
+    company: 'Personal project',
+    description:
+      'Built a full Canvas browser game in one week, including concept ideation, low-fidelity mockups, execution planning, and implementation of rendering logic, mechanics, and UI styling. Deployed the project using GitHub for hosting.',
+    image: '/lullaby-cat.jpg',
+    tech: ['Javascript', 'HTML5', 'CSS', 'canvas'],
+    type: 'Personal Project',
+    url: 'https://matildedacosta.github.io/The-Lullaby-Cat-Game/',
   },
 ];
-
-// ADD FRONTEND ARCHITECTURE PLANNING AND DOCUMENTATION IN PROCIMO
-// ADD ERROR HANDLING RESEARCH, PLANNING AND DOCUMENTATION IN RAUVA
-// ADD RAUVA MOBILE APP
-// ADD RAUVA BACKOFFICE PLATFORM
-// ADD TIJUBU PLATFORM AND BACKOFFICE

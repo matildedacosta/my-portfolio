@@ -9,6 +9,7 @@ interface Props {
   speed?: number; // typing speed (optional)
   deleteSpeed?: number; // deleting speed (optional)
   styles?: string;
+  showCursor?: boolean;
 }
 
 export default function TypewriterText({
@@ -17,11 +18,11 @@ export default function TypewriterText({
   speed = 140,
   deleteSpeed = 100,
   styles,
+  showCursor = true,
 }: Props) {
   const [index, setIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
   const [displayed, setDisplayed] = useState('');
-  const [showCursor, setShowCursor] = useState(true);
 
   useEffect(() => {
     if (!loop) {

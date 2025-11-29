@@ -62,7 +62,9 @@ export function Projects() {
     <section id="work" className="py-24 bg-linear-to-br from-soft-gray to-ivory">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <h2 className="text-gray-900 text-2xl font-semibold mb-4">Projects</h2>
+          <h2 className="text-gray-900 text-lg md:text-xl lg:text-2xl font-semibold mb-4">
+            Projects
+          </h2>
           <p className="text-gray-600">
             A selection of <span className="font-semibold">real-world projects</span> built across
             my work experience, showcasing my experience with{' '}
@@ -122,10 +124,24 @@ export function Projects() {
                     </div>
                   </div>
 
-                  <div className="p-6">
-                    <div className="text-dusty-rose mb-2">{project.company}</div>
-                    <h3 className="text-gray-900 mb-3">{project.title}</h3>
-                    <p className="text-gray-600 mb-4">{project.description}</p>
+                  <div
+                    id="project-information-container"
+                    className="p-6 flex flex-col justify-between"
+                  >
+                    <div id="project-text-info">
+                      <div className="text-dusty-rose mb-2 font-semibold hover:underline cursor-pointer">
+                        <a href={project.url} target="_blank">
+                          {project.company}
+                        </a>
+                      </div>
+                      <h3 className="text-gray-900 mb-3 font-medium">{project.title}</h3>
+                      <div className="relative mb-4">
+                        <p className="text-gray-600 h-32 max-h-32 overflow-y-auto scrollbar-hide pb-sm">
+                          {project.description}
+                        </p>
+                        <div className="absolute bottom-0 left-0 right-0 h-8 bg-linear-to-t from-ivory to-transparent pointer-events-none" />
+                      </div>
+                    </div>
 
                     <div className="flex flex-wrap gap-2">
                       {project.tech.map((tech, techIndex) => (
@@ -142,6 +158,12 @@ export function Projects() {
               </div>
             ))}
           </div>
+        </div>
+        <div id="disclaimer-container" className="w-full flex items-center justify-center mt-lg">
+          <span id="disclaimer" className="text-xs md:text-sm text-center text-gray-400">
+            Screenshots from the live product - all rights belong to the respective company;
+            displayed here for portfolio purposes only.
+          </span>
         </div>
       </div>
     </section>

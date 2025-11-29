@@ -8,13 +8,15 @@ export function About() {
     <section id="about" className="py-24 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-14">
-          <h2 className="text-gray-900 mb-2 text-2xl font-semibold">About Me</h2>
+          <h2 className="text-gray-900 mb-2 text-lg md:text-xl lg:text-2xl font-semibold">
+            About Me
+          </h2>
         </div>
 
         <div className="grid md:grid-cols-2 gap-16 items-center">
           <div className="space-y-6">
             <div className="space-y-4">
-              <p className="text-gray-600">
+              <p className="text-gray-600 text-sm md:text-md lg:text-lg">
                 I'm a Frontend React Developer with 3+ years of experience working at innovative
                 startups and tech companies. I've helped build and improve products across different
                 stages -{' '}
@@ -24,7 +26,7 @@ export function About() {
                 </span>
                 .
               </p>
-              <p className="text-gray-600">
+              <p className="text-gray-600 text-sm md:text-md lg:text-lg">
                 Now, I'm embarking on my freelance journey to{' '}
                 <span className="font-semibold">
                   help businesses and entrepreneurs bring their digital visions to life
@@ -33,11 +35,11 @@ export function About() {
                 enabling clients to launch polished, modern sites quickly using efficient no-code
                 and low-code tools.
               </p>
-              <p className="text-gray-600">
+              <p className="text-gray-600 text-sm md:text-md lg:text-lg">
                 <span className="font-semibold">What sets me apart?</span> Clear communication and
                 thoughtful documentation. I make sure every project I work on is accompanied by
                 explanations, context, and structure tailored to the people who need to understand
-                it — whether they're developers, designers, or founders.
+                it - whether they're developers, designers, or founders.
               </p>
             </div>
             <div className="grid grid-cols-1 gap-4 pt-4">
