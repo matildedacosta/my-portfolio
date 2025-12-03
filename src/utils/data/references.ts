@@ -1,0 +1,21 @@
+export interface Reference {
+  name: string;
+  role: string;
+  company: string;
+  text: string;
+}
+
+export const references: Reference[] = [
+  {
+    name: 'Bernardo de Melo',
+    role: 'Software Engineer',
+    company: 'Riskified',
+    text: 'I had the pleasure of managing Matilde during her time as a Software Developer on our team, and I can confidently say she is one of the most professional and detail-oriented engineers I’ve worked with. (...) Her ability to balance clean design, technical depth, and practical implementation made her stand out. (...) Beyond her technical strengths, Matilde is proactive, reliable, and an excellent collaborator.',
+  },
+  {
+    name: 'Inês Tavares',
+    role: 'QA Engineer',
+    company: 'tb.lx by Daimler Truck',
+    text: "(...) She's a determined professional who brings passion to everything she does and her critical thinking drives her to question assumptions and explore alternative solutions whenever she believes something can be improved. As a QA engineer, collaborating with Matilde was always a positive experience. She is committed to delivering her work in the best possible shape and consistently shows genuine interest in feedback, even when it means redoing parts of her work. (...)",
+  },
+];

@@ -1,12 +1,6 @@
 import { Quote } from 'lucide-react';
 import { Carousel } from './Carousel';
-
-export interface Reference {
-  name: string;
-  role: string;
-  company: string;
-  text: string;
-}
+import { Reference } from '@/utils/data/references';
 
 interface ReferenceCarouselProps {
   references: Reference[];

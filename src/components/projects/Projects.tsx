@@ -2,7 +2,7 @@
 
 import { useState, useRef } from 'react';
 import { ImageWithFallback } from '../Image/ImageWithFallback';
-import { projects } from '@/utils/projects';
+import { projects } from '@/utils/data/projects';
 
 export function Projects() {
   const [showLeftFade, setShowLeftFade] = useState(false);
