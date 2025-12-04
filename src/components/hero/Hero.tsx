@@ -18,9 +18,9 @@ export function Hero() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         <div className="text-center space-y-8">
           <div className="space-y-4">
-            <h1 className="text-gray-900 mx-auto text-xl md:text-2xl lg:text-5xl font-semibold">
+            <h1 className="text-gray-900 mx-auto text-xl md:text-2xl lg:text-5xl font-semibold min-h-[1.125em]">
               Hi, my name is{' '}
-              <span className="text-dusty-rose-dark">
+              <span className="text-dusty-rose-dark inline-block min-w-0">
                 <TypewriterText text="Matilde da Costa" loop={true} styles="font-fraunces" />
               </span>
             </h1>

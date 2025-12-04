@@ -67,8 +67,8 @@ export default function TypewriterText({
     <span className={`inline-flex items-center ${styles}`}>
       {displayed}
       {showCursor && (
-        <span className="inline-flex items-center animate-pulse ml-0.5">
-          <TextCursor size={18} />
+        <span className="inline-flex items-center animate-pulse ml-1 w-[0.75em] h-[0.75em]">
+          <TextCursor className="w-full h-full" />
         </span>
       )}
     </span>
