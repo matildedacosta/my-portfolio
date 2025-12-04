@@ -15,10 +15,10 @@ export default function Error({
   }, [error]);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-linear-to-br from-ivory to-soft-gray px-4">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-ivory to-soft-gray px-4">
       <div className="max-w-md w-full text-center">
         <div className="mb-8">
-          <h1 className="text-4xl font-bold text-gray-900 mb-4">Something went wrong!</h1>
+          <h1 className="text-4xl font-bold text-deep-navy mb-4">Something went wrong!</h1>
           <p className="text-gray-600 mb-8">
             Don't worry, it's not your fault. An unexpected error occurred. Please try again or
             contact me if the problem persists.
@@ -28,7 +28,7 @@ export default function Error({
         <div className="space-y-4">
           <button
             onClick={reset}
-            className="inline-block px-8 py-4 bg-linear-to-r from-dusty-rose to-dusty-rose-dark text-white rounded-xl hover:shadow-lg hover:scale-[1.02] transition-all cursor-pointer"
+            className="inline-block px-8 py-4 bg-gradient-to-r from-dusty-rose to-dusty-rose-dark text-white rounded-xl hover:shadow-lg hover:scale-[1.02] transition-all cursor-pointer"
           >
             Try Again
           </button>
