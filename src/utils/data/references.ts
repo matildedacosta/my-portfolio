@@ -27,7 +27,7 @@ export const references: Reference[] = [
   {
     name: 'Joana Marques',
     role: 'Senior Product Manager',
-    company: 'tb.lx by Daimler Truck',
+    company: 'Rauva',
     text: 'Matilde is a very methodical and thorough FE developer, she challenges the way things work in order to maximize customer impact or internal processes.',
   },
 ];
