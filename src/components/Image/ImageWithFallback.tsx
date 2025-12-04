@@ -24,14 +24,6 @@ export function ImageWithFallback(props: React.ImgHTMLAttributes<HTMLImageElemen
       </div>
     </div>
   ) : (
-    /*  <Image
-      width={3648}
-      height={4560}
-      src={src as string}
-      alt={alt as string}
-      className={className}
-      onError={handleError}
-    /> */
     <img src={src} alt={alt} className={className} style={style} {...rest} onError={handleError} />
   );
 }

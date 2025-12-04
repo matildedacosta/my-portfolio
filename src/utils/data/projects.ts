@@ -19,7 +19,7 @@ export const projects: Project[] = [
     image: '/rummo.png',
     tech: ['React', 'TypeScript', 'Jest', 'Legacy code', 'Responsive', 'Notion'],
     type: 'Company Project',
-    url: 'https://example.com',
+    url: 'https://rummo.to/',
   },
   {
     title: 'Factory backoffice platforms',

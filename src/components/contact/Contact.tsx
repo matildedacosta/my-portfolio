@@ -1,6 +1,6 @@
 'use client';
 
-import { Mail, MapPin, Clock, Send, MessageSquare } from 'lucide-react';
+import { Mail, MapPin, Clock, Send, MessageSquare, CheckCircle, XCircle } from 'lucide-react';
 import { useState } from 'react';
 
 export function Contact() {
@@ -10,13 +10,48 @@ export function Contact() {
     service: '',
     message: '',
   });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState<{
+    type: 'success' | 'error' | null;
+    message: string;
+  }>({ type: null, message: '' });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Handle form submission (this is a mock implementation)
-    console.log('Form submitted:', formData);
-    alert("Thank you for reaching out! I'll get back to you within 48 hours.");
-    setFormData({ name: '', email: '', service: '', message: '' });
+    setIsSubmitting(true);
+    setSubmitStatus({ type: null, message: '' });
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        setSubmitStatus({
+          type: 'success',
+          message: "Thank you for reaching out! I'll get back to you within 48 hours.",
+        });
+        setFormData({ name: '', email: '', service: '', message: '' });
+      } else {
+        setSubmitStatus({
+          type: 'error',
+          message: data.error || 'Failed to send message. Please try again.',
+        });
+      }
+    } catch (error) {
+      setSubmitStatus({
+        type: 'error',
+        message: 'Network error. Please try again or email me directly.',
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleChange = (
@@ -54,7 +89,7 @@ export function Contact() {
                   <div>
                     <div className="text-gray-900 mb-1 font-medium">Email</div>
                     <a
-                      href="mailto:sarah.chen@example.com"
+                      href="mailto:matildecosta.freelancing@gmail.com"
                       className="text-gray-600 hover:text-dusty-rose transition-colors"
                     >
                       matildecosta.freelancing@gmail.com
@@ -178,11 +213,38 @@ export function Contact() {
                   />
                 </div>
 
+                {/* Success/Error Message */}
+                {submitStatus.type && (
+                  <div
+                    className={`p-4 rounded-xl flex items-start gap-3 ${
+                      submitStatus.type === 'success'
+                        ? 'bg-green-50 border border-green-200'
+                        : 'bg-red-50 border border-red-200'
+                    }`}
+                  >
+                    {submitStatus.type === 'success' ? (
+                      <CheckCircle className="text-green-600 mt-0.5 flex-shrink-0" size={20} />
+                    ) : (
+                      <XCircle className="text-red-600 mt-0.5 flex-shrink-0" size={20} />
+                    )}
+                    <p
+                      className={`text-sm ${
+                        submitStatus.type === 'success' ? 'text-green-800' : 'text-red-800'
+                      }`}
+                    >
+                      {submitStatus.message}
+                    </p>
+                  </div>
+                )}
+
                 <button
                   type="submit"
-                  className="w-full cursor-pointer px-6 py-4 bg-linear-to-r from-dusty-rose to-dusty-rose-dark text-white rounded-xl hover:shadow-lg hover:scale-[1.02] transition-all flex items-center justify-center gap-2"
+                  disabled={isSubmitting}
+                  className={`w-full px-6 py-4 bg-linear-to-r from-dusty-rose to-dusty-rose-dark text-white rounded-xl hover:shadow-lg hover:scale-[1.02] transition-all flex items-center justify-center gap-2 ${
+                    isSubmitting ? 'opacity-70 cursor-not-allowed' : 'cursor-pointer'
+                  }`}
                 >
-                  <span>Send Message</span>
+                  <span>{isSubmitting ? 'Sending...' : 'Send Message'}</span>
                   <Send size={18} />
                 </button>
               </form>
