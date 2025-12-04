@@ -43,11 +43,11 @@ export const metadata: Metadata = {
     images: ['/matilde-da-costa.jpeg'],
   },
   robots: {
-    index: true,
-    follow: true,
+    index: false, // Temporarily disabled for testing phase
+    follow: false, // Temporarily disabled for testing phase
     googleBot: {
-      index: true,
-      follow: true,
+      index: false,
+      follow: false,
       'max-video-preview': -1,
       'max-image-preview': 'large',
       'max-snippet': -1,
