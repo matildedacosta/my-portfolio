@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     siteName: 'Matilde da Costa Portfolio',
     images: [
       {
-        url: '/matilde-da-costa.jpeg',
+        url: '/matilde-da-costa.JPG',
         width: 1200,
         height: 630,
         alt: 'Matilde da Costa - Freelance Frontend Developer',
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     title: 'Matilde da Costa - Freelance Frontend Developer',
     description:
       'Freelance Frontend Developer specializing in React, Next.js, and TypeScript. Building modern, accessible web applications.',
-    images: ['/matilde-da-costa.jpeg'],
+    images: ['/matilde-da-costa.JPG'],
   },
   robots: {
     index: false, // Temporarily disabled for testing phase

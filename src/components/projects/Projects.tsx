@@ -77,14 +77,14 @@ export function Projects() {
         <div className="relative">
           {/* Left Fade Overlay */}
           <div
-            className={`absolute left-0 top-0 bottom-0 w-24 bg-linear-to-r from-gray-50 to-transparent z-10 pointer-events-none transition-opacity duration-300 ${
+            className={`absolute left-0 top-0 bottom-0 w-12 lg:w-24 bg-linear-to-r from-gray-50 to-transparent z-10 pointer-events-none transition-opacity duration-300 ${
               showLeftFade ? 'opacity-100' : 'opacity-0'
             }`}
           />
 
           {/* Right Fade Overlay */}
           <div
-            className={`absolute right-0 top-0 bottom-0 w-24 bg-linear-to-l from-gray-50 to-transparent z-10 pointer-events-none transition-opacity duration-300 ${
+            className={`absolute right-0 top-0 bottom-0 w-12 lg:w-24 bg-linear-to-l from-gray-50 to-transparent z-10 pointer-events-none transition-opacity duration-300 ${
               showRightFade ? 'opacity-100' : 'opacity-0'
             }`}
           />
@@ -110,7 +110,7 @@ export function Projects() {
                 key={index}
                 className="flex shrink-0 w-[calc(100%-2rem)] sm:w-[400px] snap-start"
               >
-                <div className="group bg-white rounded-3xl overflow-hidden border border-gray-200 hover:border-dusty-rose-light hover:shadow-xl transition-all duration-300 h-full">
+                <div className="group bg-white rounded-3xl overflow-hidden border border-gray-200 hover:border-dusty-rose-light hover:shadow-xl  transition-all duration-300 h-full">
                   <div className="aspect-video bg-soft-gray overflow-hidden relative">
                     <ImageWithFallback
                       src={project.image}

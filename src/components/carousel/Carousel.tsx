@@ -71,7 +71,7 @@ export function Carousel<T>({
             return (
               <div
                 key={index}
-                className={`flex-shrink-0 w-full transition-all duration-700 ${
+                className={`shrink-0 w-full transition-all duration-700 ${
                   isActive
                     ? 'opacity-100 scale-100'
                     : isPrev || isNext
@@ -94,7 +94,7 @@ export function Carousel<T>({
         <>
           <button
             onClick={goToPrev}
-            className="cursor-pointer absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 p-3 bg-white border-2 rounded-full transition-all shadow-lg z-10"
+            className="cursor-pointer absolute left-0 top-1/2 -translate-y-1/2 -translate-x-2 sm:-translate-x-3 md:-translate-x-4 p-2 sm:p-2.5 md:p-3 bg-white border-2 rounded-full transition-all shadow-lg z-10"
             style={{
               borderColor: 'var(--color-dusty-rose)',
               backgroundColor: 'white',
@@ -103,12 +103,15 @@ export function Carousel<T>({
             onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'white')}
             aria-label="Previous item"
           >
-            <ChevronLeft size={24} style={{ color: 'var(--color-dusty-rose)' }} />
+            <ChevronLeft
+              className="w-5 h-5 md:w-7 md:h-7"
+              style={{ color: 'var(--color-dusty-rose)' }}
+            />
           </button>
 
           <button
             onClick={goToNext}
-            className="cursor-pointer absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 p-3 bg-white border-2 rounded-full transition-all shadow-lg z-10"
+            className="cursor-pointer absolute right-0 top-1/2 -translate-y-1/2 translate-x-2 sm:translate-x-3 md:translate-x-4 p-2 sm:p-2.5 md:p-3 bg-white border-2 rounded-full transition-all shadow-lg z-10"
             style={{
               borderColor: 'var(--color-dusty-rose)',
               backgroundColor: 'white',
@@ -117,7 +120,10 @@ export function Carousel<T>({
             onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'white')}
             aria-label="Next item"
           >
-            <ChevronRight size={24} style={{ color: 'var(--color-dusty-rose)' }} />
+            <ChevronRight
+              className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7"
+              style={{ color: 'var(--color-dusty-rose)' }}
+            />
           </button>
         </>
       )}
