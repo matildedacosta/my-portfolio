@@ -1,3 +1,15 @@
+// Project categories
+export const PROJECT_CATEGORIES = [
+  'All Projects',
+  'SaaS & Web Apps',
+  'Mobile Apps',
+  'Dashboards & Analytics',
+  'Design Systems',
+  'Enterprise Tools',
+] as const;
+
+export type ProjectCategory = (typeof PROJECT_CATEGORIES)[number];
+
 // Project interface
 export interface Project {
   title: string;
@@ -5,13 +17,11 @@ export interface Project {
   description: string;
   image: string;
   tech: string[];
-  type: 'Company Project' | 'Personal Project';
+  categories: string[];
   url: string;
 }
 
 /* TODO: Add "check here" button to see the project or confidential projects */
-
-/* LANDING PAGES, BACKOFFICES, ANALYTICS & DASHBOARDS, MOBILE APP, DESIGN SYSTEM, SaaS */
 
 // Projects data with interface
 export const projects: Project[] = [
@@ -29,7 +39,7 @@ export const projects: Project[] = [
       'Product x Dev Collaboration',
       'Agile Methodologies',
     ],
-    type: 'Company Project',
+    categories: ['Mobile Apps', 'SaaS & Web Apps'],
     url: 'https://apps.apple.com/pt/app/rauva-plataforma-empresarial/id6444049084',
   },
   {
@@ -46,7 +56,7 @@ export const projects: Project[] = [
       'API Integration',
       'Playwright',
     ],
-    type: 'Company Project',
+    categories: ['SaaS & Web Apps', 'Enterprise Tools'],
     url: 'https://get.rauva.com/home/',
   },
   {
@@ -56,7 +66,7 @@ export const projects: Project[] = [
       'Collaborated with the Product Manager, CEO, and backend engineer to ship complex features at a rapid pace, including data-driven dashboards and analytic components. Leveraged AI tools for planning and iterative implementation while retaining full control over architecture, logic, and verification. Designed engineering-oriented Figma mockups with precise layout systems, spacing rules, and component structure to support a clean and scalable frontend build.',
     image: '/tijubu-photo.png',
     tech: ['Vite', 'CSS', 'D3', 'Fast-paced', 'Framer', 'Figma'],
-    type: 'Company Project',
+    categories: ['SaaS & Web Apps', 'Dashboards & Analytics'],
     url: 'https://tijubu.com/',
   },
   {
@@ -66,7 +76,7 @@ export const projects: Project[] = [
       'Led frontend development, collaborating closely with backend, product, and design to scope and specify the technical approach. Implemented complex UI flows and data visualizations using Google Charts and Chakra UI, supported by a custom frontend architecture I researched, documented, and introduced to the team.',
     image: '/nature.jpg',
     tech: ['React', 'Chakra UI', 'Design System', 'Frontend Architecture', 'API Integration'],
-    type: 'Company Project',
+    categories: ['Dashboards & Analytics', 'Enterprise Tools'],
     url: 'https://www.procimo.com/',
   },
   {
@@ -76,7 +86,7 @@ export const projects: Project[] = [
       'Partnered with the product design team to convert a Figma design system into a production-ready component library, structuring the system with Atomic Design, TypeScript, and clean code best practices, and presenting it through a custom Storybook setup.',
     image: '/atomic.jpg',
     tech: ['React', 'Chakra UI', 'Storybook', 'Atomic Design', 'Design x Dev Collaboration'],
-    type: 'Company Project',
+    categories: ['Design Systems'],
     url: 'https://www.procimo.com/',
   },
   {
@@ -86,7 +96,7 @@ export const projects: Project[] = [
       'Developed multiple back-office frontend platforms for a factory environment, collaborated with the client and team lead to scope and specify a complex third-party door-tracking feature, and contributed to a real-time system for monitoring machine positioning and movement.',
     image: '/factory.jpg',
     tech: ['React', 'Chakra UI', 'Client Communication', 'Copy translation', 'Firebase', 'Jira'],
-    type: 'Company Project',
+    categories: ['Enterprise Tools'],
     url: 'https://www.procimo.com/',
   },
   {
@@ -96,7 +106,7 @@ export const projects: Project[] = [
       'Integrated into a long-running project, where I modernised legacy code, resolved complex technical issues, and built new features within a dense and highly interdependent codebase.',
     image: '/rummo.png',
     tech: ['React', 'TypeScript', 'Jest', 'Legacy code', 'Responsive', 'Notion'],
-    type: 'Company Project',
+    categories: ['SaaS & Web Apps'],
     url: 'https://rummo.to/',
   },
   /* {

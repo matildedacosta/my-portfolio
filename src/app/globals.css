@@ -128,6 +128,29 @@ body {
   animation: fade-in 0.05s forwards;
 }
 
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 300ms ease-in-out;
+}
+
+/* Hide scrollbars globally across all browsers */
+* {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+}
+
+*::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
 }
