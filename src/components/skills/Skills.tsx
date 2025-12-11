@@ -22,7 +22,7 @@ export function Skills() {
     {
       icon: <Palette size={28} />,
       title: 'Web Design Tools',
-      skills: ['Webflow', 'Framer', 'Figma', 'Prototyping / UI Layouts', 'Component Libraries'],
+      skills: ['Webflow', 'Framer', 'Figma', 'Prototyping / UI Layouts', 'Component Libraries', 'Design System Implementation'],
     },
     {
       icon: <Sparkles size={28} />,

@@ -19,15 +19,27 @@ export const references: Reference[] = [
     text: "(...) She's a determined professional who brings passion to everything she does and her critical thinking drives her to question assumptions and explore alternative solutions whenever she believes something can be improved. As a QA engineer, collaborating with Matilde was always a positive experience. She is committed to delivering her work in the best possible shape and consistently shows genuine interest in feedback, even when it means redoing parts of her work. (...)",
   },
   {
+    name: 'Nuno Pinto',
+    role: 'Tech lead',
+    company: 'Sky Portugal',
+    text: '(...) What struck me as special was that, beyond her technical capabilities, she already possessed key soft skills early in her career that are hard to find and even harder to teach: keen attention to detail, critical thinking, and excellent communication skills. (...)',
+  },
+  {
+    name: 'Joana Viegas Louro',
+    role: 'UX/UI Designer',
+    company: 'Procimo',
+    text: '(...) She really stands out for her impeccable organization, pro-activity, and the quality of her work and documentation. She learns very quickly and is extremely dedicated and responsible. As a UX/UI Designer, I particularly appreciated her excellent execution skills and the precision with which she transforms requirements into well-structured code. (...)',
+  },
+  {
+    name: 'Joana Gomes',
+    role: 'Senior Product Manager',
+    company: 'Rauva',
+    text: 'Matilde is a very methodical and thorough FE developer, she challenges the way things work in order to maximize customer impact or internal processes.',
+  },
+  {
     name: 'Marcelo Milhomem',
     role: 'Software Developer',
     company: 'Critical Techworks',
     text: 'It was great to know that Matilde works closely. She’s very attentive, creative and dedicated. She is the person in the room who is not afraid of asking questions. She is highly organized and always delivers on what she is responsible for. She contributes thoughtfully in meetings and brings a critical perspective that adds real value to the team. ',
-  },
-  {
-    name: 'Joana Marques',
-    role: 'Senior Product Manager',
-    company: 'Rauva',
-    text: 'Matilde is a very methodical and thorough FE developer, she challenges the way things work in order to maximize customer impact or internal processes.',
   },
 ];

@@ -9,48 +9,12 @@ export interface Project {
   url: string;
 }
 
+/* TODO: Add "check here" button to see the project or confidential projects */
+
+/* LANDING PAGES, BACKOFFICES, ANALYTICS & DASHBOARDS, MOBILE APP, DESIGN SYSTEM, SaaS */
+
 // Projects data with interface
 export const projects: Project[] = [
-  {
-    title: 'Rent-a-car Platform',
-    company: 'Rummo',
-    description:
-      'Integrated into a long-running project, where I modernised legacy code, resolved complex technical issues, and built new features within a dense and highly interdependent codebase.',
-    image: '/rummo.png',
-    tech: ['React', 'TypeScript', 'Jest', 'Legacy code', 'Responsive', 'Notion'],
-    type: 'Company Project',
-    url: 'https://rummo.to/',
-  },
-  {
-    title: 'Factory backoffice platforms',
-    company: 'Procimo',
-    description:
-      'Developed multiple back-office frontend platforms for a factory environment, collaborated with the client and team lead to scope and specify a complex third-party door-tracking feature, and contributed to a real-time system for monitoring machine positioning and movement.',
-    image: '/factory.jpg',
-    tech: ['React', 'Chakra UI', 'Client Communication', 'Copy translation', 'Firebase', 'Jira'],
-    type: 'Company Project',
-    url: 'https://www.procimo.com/',
-  },
-  {
-    title: 'Component Library for Modern Backoffice',
-    company: 'Procimo',
-    description:
-      'Partnered with the product design team to convert a Figma design system into a production-ready component library, structuring the system with Atomic Design, TypeScript, and clean code best practices, and presenting it through a custom Storybook setup.',
-    image: '/atomic.jpg',
-    tech: ['React', 'Chakra UI', 'Storybook', 'Atomic Design', 'Design x Dev Collaboration'],
-    type: 'Company Project',
-    url: 'https://www.procimo.com/',
-  },
-  {
-    title: 'Environmental Project',
-    company: 'Procimo',
-    description:
-      'Led frontend development, collaborating closely with backend, product, and design to scope and specify the technical approach. Implemented complex UI flows and data visualizations using Google Charts and Chakra UI, supported by a custom frontend architecture I researched, documented, and introduced to the team.',
-    image: '/nature.jpg',
-    tech: ['React', 'Chakra UI', 'Design System', 'Frontend Architecture', 'API Integration'],
-    type: 'Company Project',
-    url: 'https://www.procimo.com/',
-  },
   {
     title: 'Fintech Mobile App',
     company: 'Rauva',
@@ -96,6 +60,46 @@ export const projects: Project[] = [
     url: 'https://tijubu.com/',
   },
   {
+    title: 'Environmental Project',
+    company: 'Procimo',
+    description:
+      'Led frontend development, collaborating closely with backend, product, and design to scope and specify the technical approach. Implemented complex UI flows and data visualizations using Google Charts and Chakra UI, supported by a custom frontend architecture I researched, documented, and introduced to the team.',
+    image: '/nature.jpg',
+    tech: ['React', 'Chakra UI', 'Design System', 'Frontend Architecture', 'API Integration'],
+    type: 'Company Project',
+    url: 'https://www.procimo.com/',
+  },
+  {
+    title: 'Component Library for Modern Backoffice',
+    company: 'Procimo',
+    description:
+      'Partnered with the product design team to convert a Figma design system into a production-ready component library, structuring the system with Atomic Design, TypeScript, and clean code best practices, and presenting it through a custom Storybook setup.',
+    image: '/atomic.jpg',
+    tech: ['React', 'Chakra UI', 'Storybook', 'Atomic Design', 'Design x Dev Collaboration'],
+    type: 'Company Project',
+    url: 'https://www.procimo.com/',
+  },
+  {
+    title: 'Factory backoffice platforms',
+    company: 'Procimo',
+    description:
+      'Developed multiple back-office frontend platforms for a factory environment, collaborated with the client and team lead to scope and specify a complex third-party door-tracking feature, and contributed to a real-time system for monitoring machine positioning and movement.',
+    image: '/factory.jpg',
+    tech: ['React', 'Chakra UI', 'Client Communication', 'Copy translation', 'Firebase', 'Jira'],
+    type: 'Company Project',
+    url: 'https://www.procimo.com/',
+  },
+  {
+    title: 'Rent-a-car Platform',
+    company: 'Rummo',
+    description:
+      'Integrated into a long-running project, where I modernised legacy code, resolved complex technical issues, and built new features within a dense and highly interdependent codebase.',
+    image: '/rummo.png',
+    tech: ['React', 'TypeScript', 'Jest', 'Legacy code', 'Responsive', 'Notion'],
+    type: 'Company Project',
+    url: 'https://rummo.to/',
+  },
+  /* {
     title: 'The Lullaby Cat',
     company: 'Personal project',
     description:
@@ -104,5 +108,5 @@ export const projects: Project[] = [
     tech: ['Javascript', 'HTML5', 'CSS', 'canvas'],
     type: 'Personal Project',
     url: 'https://matildedacosta.github.io/The-Lullaby-Cat-Game/',
-  },
+  }, */
 ];

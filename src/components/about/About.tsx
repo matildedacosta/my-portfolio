@@ -27,13 +27,13 @@ export function About() {
                 .
               </p>
               <p className="text-gray-600 text-sm md:text-md lg:text-lg">
-                Now, I'm embarking on my freelance journey to{' '}
+                I work with{' '}
                 <span className="font-semibold">
-                  help businesses and entrepreneurs bring their digital visions to life
+                  businesses and entrepreneurs to bring their digital visions to life
                 </span>
-                . I specialise in React development, and I also work with Webflow and Framer,
-                enabling clients to launch polished, modern sites quickly using efficient no-code
-                and low-code tools.
+                . Specialising in React development, I also leverage Webflow and Framer to help
+                clients launch polished, modern sites quickly through efficient no-code and
+                low-code tools.
               </p>
               <p className="text-gray-600 text-sm md:text-md lg:text-lg">
                 <span className="font-semibold">What sets me apart?</span> Clear communication and

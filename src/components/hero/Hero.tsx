@@ -25,7 +25,10 @@ export function Hero() {
               </span>
             </h1>
 
-            <section id="hero-description" className="text-gray-600 text-sm md:text-md lg:text-xl">
+            <section
+              id="hero-description"
+              className="text-gray-600 text-sm md:text-lg lg:text-xl px-xs"
+            >
               <p>
                 <span className="font-semibold">Frontend React Developer</span> with{' '}
                 <span className="font-semibold">3+ years</span> of experience{' '}
@@ -33,34 +36,32 @@ export function Hero() {
                 companies.
               </p>
               <p>
-                Now offering{' '}
+                Offering{' '}
                 <span className="font-semibold text-dusty-rose-dark">freelance services</span> to
                 bring your digital vision to life.
               </p>
             </section>
           </div>
 
-          <div className="flex flex-wrap justify-center gap-6 pt-4">
+          <div
+            id="hero-key-words-services"
+            className="flex flex-wrap justify-center gap-2 md:gap-4 lg:gap-6 pt-4"
+          >
             <div className="text-center">
-              <div className="text-gray-900 text-sm md:text-lg lg:text-xl mb-1 font-medium">
-                Specialising in
+              <div className="text-gray-600 text-sm md:text-lg lg:text-lg font-medium">
+                Custom Web Apps
               </div>
-              <div className="text-gray-600 text-xs md:text-md lg:text-lg">React Development</div>
             </div>
             <div className="w-px bg-dusty-rose"></div>
             <div className="text-center">
-              <div className="text-gray-900 text-sm md:text-lg lg:text-xl  mb-1 font-medium">
-                Also offering
+              <div className="text-gray-600 text-sm md:text-lg lg:text-lg font-medium">
+                Landing Pages & Sites
               </div>
-              <div className="text-gray-600 text-xs md:text-md lg:text-lg">Webflow & Framer</div>
             </div>
             <div className="w-px bg-dusty-rose"></div>
             <div className="text-center">
-              <div className="text-gray-90 text-sm md:text-lg lg:text-xl mb-1 font-medium">
-                Plus
-              </div>
-              <div className="text-gray-600 text-xs md:text-md lg:text-lg">
-                Technical Documentation
+              <div className="text-gray-600 text-sm md:text-lg lg:text-lg font-medium">
+                Clear Documentation
               </div>
             </div>
           </div>

@@ -189,8 +189,8 @@ export function Contact() {
                     className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-dusty-rose focus:border-transparent transition-all"
                   >
                     <option value="">Select a service</option>
-                    <option value="react">React Development</option>
-                    <option value="webflow">Webflow/Framer Site</option>
+                    <option value="react">Web Development</option>
+                    <option value="webflow">Landing Page/Site</option>{' '}
                     <option value="debugging">Frontend Debugging</option>
                     <option value="documentation">Documentation Services</option>
                     <option value="other">Other/Multiple Services</option>
