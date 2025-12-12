@@ -9,7 +9,7 @@ interface ProjectCardProps {
 
 export function ProjectCard({ project }: ProjectCardProps) {
   return (
-    <div className="group bg-white rounded-2xl overflow-hidden border border-gray-200 hover:border-dusty-rose-light hover:shadow-lg transition-all duration-300 max-w-4xl">
+    <div className="group max-w-[800px] bg-white rounded-2xl overflow-hidden border border-gray-200 hover:border-dusty-rose-light hover:shadow-lg transition-all duration-300 ">
       <div className="aspect-video bg-soft-gray overflow-hidden relative">
         <ImageWithFallback
           src={project.image}

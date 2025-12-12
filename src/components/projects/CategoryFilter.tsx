@@ -21,12 +21,12 @@ export function CategoryFilter({
             <button
               key={category}
               onClick={() => onCategoryChange(category)}
-              className={`
+              className={`cursor-pointer 
                 w-full text-left py-3 px-4 rounded-lg font-medium transition-all
                 ${
                   isActive
-                    ? 'bg-dusty-rose text-white'
-                    : 'text-gray-600 hover:bg-dusty-rose-light hover:text-dusty-rose-dark'
+                    ? 'bg-dusty-rose text-ivory'
+                    : 'text-gray-600 hover:bg-dusty-rose-light hover:text-ivory'
                 }
               `}
             >

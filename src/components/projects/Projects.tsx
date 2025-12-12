@@ -16,8 +16,8 @@ export function Projects() {
   }, [activeCategory]);
 
   return (
-    <section id="work" className="py-24 bg-linear-to-br from-soft-gray to-ivory">
-      <div className="mx-auto px-4 sm:px-6 lg:px-36">
+    <section id="work" className="py-24  bg-linear-to-br from-soft-gray to-ivory">
+      <div className="flex flex-col items-center px-4 sm:px-6 lg:px-36">
         <div className="text-center mb-16">
           <h2 className="text-gray-900 text-lg md:text-xl lg:text-2xl font-semibold mb-4">
             Projects
@@ -51,7 +51,7 @@ export function Projects() {
           </aside>
 
           {/* Projects Grid - Scrollable Container */}
-          <div className="flex-1 overflow-y-auto max-h-[600px] md:max-h-[700px] lg:max-h-[800px] pr-2">
+          <div className="flex-1 overflow-y-auto max-h-[600px] md:max-h-[700px] lg:max-h-[700px] pr-2">
             <div key={activeCategory} className="space-y-4 animate-fadeIn mx-auto">
               {filteredProjects.map((project) => (
                 <ProjectCard key={project.title} project={project} />
