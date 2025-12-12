@@ -31,7 +31,7 @@ export function Projects() {
         </div>
 
         {/* Mobile/Tablet: Top Horizontal Categories */}
-        <div className="lg:hidden mb-8">
+        <div className="lg:hidden mb-8 max-w-full">
           <CategoryFilter
             categories={PROJECT_CATEGORIES}
             activeCategory={activeCategory}
