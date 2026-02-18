@@ -94,35 +94,35 @@ export function Carousel<T>({
         <>
           <button
             onClick={goToPrev}
-            className="cursor-pointer absolute left-0 top-1/2 -translate-y-1/2 -translate-x-2 sm:-translate-x-3 md:-translate-x-4 p-2 sm:p-2.5 md:p-3 bg-white border-2 rounded-full transition-all shadow-lg z-10"
+            className="cursor-pointer absolute left-0 top-1/2 -translate-y-1/2 -translate-x-2 sm:-translate-x-3 md:-translate-x-4 p-2 sm:p-2.5 md:p-3 bg-off-white border-2 rounded-full transition-all shadow-lg z-10"
             style={{
-              borderColor: 'var(--color-dusty-rose)',
-              backgroundColor: 'white',
+              borderColor: 'var(--color-primary)',
+              backgroundColor: 'var(--color-off-white)',
             }}
-            onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = 'var(--color-ivory)')}
-            onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'white')}
+            onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = 'var(--color-background)')}
+            onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'var(--color-off-white)')}
             aria-label="Previous item"
           >
             <ChevronLeft
               className="w-5 h-5 md:w-7 md:h-7"
-              style={{ color: 'var(--color-dusty-rose)' }}
+              style={{ color: 'var(--color-primary)' }}
             />
           </button>
 
           <button
             onClick={goToNext}
-            className="cursor-pointer absolute right-0 top-1/2 -translate-y-1/2 translate-x-2 sm:translate-x-3 md:translate-x-4 p-2 sm:p-2.5 md:p-3 bg-white border-2 rounded-full transition-all shadow-lg z-10"
+            className="cursor-pointer absolute right-0 top-1/2 -translate-y-1/2 translate-x-2 sm:translate-x-3 md:translate-x-4 p-2 sm:p-2.5 md:p-3 bg-off-white border-2 rounded-full transition-all shadow-lg z-10"
             style={{
-              borderColor: 'var(--color-dusty-rose)',
-              backgroundColor: 'white',
+              borderColor: 'var(--color-primary)',
+              backgroundColor: 'var(--color-off-white)',
             }}
-            onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = 'var(--color-ivory)')}
-            onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'white')}
+            onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = 'var(--color-background)')}
+            onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'var(--color-off-white)')}
             aria-label="Next item"
           >
             <ChevronRight
               className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7"
-              style={{ color: 'var(--color-dusty-rose)' }}
+              style={{ color: 'var(--color-primary)' }}
             />
           </button>
         </>
@@ -140,17 +140,17 @@ export function Carousel<T>({
                 height: '10px',
                 background:
                   index === currentIndex
-                    ? 'linear-gradient(to right, var(--color-dusty-rose), var(--color-dusty-rose-dark))'
-                    : 'var(--color-soft-gray)',
+                    ? 'linear-gradient(to right, var(--color-primary), var(--color-primary))'
+                    : 'var(--color-surface)',
               }}
               onMouseEnter={(e) => {
                 if (index !== currentIndex) {
-                  e.currentTarget.style.background = 'var(--color-dusty-rose)';
+                  e.currentTarget.style.background = 'var(--color-primary)';
                 }
               }}
               onMouseLeave={(e) => {
                 if (index !== currentIndex) {
-                  e.currentTarget.style.background = 'var(--color-soft-gray)';
+                  e.currentTarget.style.background = 'var(--color-surface)';
                 }
               }}
               aria-label={`Go to item ${index + 1}`}

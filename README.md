@@ -2,8 +2,6 @@
 
 A modern, responsive portfolio website showcasing my work as a freelance frontend developer. Built with Next.js 16, React 19, TypeScript, and Tailwind CSS 4.
 
-**Design:** Designed by Matilde da Costa using Figma
-
 **Note:** This is a private portfolio project and is not open source.
 
 ## 🚀 Live Site
@@ -46,11 +44,13 @@ Typography uses DM Sans for body text and Fraunces for headings.
 
 1. Clone the repository
 2. Install dependencies:
+
 ```bash
 npm install
 ```
 
 3. Create a `.env.local` file with the following variables:
+
 ```env
 RESEND_API_KEY=your_resend_api_key
 NEXT_PUBLIC_CONTACT_EMAIL=your_email@example.com
@@ -60,6 +60,7 @@ NEXT_PUBLIC_LINKEDIN_URL=https://linkedin.com/in/yourusername
 ```
 
 4. Run the development server:
+
 ```bash
 npm run dev
 ```
@@ -121,10 +122,12 @@ src/
 ## 🔒 Privacy During Testing
 
 The site is currently configured to prevent search engine indexing:
+
 - `robots.txt` set to `Disallow: /`
 - Metadata robots tags set to `noindex, nofollow`
 
 When ready to go public:
+
 1. Update `robots.txt` to `Allow: /`
 2. Update robots metadata in `layout.tsx` to `index: true, follow: true`
 3. Uncomment sitemap in `robots.txt`

@@ -22,7 +22,14 @@ export function Skills() {
     {
       icon: <Palette size={28} />,
       title: 'Web Design Tools',
-      skills: ['Webflow', 'Framer', 'Figma', 'Prototyping / UI Layouts', 'Component Libraries', 'Design System Implementation'],
+      skills: [
+        'Webflow',
+        'Framer',
+        'Figma',
+        'Prototyping / UI Layouts',
+        'Component Libraries',
+        'Design System Implementation',
+      ],
     },
     {
       icon: <Sparkles size={28} />,
@@ -61,13 +68,13 @@ export function Skills() {
   ];
 
   return (
-    <section id="skills" className="py-24 bg-white">
+    <section id="skills" className="py-24 bg-off-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <h2 className="text-gray-900 text-lg md:text-xl lg:text-2xl font-semibold mb-4">
+          <h2 className="text-black text-lg md:text-xl lg:text-2xl font-semibold mb-4">
             Skills & Technologies
           </h2>
-          <p className="text-gray-600">
+          <p className="text-black">
             A <span className="font-semibold">versatile</span> and{' '}
             <span className="font-semibold">modern frontend toolkit</span> shaped by hands-on work
             in <span className="font-semibold">fast-moving startups</span> and{' '}
@@ -79,15 +86,15 @@ export function Skills() {
           {skillCategories.map((category, index) => (
             <div
               key={index}
-              className="bg-linear-to-br from-ivory to-white p-6 rounded-2xl border border-gray-200 hover:border-dusty-rose hover:shadow-lg transition-all"
+              className="bg-linear-to-br from-background to-off-white p-6 rounded-2xl border border-surface hover:border-primary hover:shadow-lg transition-all"
             >
-              <div className="text-dusty-rose mb-4">{category.icon}</div>
-              <h3 className="text-gray-900 mb-4 font-semibold">{category.title}</h3>
+              <div className="text-secondary mb-4">{category.icon}</div>
+              <h3 className="text-black mb-4 font-semibold">{category.title}</h3>
               <div className="flex flex-wrap gap-2">
                 {category.skills.map((skill, skillIndex) => (
                   <span
                     key={skillIndex}
-                    className="px-3 py-1.5 bg-white text-gray-700 rounded-full border border-gray-200"
+                    className="px-3 py-1.5 bg-off-white text-black rounded-full border border-surface"
                   >
                     {skill}
                   </span>

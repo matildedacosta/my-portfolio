@@ -27,13 +27,11 @@ const Header = () => {
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 bg-white/90 backdrop-blur-lg z-50 border-b border-ivory">
+    <header className="fixed top-0 left-0 right-0 bg-background backdrop-blur-lg z-50 border-b border-background">
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           <div className="cursor-pointer" onClick={() => scrollToSection('hero')}>
-            <span className="text-2xl text-dusty-rose-dark font-fraunces font-semibold">
-              Matilde da Costa
-            </span>
+            <span className="text-2xl text-primary font-logo font-semibold">Matilde da Costa</span>
           </div>
 
           {/* Desktop Navigation */}
@@ -43,7 +41,7 @@ const Header = () => {
                 key={section.id}
                 id={`desktop-button-${section.id}`}
                 onClick={() => scrollToSection(section.id)}
-                className="text-gray-600 hover:text-dusty-rose-dark transition-colors cursor-pointer"
+                className="text-black hover:text-primary transition-colors cursor-pointer"
               >
                 {section.title}
               </button>
@@ -51,17 +49,14 @@ const Header = () => {
             <button
               id={`mobile-button-contact`}
               onClick={() => scrollToSection('contact')}
-              className="block w-full text-left px-4 py-2 text-ivory cursor-pointer bg-dusty-rose border border-ivory hover:bg-ivory hover:border hover:border-dusty-rose hover:text-dusty-rose-dark rounded-lg transition-colors"
+              className="block w-full text-left px-4 py-2 text-off-white cursor-pointer bg-primary border border-background hover:bg-background hover:border hover:border-primary hover:text-primary rounded-lg transition-colors"
             >
               let's work together!
             </button>
           </div>
 
           {/* Mobile Menu Button */}
-          <button
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="lg:hidden p-2 text-gray-700"
-          >
+          <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="lg:hidden p-2 text-black">
             {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
@@ -74,7 +69,7 @@ const Header = () => {
                 key={section.id}
                 id={`mobile-button-${section.id}`}
                 onClick={() => scrollToSection(section.id)}
-                className="block w-full text-left px-4 py-2 text-gray-600 hover:bg-ivory hover:text-dusty-rose-dark rounded-lg transition-colors"
+                className="block w-full text-left px-4 py-2 text-black hover:bg-background hover:text-primary rounded-lg transition-colors"
               >
                 {section.title}
               </button>
@@ -82,7 +77,7 @@ const Header = () => {
             <button
               id={`mobile-button-contact`}
               onClick={() => scrollToSection('contact')}
-              className="block w-full text-left px-4 py-2 text-ivory cursor-pointer bg-dusty-rose border border-ivory hover:bg-ivory hover:border hover:border-dusty-rose hover:text-dusty-rose-dark rounded-lg transition-colors"
+              className="block w-full text-left px-4 py-2 text-off-white cursor-pointer bg-primary border border-background hover:bg-background hover:border hover:border-primary hover:text-primary rounded-lg transition-colors"
             >
               let's work together!
             </button>

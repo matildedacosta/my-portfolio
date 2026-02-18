@@ -1,34 +1,17 @@
 @import 'tailwindcss';
 
 @theme inline {
-  /* Brand Colors - Soft Rose & Navy Palette */
-  --color-dusty-rose: #d4a5a5;
-  --color-dusty-rose-light: #e5c5c5;
-  --color-dusty-rose-dark: #c08888;
-
-  --color-deep-navy: #2c3e50;
-  --color-deep-navy-light: #3d5266;
-  --color-deep-navy-dark: #1a2332;
-
-  --color-warm-gold: #d4af37;
-  --color-warm-gold-light: #e5c959;
-  --color-warm-gold-dark: #b8941f;
-
-  --color-ivory: #fffef7;
-  --color-soft-gray: #f5f5f5;
-
-  /* Semantic Colors - Used for feedback messages and interactive states */
-  --color-success: #10b981;
-  --color-success-light: #34d399;
-  --color-error: #ef4444;
-  --color-error-light: #f87171;
-  --color-warning: #f59e0b;
-  --color-warning-light: #fbbf24;
-  --color-info: #3b82f6;
-  --color-info-light: #60a5fa;
+  /* Brand Colors */
+  --color-black: #161C1A;
+  --color-off-white: #F8F8F8;
+  --color-primary: #8B3A52;
+  --color-secondary: #B07A8A;
+  --color-background: #F4F1ED;
+  --color-surface: #EBE6DF;
 
   /* Typography - Font Families */
-  --font-fraunces: 'Fraunces', serif;
+  --font-logo: 'Cabinet Grotesk', sans-serif;
+  --font-heading: 'Plus Jakarta Sans', sans-serif;
   --font-sans: 'DM Sans', sans-serif;
 
   /* Typography - Font Sizes for consistent text hierarchy */
@@ -105,11 +88,17 @@
 }
 
 body {
-  background: var(--color-ivory);
-  color: var(--color-deep-navy);
+  background: var(--color-background);
+  color: var(--color-black);
   font-family: var(--font-sans);
   font-size: var(--font-size-base);
   line-height: var(--line-height-normal);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
 }
 
 /* ANIMATIONS */

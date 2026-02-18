@@ -40,13 +40,16 @@ export function Services() {
   ];
 
   return (
-    <section id="services" className="py-24 bg-linear-to-br from-ivory via-white to-soft-gray">
+    <section
+      id="services"
+      className="py-24 bg-linear-to-br from-background via-off-white to-surface"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <h2 className="text-gray-900 mb-4 text-lg md:text-xl lg:text-2xl font-semibold">
+          <h2 className="text-black mb-4 text-lg md:text-xl lg:text-2xl font-semibold">
             Services I Offer
           </h2>
-          <p className="text-gray-600">
+          <p className="text-black">
             I use <span className="font-semibold">AI-powered tools</span> throughout my workflow to{' '}
             <span className="font-semibold">accelerate research</span>,{' '}
             <span className="font-semibold">improve quality</span>, and{' '}
@@ -60,19 +63,19 @@ export function Services() {
           {services.map((service, index) => (
             <div
               key={index}
-              className="group bg-white p-8 rounded-3xl border border-gray-100 hover:border-dusty-rose hover:shadow-xl transition-all duration-300"
+              className="group bg-off-white p-8 rounded-3xl border border-surface hover:border-primary hover:shadow-xl transition-all duration-300"
             >
-              <div className="inline-flex p-3 bg-linear-to-br from-dusty-rose-light to-dusty-rose rounded-2xl text-deep-navy mb-6 group-hover:scale-110 transition-transform">
+              <div className="inline-flex p-3 bg-primary rounded-2xl text-surface mb-6 group-hover:scale-110 transition-transform">
                 {service.icon}
               </div>
 
-              <h3 className="text-gray-900 mb-3 font-semibold">{service.title}</h3>
-              <p className="text-gray-600 mb-6">{service.description}</p>
+              <h3 className="text-black mb-3 font-semibold">{service.title}</h3>
+              <p className="text-black mb-6">{service.description}</p>
 
               <div className="space-y-2">
                 {service.features.map((feature, featureIndex) => (
-                  <div key={featureIndex} className="flex items-center gap-2 text-gray-600">
-                    <div className="w-1.5 h-1.5 bg-linear-to-r from-dusty-rose-light to-dusty-rose-dark rounded-full"></div>
+                  <div key={featureIndex} className="flex items-center gap-2 text-black">
+                    <div className="w-1.5 h-1.5 bg-linear-to-r from-secondary to-primary rounded-full"></div>
                     <span>{feature}</span>
                   </div>
                 ))}

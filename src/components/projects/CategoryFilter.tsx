@@ -25,8 +25,8 @@ export function CategoryFilter({
                 w-full text-left py-3 px-4 rounded-lg font-medium transition-all
                 ${
                   isActive
-                    ? 'bg-dusty-rose text-ivory'
-                    : 'text-gray-600 hover:bg-dusty-rose-light hover:text-ivory'
+                    ? 'bg-primary text-off-white'
+                    : 'text-black hover:bg-secondary hover:text-off-white'
                 }
               `}
             >
@@ -49,8 +49,8 @@ export function CategoryFilter({
                   shrink-0 py-2 px-4 rounded-lg font-medium transition-all whitespace-nowrap
                   ${
                     isActive
-                      ? 'bg-dusty-rose text-white'
-                      : 'bg-white text-gray-600 border border-gray-200 hover:border-dusty-rose hover:text-dusty-rose-dark'
+                      ? 'bg-primary text-off-white'
+                      : 'bg-off-white text-black border border-surface hover:border-primary hover:text-primary'
                   }
                 `}
               >

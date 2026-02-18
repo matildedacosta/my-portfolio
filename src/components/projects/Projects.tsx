@@ -16,13 +16,11 @@ export function Projects() {
   }, [activeCategory]);
 
   return (
-    <section id="work" className="py-24  bg-linear-to-br from-soft-gray to-ivory">
+    <section id="work" className="py-24">
       <div className="flex flex-col items-center px-4 sm:px-6 lg:px-36">
         <div className="text-center mb-16">
-          <h2 className="text-gray-900 text-lg md:text-xl lg:text-2xl font-semibold mb-4">
-            Projects
-          </h2>
-          <p className="text-gray-600">
+          <h2 className="text-black text-lg md:text-xl lg:text-2xl font-semibold mb-4">Projects</h2>
+          <p className="text-black">
             A selection of <span className="font-semibold">real-world projects</span> built across
             my work experience, showcasing my experience with{' '}
             <span className="font-semibold">modern frontend development</span> and{' '}
@@ -61,7 +59,7 @@ export function Projects() {
         </div>
 
         <div id="disclaimer-container" className="w-full flex items-center justify-center mt-lg">
-          <span id="disclaimer" className="text-xs md:text-sm text-center text-gray-400">
+          <span id="disclaimer" className="text-xs md:text-sm text-center text-surface">
             Screenshots from the live product - all rights belong to the respective company;
             displayed here for portfolio purposes only.
           </span>
