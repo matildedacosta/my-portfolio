@@ -1,6 +1,6 @@
 'use client';
 
-import { Code2, Palette, Wrench, Sparkles, Zap, Users } from 'lucide-react';
+import { Code2, Palette, Wrench, Sparkles, Zap, Users, Layout, ShieldCheck } from 'lucide-react';
 
 export function Skills() {
   const skillCategories = [
@@ -14,54 +14,53 @@ export function Skills() {
         'TypeScript',
         'JavaScript',
         'State Management',
-        'Form validation',
         'HTML/CSS',
         'Data visualisation',
       ],
     },
     {
       icon: <Palette size={28} />,
-      title: 'Web Design Tools',
+      title: 'Design & Prototyping',
       skills: [
         'Framer',
         'Figma',
-        'Prototyping / UI Layouts',
+        'Prototyping',
+        'UI Layouts',
         'Component Libraries',
         'Design System Implementation',
       ],
     },
     {
-      icon: <Sparkles size={28} />,
+      icon: <Layout size={28} />,
       title: 'UI Development & Styling',
-      skills: ['Chakra UI', 'TailwindCSS', 'Responsive Design', 'Design-to-Code Implementation'],
+      skills: ['Chakra UI', 'TailwindCSS', 'CSS Architecture', 'Design-to-Code Implementation'],
     },
     {
       icon: <Wrench size={28} />,
       title: 'Tools & Workflow',
+      skills: ['Git', 'Storybook', 'npm / yarn', 'Agile Methodologies', 'Jira', 'Notion'],
+    },
+    {
+      icon: <ShieldCheck size={28} />,
+      title: 'Testing, Quality & Architecture',
       skills: [
-        'Git / Github / Gitlab',
-        'Storybook',
-        'npm / yarn',
-        'Agile Methodologies',
-        'AI-Assisted Development',
-        'Jira',
-        'Notion',
+        'Jest',
+        'Playwright',
+        'Frontend Architecture',
+        'Unit Testing',
+        'Error Monitoring',
+        'Code Review',
       ],
     },
     {
-      icon: <Zap size={28} />,
-      title: 'Testing, Quality & Architecture',
-      skills: ['Jest', 'Playwright', 'Frontend Architecture', 'Unit Testing', 'Error Monitoring'],
-    },
-    {
       icon: <Users size={28} />,
-      title: 'Soft Skills',
+      title: 'Collaboration & Process',
       skills: [
-        'Clear Communication',
-        'Documentation',
-        'Collaboration',
-        'Time Management',
-        'Diligence',
+        'Cross-functional Collaboration',
+        'Product Thinking',
+        'Stakeholder Communication',
+        'Technical Documentation',
+        'Async Communication',
       ],
     },
   ];
@@ -73,27 +72,22 @@ export function Skills() {
           <h2 className="text-black text-lg md:text-xl lg:text-2xl font-semibold mb-4">
             Skills & Technologies
           </h2>
-          <p className="text-black">
-            A <span className="font-semibold">versatile</span> and{' '}
-            <span className="font-semibold">modern frontend toolkit</span> shaped by hands-on work
-            in <span className="font-semibold">fast-moving startups</span> and{' '}
-            <span className="font-semibold">continuous skill growth</span>
-          </p>
+          <p className="text-black">A breakdown of what I work with and how I work.</p>
         </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {skillCategories.map((category, index) => (
             <div
               key={index}
-              className="bg-linear-to-br from-background to-off-white p-6 rounded-2xl border border-surface hover:border-primary hover:shadow-lg transition-all"
+              className="bg-background p-6 rounded-2xl border border-off-white hover:shadow-lg transition-all"
             >
-              <div className="text-secondary mb-4">{category.icon}</div>
+              <div className="text-primary mb-4">{category.icon}</div>
               <h3 className="text-black mb-4 font-semibold">{category.title}</h3>
               <div className="flex flex-wrap gap-2">
                 {category.skills.map((skill, skillIndex) => (
                   <span
                     key={skillIndex}
-                    className="px-3 py-1.5 bg-off-white text-black rounded-full border border-surface"
+                    className="px-3 py-1.5 bg-surface border border-off-white text-black rounded-full"
                   >
                     {skill}
                   </span>
