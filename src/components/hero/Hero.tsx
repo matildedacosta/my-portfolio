@@ -1,4 +1,5 @@
 'use client';
+import { HeroBackground } from './HeroBackground';
 
 export function Hero() {
   const scrollToSection = (id: string) => {
@@ -11,12 +12,10 @@ export function Hero() {
   return (
     <section
       id="hero"
-      className="relative overflow-hidden min-h-screen flex items-center justify-center bg-linear-to-br from-background via-surface to-primary pt-16"
+      className="relative overflow-hidden min-h-screen flex items-center justify-center bg-linear-to-br from-surface to-background pt-16"
     >
-      <div
-        className="absolute inset-0 opacity-[0.035] pointer-events-none"
-        style={{ backgroundImage: 'url(/noise.svg)', backgroundRepeat: 'repeat' }}
-      />
+      <HeroBackground />
+
       <div className="section-container">
         <div className="text-center flex flex-col gap-10 md:gap-12">
           <div id="hero-section-title-and-description" className="flex flex-col gap-4">
@@ -26,7 +25,8 @@ export function Hero() {
             >
               Frontend developer.
               <br className="md:hidden" /> Product thinker.
-              <br className="md:hidden" /> Nothing gets lost in translation.
+              <br className="md:hidden" />{' '}
+              <span className="text-primary">Nothing gets lost in translation.</span>
             </h1>
 
             <div id="hero-description" className="text-black text-base md:text-lg">

@@ -89,7 +89,7 @@ export function About() {
           </div>
 
           <div className="relative h-full w-full">
-            <div className="absolute inset-0 bg-linear-to-br from-secondary to-primary rounded-3xl transform rotate-3"></div>
+            <div className="absolute inset-0 bg-primary rounded-3xl transform rotate-3"></div>
             <div className="relative h-full w-full aspect-square rounded-3xl overflow-hidden bg-surface">
               <ImageWithFallback
                 src="/matilde-da-costa.JPG"

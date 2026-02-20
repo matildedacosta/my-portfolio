@@ -1,0 +1,58 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 1600 900"
+  preserveAspectRatio="none"
+>
+  <defs>
+    <style>
+      .line-1 {
+        stroke-dasharray: 1200;
+        stroke-dashoffset: 1200;
+        animation: draw 8s ease-in-out infinite alternate;
+      }
+      .line-2 {
+        stroke-dasharray: 1000;
+        stroke-dashoffset: 1000;
+        animation: draw 10s ease-in-out 1s infinite alternate;
+      }
+      .line-3 {
+        stroke-dasharray: 900;
+        stroke-dashoffset: 900;
+        animation: draw 12s ease-in-out 2s infinite alternate;
+      }
+      @keyframes draw {
+        0% { stroke-dashoffset: 1200; opacity: 0; }
+        20% { opacity: 1; }
+        80% { opacity: 1; }
+        100% { stroke-dashoffset: 0; opacity: 0.6; }
+      }
+    </style>
+  </defs>
+
+  <!-- Arc from top right -->
+  <path
+    class="line-1"
+    d="M 1300 -50 Q 900 300 1100 700"
+    stroke="#C4B8A8"
+    stroke-width="1"
+    fill="none"
+  />
+
+  <!-- Arc offset from top right -->
+  <path
+    class="line-2"
+    d="M 1450 100 Q 1000 400 1250 800"
+    stroke="#C4B8A8"
+    stroke-width="1"
+    fill="none"
+  />
+
+  <!-- Subtle arc from bottom left -->
+  <path
+    class="line-3"
+    d="M -50 700 Q 200 400 50 50"
+    stroke="#C4B8A8"
+    stroke-width="1"
+    fill="none"
+  />
+</svg>
