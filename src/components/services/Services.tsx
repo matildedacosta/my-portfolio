@@ -74,7 +74,7 @@ export function Services() {
           {services.map((service, index) => (
             <div
               key={index}
-              className={`group flex flex-col bg-surface p-8 rounded-3xl  border border-secondary hover:border-primary hover:shadow-xl transition-all duration-300`}
+              className={`group flex flex-col bg-surface p-8 rounded-3xl  border border-transparent hover:border-primary hover:shadow-xl transition-all duration-300`}
             >
               <div className="flex items-center gap-4 mb-6">
                 <div className="inline-flex p-3 bg-primary rounded-2xl text-surface group-hover:scale-110 transition-transform shrink-0">

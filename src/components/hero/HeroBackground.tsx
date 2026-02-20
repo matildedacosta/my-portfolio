@@ -17,7 +17,24 @@ export function HeroBackground() {
         .br-sm { animation: wave-float 10s ease-in-out 0.8s infinite; }
         .br-md { animation: wave-float 13s ease-in-out 2.2s infinite; }
         .br-lg { animation: wave-float 16s ease-in-out 4s   infinite; }
+        .watermark { font-family: var(--font-logo, 'Cabinet Grotesk', sans-serif); }
       `}</style>
+
+      {/* Letter watermark */}
+      <text
+        className="watermark"
+        x="800"
+        y="500"
+        textAnchor="middle"
+        dominantBaseline="central"
+        fontSize="720"
+        fontWeight="700"
+        fill="#8b3a52"
+        opacity="0.06"
+        transform="rotate(-8, 800, 500)"
+      >
+        M
+      </text>
 
       {/* Top-left corner arcs (wavy) */}
       <path
@@ -39,7 +56,7 @@ export function HeroBackground() {
       <path
         className="tl-lg"
         d="M -50 640 C 80 560 100 620 200 530 C 300 440 270 500 390 410 C 510 320 480 380 595 280 C 680 200 680 160 725 70 C 745 20 710 -40 730 -50"
-        stroke="#8b3a52"
+        stroke="#b07a8a"
         strokeWidth="1"
         fill="none"
         opacity="0.3"
@@ -65,7 +82,7 @@ export function HeroBackground() {
       <path
         className="br-lg"
         d="M 1650 270 C 1520 350 1505 300 1415 400 C 1325 500 1355 450 1255 560 C 1155 670 1185 625 1075 735 C 975 835 985 795 900 885 C 870 920 878 952 865 970"
-        stroke="#8b3a52"
+        stroke="#b07a8a"
         strokeWidth="1"
         fill="none"
         opacity="0.3"
