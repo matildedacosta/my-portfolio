@@ -2,12 +2,12 @@
 
 @theme inline {
   /* Brand Colors */
-  --color-black: #161C1A;
-  --color-off-white: #F8F8F8;
-  --color-primary: #8B3A52;
-  --color-secondary: #B07A8A;
-  --color-background: #F4F1ED;
-  --color-surface: #EBE6DF;
+  --color-black: #161c1a;
+  --color-off-white: #f8f8f8;
+  --color-primary: #8b3a52;
+  --color-secondary: #b07a8a;
+  --color-background: #f4f1ed;
+  --color-surface: #ebe6df;
 
   /* Typography - Font Families */
   --font-logo: 'Cabinet Grotesk', sans-serif;
@@ -136,36 +136,36 @@ h3 {
   display: flex;
   flex-direction: column;
   width: 100%;
-  padding-left: 1rem;     /* mobile — 16px */
+  padding-left: 1rem; /* mobile — 16px */
   padding-right: 1rem;
 
   @media (min-width: theme(--breakpoint-sm)) {
-    padding-left: 2rem;   /* 640px — 32px */
+    padding-left: 2rem; /* 640px — 32px */
     padding-right: 2rem;
   }
 
   @media (min-width: theme(--breakpoint-md)) {
-    padding-left: 3rem;   /* 768px — 48px */
+    padding-left: 3rem; /* 768px — 48px */
     padding-right: 3rem;
   }
 
   @media (min-width: theme(--breakpoint-lg)) {
-    padding-left: 5rem;   /* 1024px — 80px */
+    padding-left: 5rem; /* 1024px — 80px */
     padding-right: 5rem;
   }
 
   @media (min-width: theme(--breakpoint-xl)) {
-    padding-left: 7rem;   /* 1280px — 112px */
+    padding-left: 7rem; /* 1280px — 112px */
     padding-right: 7rem;
   }
 
   @media (min-width: theme(--breakpoint-2xl)) {
-    padding-left: 9rem;   /* 1536px — 144px */
+    padding-left: 9rem; /* 1536px — 144px */
     padding-right: 9rem;
   }
 
   @media (min-width: theme(--breakpoint-3xl)) {
-    padding-left: 12rem;  /* 1700px — 192px */
+    padding-left: 12rem; /* 1700px — 192px */
     padding-right: 12rem;
   }
 }

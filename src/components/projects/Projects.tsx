@@ -19,47 +19,35 @@ export function Projects() {
     <section id="work" className="section-py flex flex-col items-center">
       <div className="section-container section-gap">
         <div className="text-center">
-          <h2 className="text-black text-lg md:text-xl lg:text-2xl font-semibold mb-4">Projects</h2>
+          <h2 className="text-black text-lg md:text-xl lg:text-2xl font-semibold mb-4">
+            Selected Work
+          </h2>
           <p className="text-black">
-            A selection of <span className="font-semibold">real-world projects</span> built across
-            my work experience, showcasing my experience with{' '}
-            <span className="font-semibold">modern frontend development</span> and{' '}
-            <span className="font-semibold">UI design</span>
+            A selection of projects built across startups and product teams.
           </p>
         </div>
 
-        {/* Mobile/Tablet: Top Horizontal Categories */}
-        <div className="lg:hidden mb-8 max-w-full">
-          <CategoryFilter
-            categories={PROJECT_CATEGORIES}
-            activeCategory={activeCategory}
-            onCategoryChange={setActiveCategory}
-          />
-        </div>
+        {/* Category Filter */}
+        <CategoryFilter
+          categories={PROJECT_CATEGORIES}
+          activeCategory={activeCategory}
+          onCategoryChange={setActiveCategory}
+        />
 
-        {/* Desktop: Sidebar + Content Layout */}
-        <div className="flex gap-8">
-          {/* Desktop: Left Sidebar Categories */}
-          <aside className="hidden lg:block w-64 shrink-0">
-            <CategoryFilter
-              categories={PROJECT_CATEGORIES}
-              activeCategory={activeCategory}
-              onCategoryChange={setActiveCategory}
-            />
-          </aside>
-
-          {/* Projects Grid - Scrollable Container */}
-          <div className="flex-1 overflow-y-auto max-h-[600px] md:max-h-[700px] lg:max-h-[700px] pr-2">
-            <div key={activeCategory} className="space-y-4 animate-fadeIn">
-              {filteredProjects.map((project) => (
-                <ProjectCard key={project.title} project={project} />
-              ))}
-            </div>
+        {/* Projects Grid */}
+        <div className="overflow-y-auto max-h-150 md:max-h-175">
+          <div
+            key={activeCategory}
+            className="grid grid-cols-1 lg:grid-cols-2 gap-4 animate-fadeIn"
+          >
+            {filteredProjects.map((project) => (
+              <ProjectCard key={project.title} project={project} />
+            ))}
           </div>
         </div>
 
         <div id="disclaimer-container" className="w-full flex items-center justify-center mt-lg">
-          <span id="disclaimer" className="text-xs md:text-sm text-center text-surface">
+          <span id="disclaimer" className="text-xs md:text-sm text-center text-black/60">
             Screenshots from the live product - all rights belong to the respective company;
             displayed here for portfolio purposes only.
           </span>
