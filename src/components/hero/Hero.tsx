@@ -1,6 +1,4 @@
 'use client';
-import { Github, Linkedin, Mail } from 'lucide-react';
-import TypewriterText from '../text/TypewriterText';
 
 export function Hero() {
   const scrollToSection = (id: string) => {
@@ -13,97 +11,68 @@ export function Hero() {
   return (
     <section
       id="hero"
-      className="min-h-screen flex items-center justify-center bg-linear-to-br from-background via-surface to-secondary pt-16"
+      className="relative overflow-hidden min-h-screen flex items-center justify-center bg-linear-to-br from-background via-surface to-primary pt-16"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-        <div className="text-center space-y-8">
-          <div className="space-y-4">
-            <h1 className="text-black mx-auto text-xl md:text-2xl lg:text-5xl font-semibold min-h-[1.125em]">
-              Hi, my name is{' '}
-              <span className="text-primary inline-block min-w-0">
-                <TypewriterText text="Matilde da Costa" loop={true} styles="font-logo" />
-              </span>
+      <div
+        className="absolute inset-0 opacity-[0.035] pointer-events-none"
+        style={{ backgroundImage: 'url(/noise.svg)', backgroundRepeat: 'repeat' }}
+      />
+      <div className="section-container">
+        <div className="text-center flex flex-col gap-10 md:gap-12">
+          <div id="hero-section-title-and-description" className="flex flex-col gap-4">
+            <h1
+              id="hero-title"
+              className="text-black leading-tight mx-auto text-3xl md:text-4xl lg:text-5xl font-semibold min-h-[1.5em]"
+            >
+              Frontend developer.
+              <br className="md:hidden" /> Product thinker.
+              <br className="md:hidden" /> Nothing gets lost in translation.
             </h1>
 
-            <section
-              id="hero-description"
-              className="text-black text-sm md:text-lg lg:text-xl px-xs"
-            >
+            <div id="hero-description" className="text-black text-base md:text-lg">
               <p>
-                <span className="font-semibold">Frontend React Developer</span> with{' '}
-                <span className="font-semibold">3+ years</span> of experience{' '}
-                <span className="font-semibold">building products</span> at startups and tech
-                companies.
+                I've spent 3+ years inside startup and product teams - close enough to the product
+                decisions to understand them, and technical enough to execute them properly.
               </p>
-              <p>
-                Offering{' '}
-                <span className="font-semibold text-primary">freelance services</span> to
-                bring your digital vision to life.
-              </p>
-            </section>
+            </div>
           </div>
 
           <div
             id="hero-key-words-services"
-            className="flex flex-wrap justify-center gap-2 md:gap-4 lg:gap-6 pt-4"
+            className="flex flex-wrap justify-center gap-2 md:gap-4 lg:gap-6"
           >
             <div className="text-center">
               <div className="text-black text-sm md:text-lg lg:text-lg font-medium">
-                Custom Web Apps
+                Landing Pages & Marketing Sites
               </div>
             </div>
-            <div className="w-px bg-primary"></div>
+            <div className="w-1.5 h-1.5 rounded-full bg-primary self-center"></div>
             <div className="text-center">
               <div className="text-black text-sm md:text-lg lg:text-lg font-medium">
-                Landing Pages & Sites
+                Frontend Project Lead
               </div>
             </div>
-            <div className="w-px bg-primary"></div>
+            <div className="w-1.5 h-1.5 rounded-full bg-primary self-center"></div>
             <div className="text-center">
               <div className="text-black text-sm md:text-lg lg:text-lg font-medium">
-                Clear Documentation
+                Embedded Frontend Developer
               </div>
             </div>
           </div>
 
-          <div className="flex flex-wrap justify-center gap-4 pt-8">
+          <div className="flex flex-wrap justify-center gap-4">
             <button
               onClick={() => scrollToSection('contact')}
-              className="cursor-pointer font-semibold px-8 py-3 bg-linear-to-r from-primary to-primary text-white rounded-full hover:shadow-lg hover:scale-105 transition-all"
+              className="cursor-pointer font-semibold px-8 py-3 bg-primary text-white rounded-lg hover:shadow-lg hover:scale-105 transition-all"
             >
-              Let's Work Together
+              Start a Conversation
             </button>
             <button
               onClick={() => scrollToSection('services')}
-              className="cursor-pointer px-8 py-3 bg-off-white text-black rounded-full border border-primary hover:border-primary hover:shadow-md transition-all"
+              className="cursor-pointer px-8 py-3 bg-surface text-black rounded-lg border border-secondary hover:border-primary hover:shadow-md transition-all"
             >
               View Services
             </button>
-          </div>
-
-          <div className="flex justify-center gap-6 pt-6">
-            <a
-              href="https://github.com/matildedacosta"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-black/60 hover:text-primary transition-colors"
-            >
-              <Github size={22} />
-            </a>
-            <a
-              href="https://www.linkedin.com/in/matildedacosta/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-black/60 hover:text-primary transition-colors"
-            >
-              <Linkedin size={22} />
-            </a>
-            <a
-              href="mailto:matildecosta.freelancing@gmail.com"
-              className="text-black/60 hover:text-primary transition-colors"
-            >
-              <Mail size={22} />
-            </a>
           </div>
         </div>
       </div>
