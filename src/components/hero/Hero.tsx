@@ -1,5 +1,4 @@
 'use client';
-import { HeroBackground } from './HeroBackground';
 
 export function Hero() {
   const scrollToSection = (id: string) => {
@@ -14,7 +13,33 @@ export function Hero() {
       id="hero"
       className="relative overflow-hidden min-h-screen flex items-center justify-center bg-linear-to-br from-surface to-background pt-16"
     >
-      <HeroBackground />
+      {/* Top-left M — upside down */}
+      <span
+        className="font-logo absolute text-primary font-bold opacity-[0.07] pointer-events-none select-none"
+        aria-hidden="true"
+        style={{
+          fontSize: 'clamp(160px, 30vw, 480px)',
+          lineHeight: 1,
+          top: 'calc(4rem - 10%)',
+          left: '-3%',
+          transform: 'rotate(180deg)',
+        }}
+      >
+        M
+      </span>
+
+      {/* Bottom-right M — normal */}
+      <div
+        className="font-logo absolute bottom-0 right-0 pointer-events-none select-none overflow-hidden leading-none"
+        aria-hidden="true"
+      >
+        <span
+          className="block text-primary font-bold opacity-[0.07]"
+          style={{ fontSize: 'clamp(160px, 30vw, 480px)', lineHeight: 1, transform: 'translate(25%, 25%)' }}
+        >
+          M
+        </span>
+      </div>
 
       <div className="section-container">
         <div className="text-center flex flex-col gap-10 md:gap-12">
