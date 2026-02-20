@@ -23,7 +23,6 @@ export function Skills() {
       icon: <Palette size={28} />,
       title: 'Web Design Tools',
       skills: [
-        'Webflow',
         'Framer',
         'Figma',
         'Prototyping / UI Layouts',
@@ -68,9 +67,9 @@ export function Skills() {
   ];
 
   return (
-    <section id="skills" className="py-24 bg-off-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
+    <section id="skills" className="section-py bg-off-white flex flex-col items-center">
+      <div className="section-container section-gap">
+        <div className="text-center">
           <h2 className="text-black text-lg md:text-xl lg:text-2xl font-semibold mb-4">
             Skills & Technologies
           </h2>

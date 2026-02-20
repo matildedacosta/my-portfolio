@@ -1,13 +1,23 @@
 'use client';
 
-import { Briefcase, HeartHandshake, Search } from 'lucide-react';
+import {
+  ArrowRightLeft,
+  Briefcase,
+  GitCommit,
+  HeartHandshake,
+  Layers,
+  Lightbulb,
+  MessageSquare,
+  Radio,
+  Search,
+} from 'lucide-react';
 import { ImageWithFallback } from '../Image/ImageWithFallback';
 
 export function About() {
   return (
-    <section id="about" className="py-24 bg-off-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-14">
+    <section id="about" className="section-py bg-off-white flex flex-col items-center">
+      <div className="section-container section-gap">
+        <div className="text-center">
           <h2 className="text-black mb-2 text-lg md:text-xl lg:text-2xl font-semibold">About Me</h2>
         </div>
 
@@ -15,62 +25,63 @@ export function About() {
           <div className="space-y-6">
             <div className="space-y-4">
               <p className="text-black text-sm md:text-md lg:text-lg">
-                I'm a Frontend React Developer with 3+ years of experience working at innovative
-                startups and tech companies. I've helped build and improve products across different
-                stages -{' '}
+                I'm a Product Frontend Developer with 3+ years of experience embedded in startup
+                teams —{' '}
                 <span className="font-semibold">
-                  from turning early ideas into working interfaces to enhancing and refining
-                  established platforms
+                  from early-stage products finding their shape to established platforms being
+                  scaled and refined
                 </span>
                 .
               </p>
               <p className="text-black text-sm md:text-md lg:text-lg">
-                I work with{' '}
+                I work at the{' '}
                 <span className="font-semibold">
-                  businesses and entrepreneurs to bring their digital visions to life
+                  intersection of product, design and engineering{' '}
                 </span>
-                . Specialising in React development, I also leverage Webflow and Framer to help
-                clients launch polished, modern sites quickly through efficient no-code and low-code
-                tools.
+                . That means I don't just build what's in the ticket — I ask why it's there, flag
+                what's missing, and make sure what ships actually works for the people using it.
               </p>
               <p className="text-black text-sm md:text-md lg:text-lg">
-                <span className="font-semibold">What sets me apart?</span> Clear communication and
-                thoughtful documentation. I make sure every project I work on is accompanied by
-                explanations, context, and structure tailored to the people who need to understand
-                it - whether they're developers, designers, or founders.
+                <span className="font-semibold">What sets me apart?</span> I've led frontend
+                initiatives end-to-end — from architecture proposals to design system implementation
+                to error handling strategies. I communicate clearly, document properly, and make it
+                easy for everyone around me — founders, designers, backend developers — to stay
+                aligned.
               </p>
             </div>
             <div className="grid grid-cols-1 gap-4 pt-4">
               <div className="flex items-start gap-4 p-4 bg-surface rounded-2xl">
                 <div className="text-primary mt-1">
-                  <Briefcase size={24} />
+                  <Lightbulb size={24} />
                 </div>
                 <div>
-                  <div className="text-black mb-1 font-semibold">Work Experience</div>
-                  <div className="text-black font-light">3+ years at startups & tech companies</div>
+                  <div className="text-black mb-1 font-semibold">Product Mindset</div>
+                  <div className="text-black font-light">
+                    I understand the "why" behind what we're building, not just the "how"
+                  </div>
                 </div>
               </div>
 
               <div className="flex items-start gap-4 p-4 bg-surface  rounded-2xl">
                 <div className="text-primary mt-1">
-                  <HeartHandshake size={24} />
+                  <ArrowRightLeft size={24} />
                 </div>
                 <div>
-                  <div className="text-black mb-1 font-semibold">Product-Oriented Thinking</div>
+                  <div className="text-black mb-1 font-semibold">End-to-End Ownership</div>
                   <div className="text-black font-light">
-                    Understanding the “why” behind features, not just the “how”
+                    From architecture decisions to final polish, I see things through
                   </div>
                 </div>
               </div>
 
               <div className="flex items-start gap-4 p-4 bg-surface rounded-2xl">
                 <div className="text-primary mt-1">
-                  <Search size={24} />
+                  <Radio size={24} />
                 </div>
                 <div>
-                  <div className="text-black mb-1 font-semibold">Detail-Oriented</div>
+                  <div className="text-black mb-1 font-semibold">Clear Communication</div>
                   <div className="text-black font-light">
-                    Caring about polish, edge cases & the final experience
+                    You'll always know where things stand and why decisions were made
                   </div>
                 </div>
               </div>

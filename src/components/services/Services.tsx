@@ -1,85 +1,104 @@
 'use client';
 
-import { Code2, Layers, Bug, FileText } from 'lucide-react';
+import { type ReactNode } from 'react';
+import { Code2, Layers, Bug, FileText, Globe, Users, ScanSearch } from 'lucide-react';
+
+type Service = {
+  icon: ReactNode;
+  title: string;
+  description: string[];
+  pricingModel: string;
+  featured: boolean;
+};
 
 export function Services() {
-  const services = [
-    {
-      icon: <Code2 size={32} />,
-      title: 'React Development',
-      description:
-        'Custom React applications built with modern best practices, TypeScript, and a focus on performance and maintainability.',
-      features: [
-        'Single Page Applications',
-        'Component Libraries',
-        'State Management',
-        'API Integration',
-      ],
-    },
+  const services: Service[] = [
     {
       icon: <Layers size={32} />,
-      title: 'Webflow & Framer Sites',
-      description:
-        'Beautiful, responsive websites using no-code tools for clients who need quick turnaround without sacrificing quality.',
-      features: ['Landing Pages', 'Marketing Sites', 'Portfolio Sites', 'Custom Animations'],
+      title: 'Frontend Project Lead',
+      description: [
+        "Need someone to take ownership of a frontend project from start to finish? I'll handle the architecture, lead the build in React or Next.js, and make sure what gets shipped is solid, scalable and well-documented.",
+        'This goes beyond writing code — I bridge the gap between product decisions and technical execution so nothing gets lost in translation.',
+      ],
+      pricingModel: 'Hourly or fixed price — defined through a scoping conversation.',
+      featured: true,
     },
     {
-      icon: <Bug size={32} />,
-      title: 'Frontend Debugging & Refactoring',
-      description:
-        'Expert debugging services leveraging AI to quickly identify and fix issues in your frontend codebase.',
-      features: ['Bug Identification', 'Performance Issues', 'Code Review', 'Optimisation'],
+      icon: <Globe size={32} />,
+      title: 'Landing Pages & Marketing Sites',
+      description: [
+        'A well-built landing page can make or break a first impression. I build fast, polished sites in React, Next.js or Framer that are easy to maintain and built to convert.',
+        "If you have brand guidelines or design references, I can handle the design too — though I'll always be upfront about what falls within my remit as a developer, not a designer.",
+      ],
+      pricingModel: 'Fixed price — defined through a scoping conversation.',
+      featured: true,
     },
     {
-      icon: <FileText size={32} />,
-      title: 'Documentation Services',
-      description:
-        'Comprehensive, readable documentation created in collaboration with AI tools to make your codebase accessible to everyone.',
-      features: ['Technical Documentation', 'Storybook', 'Setup Guides', 'Best Practices'],
+      icon: <Users size={32} />,
+      title: 'Embedded Frontend Developer',
+      description: [
+        'For teams that need a reliable frontend hand — someone who understands the product, communicates with everyone from designers to backend developers, and gets things done without needing to be micromanaged.',
+        "I work closely with your team on a flexible basis, bringing the same care and product mindset I'd bring if I were in-house. From debugging and refactoring to building out new features, I'm in it with you.",
+      ],
+      pricingModel: 'Hourly — engagement length and availability discussed upfront.',
+      featured: false,
+    },
+    {
+      icon: <ScanSearch size={32} />,
+      title: 'Frontend Audit & Action Plan',
+      description: [
+        "Not sure why your frontend feels slow, fragile, or hard to maintain? I'll go through your codebase, identify what's holding it back, and deliver a clear, prioritised action plan so you know exactly what needs fixing and why.",
+        "You get a documented report you can act on — whether that's with me or your own team.",
+      ],
+      pricingModel: 'Hourly — scope and estimated time discussed upfront.',
+      featured: false,
     },
   ];
 
   return (
     <section
       id="services"
-      className="py-24 bg-linear-to-br from-background via-off-white to-surface"
+      className="section-py bg-linear-to-br from-background via-off-white to-surface flex flex-col items-center"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
+      <div className="section-container section-gap">
+        <div className="text-center">
           <h2 className="text-black mb-4 text-lg md:text-xl lg:text-2xl font-semibold">
-            Services I Offer
+            Work With Me
           </h2>
-          <p className="text-black">
-            I use <span className="font-semibold">AI-powered tools</span> throughout my workflow to{' '}
-            <span className="font-semibold">accelerate research</span>,{' '}
-            <span className="font-semibold">improve quality</span>, and{' '}
-            <span className="font-semibold">deliver highly polished results</span> — always{' '}
-            <span className="font-semibold">under my full technical</span> and{' '}
-            <span className="font-semibold">creative direction</span>
+          <p className="text-black font-medium">
+            Every engagement is different. Here's how I typically work with founders and teams.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 3xl:grid-cols-4 gap-6">
           {services.map((service, index) => (
             <div
               key={index}
-              className="group bg-off-white p-8 rounded-3xl border border-surface hover:border-primary hover:shadow-xl transition-all duration-300"
+              className={`group flex flex-col bg-surface p-8 rounded-3xl  border border-secondary hover:border-primary hover:shadow-xl transition-all duration-300`}
             >
-              <div className="inline-flex p-3 bg-primary rounded-2xl text-surface mb-6 group-hover:scale-110 transition-transform">
-                {service.icon}
+              <div className="flex items-center gap-4 mb-6">
+                <div className="inline-flex p-3 bg-primary rounded-2xl text-surface group-hover:scale-110 transition-transform shrink-0">
+                  {service.icon}
+                </div>
+                <h3 className={`${service.featured ? 'text-black' : 'text-black'} font-semibold`}>
+                  {service.title}
+                </h3>
               </div>
-
-              <h3 className="text-black mb-3 font-semibold">{service.title}</h3>
-              <p className="text-black mb-6">{service.description}</p>
-
-              <div className="space-y-2">
-                {service.features.map((feature, featureIndex) => (
-                  <div key={featureIndex} className="flex items-center gap-2 text-black">
-                    <div className="w-1.5 h-1.5 bg-linear-to-r from-secondary to-primary rounded-full"></div>
-                    <span>{feature}</span>
-                  </div>
+              <div className="flex flex-col gap-3">
+                {service.description.map((para, i) => (
+                  <p key={i} className={`${service.featured ? 'text-black' : 'text-black'}`}>
+                    {para}
+                  </p>
                 ))}
               </div>
+
+              <p
+                className={`${
+                  service.featured ? 'text-black/60' : 'text-black/60'
+                } mt-auto text-sm italic font-light `}
+              >
+                {service.pricingModel}
+              </p>
             </div>
           ))}
         </div>

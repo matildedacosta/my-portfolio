@@ -94,7 +94,7 @@ export function Carousel<T>({
         <>
           <button
             onClick={goToPrev}
-            className="cursor-pointer absolute left-0 top-1/2 -translate-y-1/2 -translate-x-2 sm:-translate-x-3 md:-translate-x-4 p-2 sm:p-2.5 md:p-3 bg-off-white border-2 rounded-full transition-all shadow-lg z-10"
+            className="hidden sm:block cursor-pointer absolute left-0 top-1/2 -translate-y-1/2 -translate-x-2 sm:-translate-x-3 md:-translate-x-4 p-2 sm:p-2.5 md:p-3 bg-off-white border-2 rounded-full transition-all shadow-lg z-10 opacity-40 hover:opacity-100"
             style={{
               borderColor: 'var(--color-primary)',
               backgroundColor: 'var(--color-off-white)',
@@ -111,7 +111,7 @@ export function Carousel<T>({
 
           <button
             onClick={goToNext}
-            className="cursor-pointer absolute right-0 top-1/2 -translate-y-1/2 translate-x-2 sm:translate-x-3 md:translate-x-4 p-2 sm:p-2.5 md:p-3 bg-off-white border-2 rounded-full transition-all shadow-lg z-10"
+            className="hidden sm:block cursor-pointer absolute right-0 top-1/2 -translate-y-1/2 translate-x-2 sm:translate-x-3 md:translate-x-4 p-2 sm:p-2.5 md:p-3 bg-off-white border-2 rounded-full transition-all shadow-lg z-10 opacity-40 hover:opacity-100"
             style={{
               borderColor: 'var(--color-primary)',
               backgroundColor: 'var(--color-off-white)',

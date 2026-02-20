@@ -4,13 +4,13 @@ import { ReferenceCarousel } from '../carousel/ReferencesCarousel';
 
 export function References() {
   return (
-    <section id="references" className="py-24 bg-off-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
+    <section id="references" className="section-py bg-off-white flex flex-col items-center">
+      <div className="section-container section-gap">
+        <div className="text-center">
           <h2 className="text-black mb-4 text-lg md:text-xl lg:text-2xl font-semibold">
-            References
+            What People Say
           </h2>
-          <p className="text-black">A few words from the people I’ve worked with</p>
+          <p className="text-black">In their own words.</p>
         </div>
 
         <ReferenceCarousel references={references} />

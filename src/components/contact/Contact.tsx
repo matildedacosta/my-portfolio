@@ -64,19 +64,19 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="py-24 bg-off-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
+    <section id="contact" className="section-py bg-off-white flex flex-col items-center">
+      <div className="section-container section-gap">
+        <div className="text-center">
           <h2 className="text-black mb-4 text-lg md:text-xl lg:text-2xl font-semibold">
-            Let's Work Together
+            Start a Conversation
           </h2>
           <p className="text-black">
-            Have a project in mind? I'd love to hear about it. Send me a message and let's create
-            something amazing!
+            Whether you have a project ready to go or just want to explore if we're a good fit — I'd
+            love to hear from you.
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-5 gap-12 max-w-6xl mx-auto">
+        <div className="grid lg:grid-cols-5 gap-12">
           <div className="lg:col-span-2 space-y-8">
             <div>
               <h3 className="text-black mb-6 font-medium">Get in Touch</h3>
@@ -124,7 +124,7 @@ export function Contact() {
                   </div>
                   <div>
                     <div className="text-black mb-1 font-medium">Availability</div>
-                    <div className="text-black">Currently accepting new projects</div>
+                    <div className="text-black">Open to new projects</div>
                   </div>
                 </div>
               </div>
@@ -133,8 +133,8 @@ export function Contact() {
             <div className="p-6 bg-surface rounded-2xl">
               <h3 className="text-black mb-3 font-semibold">Quick Response Promise</h3>
               <p className="text-black">
-                I understand that time is valuable. You can expect a thoughtful response within 48
-                hours, even if it's just to schedule a proper call.
+                Your time matters. I'll get back to you within 48 hours with a thoughtful response —
+                even if it's just to set up a proper call.
               </p>
             </div>
           </div>

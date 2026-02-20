@@ -10,8 +10,7 @@ export function Footer() {
           <div>
             <h3 className="mb-4 text-surface font-logo font-bold">Matilde da Costa</h3>
             <p className="text-off-white">
-              Frontend React Developer creating beautiful, functional web experiences. Available for
-              freelance projects.
+              Product Frontend Developer. Based in Lisbon, open to remote.
             </p>
           </div>
 
@@ -57,7 +56,7 @@ export function Footer() {
                 <Mail size={20} />
               </a>
             </div>
-            <p className="text-off-white">Let's create something beautiful together</p>
+            <p className="text-off-white">Let's build something that works.</p>
           </div>
         </div>
       </div>
