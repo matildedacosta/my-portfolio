@@ -11,8 +11,8 @@ export const NAV_SECTIONS: SectionButton[] = [
   { id: 'about', title: 'about' },
   { id: 'services', title: 'services' },
   { id: 'skills', title: 'skills' },
-  { id: 'work', title: 'work' },
-  { id: 'references', title: 'references' },
+  { id: 'work', title: 'selected work' },
+  { id: 'references', title: 'testimonials' },
 ];
 
 const Header = () => {
@@ -49,9 +49,9 @@ const Header = () => {
             <button
               id={`mobile-button-contact`}
               onClick={() => scrollToSection('contact')}
-              className="block w-full text-left px-4 py-2 text-off-white cursor-pointer bg-primary border border-background hover:bg-background hover:border hover:border-primary hover:text-primary rounded-lg transition-colors"
+              className="text-primary cursor-pointer font-medium"
             >
-              let's work together!
+              let's work together
             </button>
           </div>
 
@@ -77,7 +77,7 @@ const Header = () => {
             <button
               id={`mobile-button-contact`}
               onClick={() => scrollToSection('contact')}
-              className="block w-full text-left px-4 py-2 text-off-white cursor-pointer bg-primary border border-background hover:bg-background hover:border hover:border-primary hover:text-primary rounded-lg transition-colors"
+              className="block w-full text-left px-4 py-2 text-primary cursor-pointer"
             >
               let's work together!
             </button>

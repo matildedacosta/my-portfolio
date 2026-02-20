@@ -93,9 +93,9 @@ export function Services() {
               </div>
 
               <p
-                className={`${
+                className={`pt-4 ${
                   service.featured ? 'text-black/60' : 'text-black/60'
-                } mt-auto text-sm italic font-light `}
+                } text-sm italic font-light `}
               >
                 {service.pricingModel}
               </p>

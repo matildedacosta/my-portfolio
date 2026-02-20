@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Matilde da Costa - Freelance Frontend Developer',
+  title: 'Matilde da Costa — Product Frontend Developer',
   description:
     'Freelance Frontend Developer specializing in React, Next.js, and TypeScript. Building modern, accessible web applications with clean code and thoughtful design. Based in Lisbon, available for remote projects worldwide.',
   keywords: [
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_US',
     url: 'https://matildedacosta.vercel.app',
-    title: 'Matilde da Costa - Freelance Frontend Developer',
+    title: 'Matilde da Costa — Product Frontend Developer',
     description:
       'Freelance Frontend Developer specializing in React, Next.js, and TypeScript. Building modern, accessible web applications with clean code and thoughtful design.',
     siteName: 'Matilde da Costa Portfolio',
@@ -31,13 +31,13 @@ export const metadata: Metadata = {
         url: '/matilde-da-costa.JPG',
         width: 1200,
         height: 630,
-        alt: 'Matilde da Costa - Freelance Frontend Developer',
+        alt: 'Matilde da Costa — Product Frontend Developer',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Matilde da Costa - Freelance Frontend Developer',
+    title: 'Matilde da Costa — Product Frontend Developer',
     description:
       'Freelance Frontend Developer specializing in React, Next.js, and TypeScript. Building modern, accessible web applications.',
     images: ['/matilde-da-costa.JPG'],
