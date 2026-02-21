@@ -10,8 +10,8 @@ Visit the live portfolio at: [matildedacosta.vercel.app](https://matildedacosta.
 
 ## 🛠️ Tech Stack
 
-- **Framework:** Next.js 16.0.3 (App Router)
-- **UI Library:** React 19.2.0
+- **Framework:** Next.js 16.0.7 (App Router)
+- **UI Library:** React 19.2.1
 - **Language:** TypeScript 5
 - **Styling:** Tailwind CSS 4
 - **Email Service:** Resend
@@ -26,19 +26,24 @@ Visit the live portfolio at: [matildedacosta.vercel.app](https://matildedacosta.
 - SEO optimized with Open Graph and Twitter Cards
 - Optimized images with WebP/AVIF support
 - Custom 404 and error pages
-- Projects showcase with live demos
-- Services and skills sections
+- Projects showcase with live demos and category filtering
+- Services, skills, references, and about sections
 
 ## 🎨 Design System
 
-The site uses a custom color palette defined in Tailwind CSS:
+The site uses a custom color palette defined in `src/app/globals.css` via Tailwind CSS v4's `@theme` directive:
 
-- **Dusty Rose:** Primary brand color (#D4A5A5, #C48B8B)
-- **Deep Navy:** Text and headings (#1A2332, #2A3647)
-- **Ivory & Soft Gray:** Backgrounds (#FAF7F0, #E8E4DC, #F5F3EE)
-- **Sage Green:** Accent color (#9CAF88, #8A9B78)
+- **Primary:** Burgundy/Wine `#8b3a52`
+- **Secondary:** Mauve `#b07a8a`
+- **Black:** Near-black `#161c1a`
+- **Off-white:** `#f8f8f8`
+- **Background:** Warm beige `#f4f1ed`
+- **Surface:** Soft beige `#ebe6df`
 
-Typography uses DM Sans for body text and Fraunces for headings.
+Typography uses three font families:
+- **Cabinet Grotesk** — logo / brand mark
+- **Plus Jakarta Sans** — headings
+- **DM Sans** — body text
 
 ## 📦 Installation
 
@@ -96,20 +101,29 @@ Make sure to add all environment variables from `.env.local` to your Vercel proj
 src/
 ├── app/
 │   ├── api/contact/     # Contact form API route
+│   ├── favicon/         # Favicon assets (multiple sizes)
 │   ├── layout.tsx       # Root layout with metadata
 │   ├── page.tsx         # Home page
+│   ├── sitemap.ts       # Sitemap generation
 │   ├── error.tsx        # Error boundary
 │   ├── not-found.tsx    # 404 page
-│   └── globals.css      # Global styles with Tailwind
+│   └── globals.css      # Global styles with Tailwind theme
 ├── components/
+│   ├── Image/           # ImageWithFallback component
+│   ├── about/           # About section
+│   ├── carousel/        # Carousel and ReferencesCarousel
 │   ├── contact/         # Contact form component
-│   ├── hero/            # Hero section
-│   ├── nav/             # Navigation
-│   ├── projects/        # Projects showcase
+│   ├── core/            # Reusable UI primitives (Select, etc.)
+│   ├── footer/          # Footer
+│   ├── header/          # Navigation header
+│   ├── hero/            # Hero section and background animation
+│   ├── projects/        # Projects showcase with category filter
+│   ├── references/      # Testimonials / references section
 │   ├── services/        # Services section
-│   └── skills/          # Skills section
+│   ├── skills/          # Skills section
+│   └── text/            # TypewriterText and other text components
 └── utils/
-    └── data/            # Static data (projects, services, etc.)
+    └── data/            # Static data (projects.ts, references.ts)
 ```
 
 ## 🔧 Available Scripts
@@ -118,19 +132,6 @@ src/
 - `npm run build` - Build for production
 - `npm start` - Start production server
 - `npm run lint` - Run ESLint
-
-## 🔒 Privacy During Testing
-
-The site is currently configured to prevent search engine indexing:
-
-- `robots.txt` set to `Disallow: /`
-- Metadata robots tags set to `noindex, nofollow`
-
-When ready to go public:
-
-1. Update `robots.txt` to `Allow: /`
-2. Update robots metadata in `layout.tsx` to `index: true, follow: true`
-3. Uncomment sitemap in `robots.txt`
 
 ## 📄 License
 

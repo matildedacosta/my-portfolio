@@ -1,7 +1,4 @@
-# Temporarily block all search engines (testing phase)
-# When ready to go public, change "Disallow: /" to "Allow: /"
 User-agent: *
-Disallow: /
+Allow: /
 
-# Sitemap location (commented out while in testing)
-# Sitemap: https://matildedacosta.vercel.app/sitemap.xml
+Sitemap: https://matildedacosta.vercel.app/sitemap.xml

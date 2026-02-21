@@ -4,17 +4,18 @@ import './globals.css';
 export const metadata: Metadata = {
   title: 'Matilde da Costa - Product Frontend Developer',
   description:
-    'Freelance Frontend Developer specializing in React, Next.js, and TypeScript. Building modern, accessible web applications with clean code and thoughtful design. Based in Lisbon, available for remote projects worldwide.',
+    'Product Frontend Developer with 3+ years embedded in startup and product teams. I build in React, Next.js, and TypeScript — and bridge the gap between product decisions and technical execution. Based in Lisbon, available for remote projects worldwide.',
   keywords: [
+    'product frontend developer',
     'freelance frontend developer',
     'react developer',
     'nextjs developer',
     'typescript developer',
     'web developer lisbon',
-    'freelance web developer',
     'frontend engineer',
-    'react freelancer',
-    'portfolio',
+    'frontend project lead',
+    'startup frontend developer',
+    'framer developer',
   ],
   authors: [{ name: 'Matilde da Costa' }],
   creator: 'Matilde da Costa',
@@ -24,11 +25,11 @@ export const metadata: Metadata = {
     url: 'https://matildedacosta.vercel.app',
     title: 'Matilde da Costa - Product Frontend Developer',
     description:
-      'Freelance Frontend Developer specializing in React, Next.js, and TypeScript. Building modern, accessible web applications with clean code and thoughtful design.',
+      'Product Frontend Developer with 3+ years in startup and product teams. Building in React, Next.js, and TypeScript — bridging product thinking and technical execution. Based in Lisbon, open to remote.',
     siteName: 'Matilde da Costa Portfolio',
     images: [
       {
-        url: '/matilde-da-costa.JPG',
+        url: '/matilde-da-costa.jpg',
         width: 1200,
         height: 630,
         alt: 'Matilde da Costa - Product Frontend Developer',
@@ -39,15 +40,15 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Matilde da Costa - Product Frontend Developer',
     description:
-      'Freelance Frontend Developer specializing in React, Next.js, and TypeScript. Building modern, accessible web applications.',
-    images: ['/matilde-da-costa.JPG'],
+      'Product Frontend Developer with 3+ years in startup teams. React, Next.js, TypeScript. Based in Lisbon, open to remote.',
+    images: ['/matilde-da-costa.jpg'],
   },
   robots: {
-    index: false, // Temporarily disabled for testing phase
-    follow: false, // Temporarily disabled for testing phase
+    index: true,
+    follow: true,
     googleBot: {
-      index: false,
-      follow: false,
+      index: true,
+      follow: true,
       'max-video-preview': -1,
       'max-image-preview': 'large',
       'max-snippet': -1,
