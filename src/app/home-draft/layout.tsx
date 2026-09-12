@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { Rubik_Doodle_Shadow, Rubik_Scribble } from 'next/font/google';
 
 export const metadata: Metadata = {
-  icons: { icon: '/digitalcasa-favicon.svg' },
+  icons: { icon: '/digitalcasa-favicon-keys.svg' },
 };
 
 const rubikDoodleShadow = Rubik_Doodle_Shadow({
