@@ -199,6 +199,44 @@ h3 {
   }
 }
 
+/* Home-draft — gentle wind sway for background leaves */
+@keyframes leaf-sway {
+  0% {
+    transform: rotate(-4deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: rotate(4deg) translate3d(4px, -5px, 0);
+  }
+  100% {
+    transform: rotate(-4deg) translate3d(0, 0, 0);
+  }
+}
+
+.leaf-sway {
+  animation: leaf-sway 9s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leaf-sway {
+    animation: none;
+  }
+}
+
+/* Home-draft — custom digitalcasa cursor */
+.digitalcasa-cursor,
+.digitalcasa-cursor * {
+  cursor: url('/digitalcasa-cursor.svg') 3 2, auto;
+}
+
+.digitalcasa-cursor a,
+.digitalcasa-cursor button,
+.digitalcasa-cursor [role='button'],
+.digitalcasa-cursor a *,
+.digitalcasa-cursor button * {
+  cursor: url('/digitalcasa-pointer-cursor.svg') 8 1, pointer;
+}
+
 /* Hide scrollbars globally across all browsers */
 * {
   scrollbar-width: none; /* Firefox */
