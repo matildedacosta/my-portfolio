@@ -79,7 +79,9 @@ export function Modal({ isOpen, onClose, title, roomNumber, className = '', chil
         </div>
 
         {/* Scrollable content */}
-        <div className="flex-1 overflow-y-auto p-6 lg:p-8 xl:p-10">{children}</div>
+        <div className="flex-1 overflow-y-auto px-6 pt-4 pb-6 lg:px-8 lg:pt-5 lg:pb-8 xl:px-10 xl:pt-6 xl:pb-10">
+          {children}
+        </div>
       </div>
     </div>,
     document.body

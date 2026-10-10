@@ -3,6 +3,8 @@
 import { useState } from 'react';
 import { Modal } from '@/components/core/Modal';
 import { AboutMeContent } from '@/components/home-draft/AboutMeContent';
+import { ContactFormContent } from '@/components/home-draft/ContactFormContent';
+import { NavPill } from '@/components/home-draft/NavPill';
 
 const TOP_NAV_PRIMARY = ['About me', 'Services'];
 const TOP_NAV_SECONDARY = ['Projects', 'Skills & experience'];
@@ -10,31 +12,15 @@ const BOTTOM_NAV = ['Testimonials', "Let's work together"];
 // Below md, the two nav bars collapse into one full-width stacked column.
 const ALL_NAV = [...TOP_NAV_PRIMARY, ...TOP_NAV_SECONDARY, ...BOTTOM_NAV];
 
-function NavPill({
-  label,
-  className = '',
-  onClick,
-}: {
-  label: string;
-  className?: string;
-  onClick?: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className={`whitespace-nowrap rounded-none bg-[#FDFDFD]/75 px-2 py-1.5 text-[11px] font-medium uppercase tracking-wide shadow-[2px_1px_0_0_#E1D2D6] transition-opacity hover:opacity-70 md:px-2.5 md:py-1.5 md:text-xs md:shadow-[3px_1.5px_0_0_#E1D2D6] lg:px-3 lg:py-2 lg:text-sm lg:shadow-[4px_2px_0_0_#E1D2D6] ${className}`}
-    >
-      {label}
-    </button>
-  );
-}
-
 export function HeroCard() {
   const [isAboutOpen, setIsAboutOpen] = useState(false);
+  const [isContactOpen, setIsContactOpen] = useState(false);
 
-  const onNavClick = (label: string) =>
-    label === 'About me' ? () => setIsAboutOpen(true) : undefined;
+  const onNavClick = (label: string) => {
+    if (label === 'About me') return () => setIsAboutOpen(true);
+    if (label === "Let's work together") return () => setIsContactOpen(true);
+    return undefined;
+  };
 
   return (
     <div className="relative z-10 mx-auto flex w-full flex-col overflow-hidden rounded-[8px] border border-[#F4EFF1] bg-[#FDFDFD]/20 shadow-[2px_2px_4px_0_#C7A6AF] backdrop-blur-lg backdrop-saturate-150 md:max-w-[75%] md:rounded-[10px] md:shadow-[3px_3px_6px_0_#C7A6AF] lg:max-w-4xl lg:rounded-[12px] lg:shadow-[4px_4px_8px_0_#C7A6AF]">
@@ -46,6 +32,16 @@ export function HeroCard() {
         className="digitalcasa-cursor"
       >
         <AboutMeContent />
+      </Modal>
+
+      <Modal
+        isOpen={isContactOpen}
+        onClose={() => setIsContactOpen(false)}
+        title="Let's talk"
+        roomNumber={6}
+        className="digitalcasa-cursor"
+      >
+        <ContactFormContent />
       </Modal>
 
       {/* Upper nav bar — kept visible on mobile for the accent bg, but empty there; buttons only show md and up (they move to the stacked column below on mobile) */}
@@ -75,7 +71,7 @@ export function HeroCard() {
       {/* Lower nav bar — md and up only */}
       <div className="hidden flex-wrap items-center justify-center gap-2 border-t border-surface bg-[#F4EFF1] px-4 py-2 md:flex lg:gap-3 lg:px-6 lg:py-0">
         {BOTTOM_NAV.map((label) => (
-          <NavPill key={label} label={label} />
+          <NavPill key={label} label={label} onClick={onNavClick(label)} />
         ))}
       </div>
 
