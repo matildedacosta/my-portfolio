@@ -71,16 +71,35 @@ export function HeroCard() {
             "linear-gradient(rgba(244, 239, 241, 0.75), rgba(244, 239, 241, 0.75)), url('/home-draft-textures/brick-wall-texture.jpg')",
           backgroundSize: 'cover',
           backgroundPosition: 'center',
+          // Lets the heading size itself off this div's own width (see cqw
+          // below) instead of the viewport, so it scales correctly even once
+          // the card's max-width caps out and stops tracking the viewport.
+          containerType: 'inline-size',
         }}
       >
-        <h1
-          className="mx-auto max-w-[20rem] text-center text-xl uppercase leading-tight tracking-wider text-[#855866] md:max-w-[22rem] md:text-3xl lg:max-w-[40rem] lg:text-5xl"
-          style={{ fontFamily: 'var(--font-draft-heading)' }}
-        >
-          Let&apos;s build
-          <br />a digital home
-          <br />for your business
-        </h1>
+        <div className="flex flex-col items-center gap-2">
+          <h1
+            className="text-center uppercase leading-tight tracking-wider text-[#855866]"
+            style={{
+              fontFamily: 'var(--font-draft-heading)',
+              // Scales with the container's own width (not the viewport), so
+              // the longest line always spans roughly the same share of it
+              // and never has to wrap further or overflow at any screen
+              // size. Recalibrated for the longer of the two lines below
+              // ("Let's build a digital home", 27 characters) now that the
+              // phrase breaks in two instead of being one long line.
+              fontSize: 'clamp(0.6rem, 4.2cqw, 2.5rem)',
+            }}
+          >
+            <span className="whitespace-nowrap">Let&apos;s build a digital home</span>
+            <br />
+            <span className="whitespace-nowrap">for your business</span>
+          </h1>
+
+          <p className="text-[10px] font-medium text-[#855866]  lg:text-xs">
+           From Marketing Websites, to Web Apps, and More.
+          </p>
+        </div>
       </div>
 
       {/* All nav links — stacked full-width column on mobile, a wrapped row from md up */}

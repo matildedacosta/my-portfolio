@@ -60,14 +60,18 @@ export function Modal({
   return createPortal(
     <div className={`fixed inset-0 z-[1000] flex items-center justify-center ${className}`}>
       {/* Backdrop */}
-      <div className="absolute inset-0 bg-black/40" aria-hidden="true" onClick={onClose} />
+      <div
+        className="modal-backdrop-in absolute inset-0 bg-black/40"
+        aria-hidden="true"
+        onClick={onClose}
+      />
 
       {/* Panel — full screen on mobile/small tablet, contained dialog from lg up */}
       <div
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className={`relative flex h-full w-full flex-col bg-off-white lg:w-auto lg:min-w-[32rem] lg:max-w-[54rem] lg:rounded-2xl xl:max-w-[68rem] ${fixedHeight ? 'lg:h-[85vh]' : 'lg:h-auto lg:max-h-[85vh]'}`}
+        className={`modal-panel-in relative flex h-full w-full flex-col bg-off-white lg:w-auto lg:min-w-[32rem] lg:max-w-[54rem] lg:rounded-2xl xl:max-w-[68rem] ${fixedHeight ? 'lg:h-[85vh]' : 'lg:h-auto lg:max-h-[85vh]'}`}
       >
         {/* Sticky header — title (with the "Room" label) and close button stay put while content scrolls */}
         <div className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-surface bg-off-white px-6 py-4 lg:px-8 lg:py-5">
