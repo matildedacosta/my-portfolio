@@ -237,6 +237,16 @@ h3 {
   cursor: pointer;
 }
 
+/* Disabled buttons should show the forbidden cursor, not the pointer above.
+   This has to be written explicitly (rather than relying on Tailwind's
+   disabled:cursor-not-allowed utility) because Tailwind's utilities compile
+   into a @layer, and unlayered CSS like the rule above always wins over a
+   layered one regardless of specificity. */
+.digitalcasa-cursor button:disabled,
+.digitalcasa-cursor button:disabled * {
+  cursor: not-allowed;
+}
+
 /* Hide scrollbars globally across all browsers */
 * {
   scrollbar-width: none; /* Firefox */

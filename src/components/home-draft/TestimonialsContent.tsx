@@ -1,0 +1,76 @@
+'use client';
+
+import { references } from '@/utils/data/references';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { useState } from 'react';
+
+// How many testimonials show per page — adjust per breakpoint once reviewed.
+const PAGE_SIZE = 3;
+const PAGE_COUNT = Math.ceil(references.length / PAGE_SIZE);
+
+export function TestimonialsContent() {
+  const [page, setPage] = useState(0);
+
+  const start = page * PAGE_SIZE;
+  const visible = references.slice(start, start + PAGE_SIZE);
+
+  return (
+    <div className="flex min-h-full flex-col justify-between gap-4">
+      <div className="flex flex-col gap-4">
+        <div>
+          <h3 className="mb-1 text-base font-semibold text-black lg:text-md">
+            Hear from the people who&apos;ve worked with me
+          </h3>
+          <p className="text-sm font-light text-black/70 lg:text-sm">
+            I&apos;ve had the pleasure of working with people from all corners of the world and
+            all kinds of backgrounds, from marketing, tech, design, finance, and everything in
+            between. Here&apos;s a little book of words they&apos;ve kindly shared.
+          </p>
+        </div>
+
+        <div className="h-px bg-primary/10" aria-hidden="true" />
+
+        <div className="flex flex-col gap-6">
+          {visible.map((reference) => (
+            <div key={reference.name} className="flex flex-col gap-1.5">
+              <p className="text-sm leading-relaxed text-black">&ldquo;{reference.text}&rdquo;</p>
+              <p className="flex flex-wrap items-center gap-1.5 text-[11px] text-black/70">
+                <span className="font-semibold text-primary">{reference.name}</span>
+                <span className="h-1 w-1 shrink-0 rounded-full bg-primary" aria-hidden="true" />
+                <span>
+                  {reference.role} @ {reference.company}
+                </span>
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {PAGE_COUNT > 1 && (
+        <div className="sticky bottom-0 flex items-center justify-end gap-4 bg-off-white pt-4">
+          <button
+            type="button"
+            onClick={() => setPage((p) => Math.max(p - 1, 0))}
+            disabled={page === 0}
+            aria-label="Previous testimonials"
+            className="text-primary transition-opacity hover:opacity-70 disabled:cursor-not-allowed disabled:opacity-30"
+          >
+            <ChevronLeft size={22} />
+          </button>
+          <span className="text-xs tabular-nums text-black/60">
+            {page + 1} / {PAGE_COUNT}
+          </span>
+          <button
+            type="button"
+            onClick={() => setPage((p) => Math.min(p + 1, PAGE_COUNT - 1))}
+            disabled={page === PAGE_COUNT - 1}
+            aria-label="Next testimonials"
+            className="text-primary transition-opacity hover:opacity-70 disabled:cursor-not-allowed disabled:opacity-30"
+          >
+            <ChevronRight size={22} />
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}

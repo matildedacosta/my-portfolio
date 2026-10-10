@@ -5,6 +5,7 @@ import { Modal } from '@/components/core/Modal';
 import { AboutMeContent } from '@/components/home-draft/AboutMeContent';
 import { ContactFormContent } from '@/components/home-draft/ContactFormContent';
 import { NavPill } from '@/components/home-draft/NavPill';
+import { TestimonialsContent } from '@/components/home-draft/TestimonialsContent';
 
 const TOP_NAV_PRIMARY = ['About me', 'Services'];
 const TOP_NAV_SECONDARY = ['Projects', 'Skills & experience'];
@@ -14,10 +15,12 @@ const ALL_NAV = [...TOP_NAV_PRIMARY, ...TOP_NAV_SECONDARY, ...BOTTOM_NAV];
 
 export function HeroCard() {
   const [isAboutOpen, setIsAboutOpen] = useState(false);
+  const [isTestimonialsOpen, setIsTestimonialsOpen] = useState(false);
   const [isContactOpen, setIsContactOpen] = useState(false);
 
   const onNavClick = (label: string) => {
     if (label === 'About me') return () => setIsAboutOpen(true);
+    if (label === 'Testimonials') return () => setIsTestimonialsOpen(true);
     if (label === "Let's work together") return () => setIsContactOpen(true);
     return undefined;
   };
@@ -32,6 +35,17 @@ export function HeroCard() {
         className="digitalcasa-cursor"
       >
         <AboutMeContent />
+      </Modal>
+
+      <Modal
+        isOpen={isTestimonialsOpen}
+        onClose={() => setIsTestimonialsOpen(false)}
+        title="Testimonials"
+        roomNumber={5}
+        className="digitalcasa-cursor"
+        fixedHeight
+      >
+        <TestimonialsContent />
       </Modal>
 
       <Modal

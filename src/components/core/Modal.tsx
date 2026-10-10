@@ -17,10 +17,24 @@ interface ModalProps {
    * to be re-applied here to still reach the modal's content.
    */
   className?: string;
+  /**
+   * Keep the lg+ dialog at a constant height instead of auto-sizing to its
+   * content — useful for paginated content so the modal doesn't grow/shrink
+   * as you navigate between pages.
+   */
+  fixedHeight?: boolean;
   children?: React.ReactNode;
 }
 
-export function Modal({ isOpen, onClose, title, roomNumber, className = '', children }: ModalProps) {
+export function Modal({
+  isOpen,
+  onClose,
+  title,
+  roomNumber,
+  className = '',
+  fixedHeight = false,
+  children,
+}: ModalProps) {
   useEffect(() => {
     if (!isOpen) return;
 
@@ -53,7 +67,7 @@ export function Modal({ isOpen, onClose, title, roomNumber, className = '', chil
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className="relative flex h-full w-full flex-col bg-off-white lg:h-auto lg:max-h-[85vh] lg:w-auto lg:min-w-[32rem] lg:max-w-[54rem] lg:rounded-2xl xl:max-w-[68rem]"
+        className={`relative flex h-full w-full flex-col bg-off-white lg:w-auto lg:min-w-[32rem] lg:max-w-[54rem] lg:rounded-2xl xl:max-w-[68rem] ${fixedHeight ? 'lg:h-[85vh]' : 'lg:h-auto lg:max-h-[85vh]'}`}
       >
         {/* Sticky header — title (with the "Room" label) and close button stay put while content scrolls */}
         <div className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-surface bg-off-white px-6 py-4 lg:px-8 lg:py-5">
