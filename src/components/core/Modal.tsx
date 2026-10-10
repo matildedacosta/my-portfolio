@@ -76,7 +76,7 @@ export function Modal({
         {/* Sticky header — title (with the "Room" label) and close button stay put while content scrolls */}
         <div className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-surface bg-off-white px-6 py-4 lg:px-8 lg:py-5">
           {title && (
-            <h2 className="flex items-center gap-2 text-xl font-semibold text-black">
+            <h2 className="flex items-center gap-2 text-base font-semibold text-black md:text-lg lg:text-xl">
               {roomNumber !== undefined && (
                 <>
                   <span className="text-primary">Room {roomNumber}</span>

@@ -5,21 +5,31 @@ import { Modal } from '@/components/core/Modal';
 import { AboutMeContent } from '@/components/home-draft/AboutMeContent';
 import { ContactFormContent } from '@/components/home-draft/ContactFormContent';
 import { NavPill } from '@/components/home-draft/NavPill';
+import { SkillsContent } from '@/components/home-draft/SkillsContent';
 import { TaglineMarquee } from '@/components/home-draft/TaglineMarquee';
 import { TestimonialsContent } from '@/components/home-draft/TestimonialsContent';
 
 // All nav links live in the one bar below the hero content, in this order —
 // stacked full-width on mobile, a wrapped row from md up. The bar above is
 // kept as an empty accent strip at every breakpoint.
-const ALL_NAV = ['About', 'Services', 'Projects', 'Skills & experience', 'Testimonials', "Let's work together"];
+const ALL_NAV = [
+  'About',
+  'Projects',
+  'Services',
+  'Skills & Technologies',
+  'Testimonials',
+  "Let's work together",
+];
 
 export function HeroCard() {
   const [isAboutOpen, setIsAboutOpen] = useState(false);
+  const [isSkillsOpen, setIsSkillsOpen] = useState(false);
   const [isTestimonialsOpen, setIsTestimonialsOpen] = useState(false);
   const [isContactOpen, setIsContactOpen] = useState(false);
 
   const onNavClick = (label: string) => {
     if (label === 'About') return () => setIsAboutOpen(true);
+    if (label === 'Skills & Technologies') return () => setIsSkillsOpen(true);
     if (label === 'Testimonials') return () => setIsTestimonialsOpen(true);
     if (label === "Let's work together") return () => setIsContactOpen(true);
     return undefined;
@@ -35,6 +45,17 @@ export function HeroCard() {
         className="digitalcasa-cursor"
       >
         <AboutMeContent />
+      </Modal>
+
+      <Modal
+        isOpen={isSkillsOpen}
+        onClose={() => setIsSkillsOpen(false)}
+        title="Skills & Technologies"
+        roomNumber={4}
+        className="digitalcasa-cursor"
+        fixedHeight
+      >
+        <SkillsContent />
       </Modal>
 
       <Modal

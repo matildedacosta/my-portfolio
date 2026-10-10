@@ -18,10 +18,10 @@ export function TestimonialsContent() {
     <div className="flex min-h-full flex-col justify-between gap-4">
       <div className="flex flex-col gap-4">
         <div>
-          <h3 className="mb-1 text-base font-semibold text-black lg:text-md">
+          <h3 className="mb-1 text-base font-semibold text-black">
             Hear from the people who&apos;ve worked with me
           </h3>
-          <p className="text-sm font-light text-black/70 lg:text-sm">
+          <p className="text-sm font-light text-black/70">
             I&apos;ve had the pleasure of working with people from all corners of the world and
             all kinds of backgrounds, from marketing, tech, design, finance, and everything in
             between. Here&apos;s a little book of words they&apos;ve kindly shared.
@@ -38,7 +38,14 @@ export function TestimonialsContent() {
             >
               <p className="text-sm leading-relaxed text-black">&ldquo;{reference.text}&rdquo;</p>
               <p className="flex flex-wrap items-center gap-1.5 text-[11px] text-black/70">
-                <span className="font-semibold text-primary">{reference.name}</span>
+                <a
+                  href={reference.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-primary underline"
+                >
+                  {reference.name}
+                </a>
                 <span className="h-1 w-1 shrink-0 rounded-full bg-primary" aria-hidden="true" />
                 <span>
                   {reference.role} @ {reference.company}
