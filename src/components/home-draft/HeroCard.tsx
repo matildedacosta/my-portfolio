@@ -5,13 +5,13 @@ import { Modal } from '@/components/core/Modal';
 import { AboutMeContent } from '@/components/home-draft/AboutMeContent';
 import { ContactFormContent } from '@/components/home-draft/ContactFormContent';
 import { NavPill } from '@/components/home-draft/NavPill';
+import { TaglineMarquee } from '@/components/home-draft/TaglineMarquee';
 import { TestimonialsContent } from '@/components/home-draft/TestimonialsContent';
 
-const TOP_NAV_PRIMARY = ['About me', 'Services'];
-const TOP_NAV_SECONDARY = ['Projects', 'Skills & experience'];
-const BOTTOM_NAV = ['Testimonials', "Let's work together"];
-// Below md, the two nav bars collapse into one full-width stacked column.
-const ALL_NAV = [...TOP_NAV_PRIMARY, ...TOP_NAV_SECONDARY, ...BOTTOM_NAV];
+// All nav links live in the one bar below the hero content, in this order —
+// stacked full-width on mobile, a wrapped row from md up. The bar above is
+// kept as an empty accent strip at every breakpoint.
+const ALL_NAV = ['About', 'Services', 'Projects', 'Skills & experience', 'Testimonials', "Let's work together"];
 
 export function HeroCard() {
   const [isAboutOpen, setIsAboutOpen] = useState(false);
@@ -19,7 +19,7 @@ export function HeroCard() {
   const [isContactOpen, setIsContactOpen] = useState(false);
 
   const onNavClick = (label: string) => {
-    if (label === 'About me') return () => setIsAboutOpen(true);
+    if (label === 'About') return () => setIsAboutOpen(true);
     if (label === 'Testimonials') return () => setIsTestimonialsOpen(true);
     if (label === "Let's work together") return () => setIsContactOpen(true);
     return undefined;
@@ -51,24 +51,15 @@ export function HeroCard() {
       <Modal
         isOpen={isContactOpen}
         onClose={() => setIsContactOpen(false)}
-        title="Let's talk"
+        title="Contact"
         roomNumber={6}
         className="digitalcasa-cursor"
       >
         <ContactFormContent />
       </Modal>
 
-      {/* Upper nav bar — kept visible on mobile for the accent bg, but empty there; buttons only show md and up (they move to the stacked column below on mobile) */}
-      <div className="flex flex-wrap items-center justify-center gap-2 border-b border-surface bg-[#F4EFF1] px-4 py-2 lg:gap-3 lg:px-6 lg:py-0">
-        {[...TOP_NAV_PRIMARY, ...TOP_NAV_SECONDARY].map((label) => (
-          <NavPill
-            key={label}
-            label={label}
-            onClick={onNavClick(label)}
-            className="hidden md:inline-block"
-          />
-        ))}
-      </div>
+      {/* Upper nav bar — all nav links live in the bar below, this one just carries the tagline as a continuous scrolling loop */}
+      <TaglineMarquee />
 
       {/* Main container */}
       <div
@@ -83,7 +74,7 @@ export function HeroCard() {
         }}
       >
         <h1
-          className="mx-auto max-w-[17rem] text-center text-2xl uppercase leading-tight tracking-wider text-[#855866] md:max-w-[22rem] md:text-3xl lg:max-w-[34rem] lg:text-5xl"
+          className="mx-auto max-w-[20rem] text-center text-xl uppercase leading-tight tracking-wider text-[#855866] md:max-w-[22rem] md:text-3xl lg:max-w-[40rem] lg:text-5xl"
           style={{ fontFamily: 'var(--font-draft-heading)' }}
         >
           Let&apos;s build
@@ -92,21 +83,14 @@ export function HeroCard() {
         </h1>
       </div>
 
-      {/* Lower nav bar — md and up only */}
-      <div className="hidden flex-wrap items-center justify-center gap-2 border-t border-surface bg-[#F4EFF1] px-4 py-2 md:flex lg:gap-3 lg:px-6 lg:py-0">
-        {BOTTOM_NAV.map((label) => (
-          <NavPill key={label} label={label} onClick={onNavClick(label)} />
-        ))}
-      </div>
-
-      {/* Mobile-only: every nav link, stacked in one full-width column below the hero content */}
-      <div className="flex flex-col gap-1.5 border-t border-surface bg-[#F4EFF1] px-3 py-3 md:hidden">
+      {/* All nav links — stacked full-width column on mobile, a wrapped row from md up */}
+      <div className="flex flex-col gap-1.5 border-t border-surface bg-[#F4EFF1] px-3 py-3 md:flex-row md:flex-wrap md:items-center md:justify-center md:gap-2 md:px-4 md:py-2 lg:gap-3 lg:px-6 lg:py-2">
         {ALL_NAV.map((label) => (
           <NavPill
             key={label}
             label={label}
             onClick={onNavClick(label)}
-            className="w-full"
+            className="w-full md:w-auto"
           />
         ))}
       </div>

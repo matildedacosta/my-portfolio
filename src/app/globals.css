@@ -223,6 +223,32 @@ h3 {
   }
 }
 
+/* Home-draft — tagline marquee: the track holds several copies of the phrase
+   back-to-back, and scrolling by exactly one copy's width (passed in via
+   --marquee-shift, since it depends on how many copies are rendered) loops
+   seamlessly. Needs enough copies that the track is always wider than the
+   container, on any screen size — 2 copies is only safe if the container is
+   narrower than one phrase, which fails once the bar is wider than that
+   (desktop), even though it looks fine on a narrow mobile bar. */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(var(--marquee-shift, -50%));
+  }
+}
+
+.marquee-track {
+  animation: marquee 16s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
 /* Home-draft — custom digitalcasa cursor */
 .digitalcasa-cursor,
 .digitalcasa-cursor * {

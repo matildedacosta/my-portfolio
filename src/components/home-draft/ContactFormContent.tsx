@@ -183,7 +183,7 @@ export function ContactFormContent() {
         )}
 
         <NavPill
-          label={isSubmitting ? 'Sending...' : 'Send Message'}
+          label={isSubmitting ? 'Sending...' : 'Contact'}
           type="submit"
           variant="inverted"
           disabled={isSubmitting}

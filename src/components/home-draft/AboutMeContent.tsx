@@ -16,6 +16,22 @@ export function AboutMeContent() {
       <p className="mb-4">Alô! My name is Matilde da Costa.</p>
 
       <p className="mb-4">
+        <span className="font-semibold">
+          I&apos;ve created digitalcasa to help anyone who wants a digital home for their business
+          or their craft
+        </span>
+        , whether that&apos;s a portfolio, a marketing website, or an app. It should be an
+        inviting space, one where whoever arrives understands straight away what you want to
+        share with the world. My role is to{' '}
+        <span className="font-semibold">take your intention and translate it into something
+        real</span>
+        : a place that invites the right people to knock, take a proper house tour, and get to
+        know exactly what you want to share.
+      </p>
+
+      <p className="mb-4 italic">Now, a little bit about me and my journey here...</p>
+
+      <p className="mb-4">
         I am an avid student, and I have been learning as much as I can from a variety of
         different avenues of knowledge. I have studied Music and Pedagogy, alongside Web
         Development and its many intricacies. In learning Web Development, I dove into the world

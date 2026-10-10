@@ -30,9 +30,12 @@ export function TestimonialsContent() {
 
         <div className="h-px bg-primary/10" aria-hidden="true" />
 
-        <div className="flex flex-col gap-6">
+        <div className="flex flex-col gap-4">
           {visible.map((reference) => (
-            <div key={reference.name} className="flex flex-col gap-1.5">
+            <div
+              key={reference.name}
+              className="flex flex-col gap-1.5 rounded-[8px] bg-[#F4EFF1] py-2 px-3 md:rounded-[10px] lg:rounded-[12px]"
+            >
               <p className="text-sm leading-relaxed text-black">&ldquo;{reference.text}&rdquo;</p>
               <p className="flex flex-wrap items-center gap-1.5 text-[11px] text-black/70">
                 <span className="font-semibold text-primary">{reference.name}</span>
