@@ -8,10 +8,19 @@ interface ModalProps {
   isOpen: boolean;
   onClose: () => void;
   title?: string;
+  /** Shows a "• Room N" label in the primary color before the title. */
+  roomNumber?: number;
+  /**
+   * Extra classes for the portal's root element. The modal renders into
+   * `document.body` via a portal, outside whatever DOM subtree it was
+   * opened from — so page-scoped classes (e.g. a custom-cursor scope) need
+   * to be re-applied here to still reach the modal's content.
+   */
+  className?: string;
   children?: React.ReactNode;
 }
 
-export function Modal({ isOpen, onClose, title, children }: ModalProps) {
+export function Modal({ isOpen, onClose, title, roomNumber, className = '', children }: ModalProps) {
   useEffect(() => {
     if (!isOpen) return;
 
@@ -35,7 +44,7 @@ export function Modal({ isOpen, onClose, title, children }: ModalProps) {
   if (!isOpen) return null;
 
   return createPortal(
-    <div className="fixed inset-0 z-[1000] flex items-center justify-center">
+    <div className={`fixed inset-0 z-[1000] flex items-center justify-center ${className}`}>
       {/* Backdrop */}
       <div className="absolute inset-0 bg-black/40" aria-hidden="true" onClick={onClose} />
 
@@ -44,19 +53,33 @@ export function Modal({ isOpen, onClose, title, children }: ModalProps) {
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className="relative flex h-full w-full flex-col overflow-y-auto bg-off-white p-6 lg:h-auto lg:max-h-[85vh] lg:w-auto lg:min-w-[28rem] lg:max-w-2xl lg:rounded-2xl lg:p-8"
+        className="relative flex h-full w-full flex-col bg-off-white lg:h-auto lg:max-h-[85vh] lg:w-auto lg:min-w-[32rem] lg:max-w-[54rem] lg:rounded-2xl xl:max-w-[68rem]"
       >
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Close"
-          className="absolute right-4 top-4 text-black/60 transition-colors hover:text-black"
-        >
-          <X size={22} />
-        </button>
+        {/* Sticky header — title (with the "Room" label) and close button stay put while content scrolls */}
+        <div className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-surface bg-off-white px-6 py-4 lg:px-8 lg:py-5">
+          {title && (
+            <h2 className="flex items-center gap-2 text-xl font-semibold text-black">
+              {roomNumber !== undefined && (
+                <>
+                  <span className="text-primary">Room {roomNumber}</span>
+                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />
+                </>
+              )}
+              <span>{title}</span>
+            </h2>
+          )}
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close"
+            className="shrink-0 text-black/60 transition-colors hover:text-black"
+          >
+            <X size={22} />
+          </button>
+        </div>
 
-        {title && <h2 className="mb-4 pr-8 text-xl font-semibold text-black">{title}</h2>}
-        {children}
+        {/* Scrollable content */}
+        <div className="flex-1 overflow-y-auto p-6 lg:p-8 xl:p-10">{children}</div>
       </div>
     </div>,
     document.body
