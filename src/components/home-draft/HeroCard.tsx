@@ -71,9 +71,19 @@ export function HeroCard() {
       </div>
 
       {/* Main container */}
-      <div className="flex flex-1 items-center justify-center px-5 py-6 md:px-7 md:py-8 lg:px-10 lg:py-10">
+      <div
+        className="flex flex-1 items-center justify-center px-5 py-6 md:px-7 md:py-8 lg:px-10 lg:py-10"
+        style={{
+          // Very subtle wash in the same color as the top/bottom nav bars
+          // (#F4EFF1), rather than a blur, so the photo still reads clearly.
+          backgroundImage:
+            "linear-gradient(rgba(244, 239, 241, 0.75), rgba(244, 239, 241, 0.75)), url('/home-draft-textures/brick-wall-texture.jpg')",
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+        }}
+      >
         <h1
-          className="mx-auto max-w-[17rem] text-center text-2xl uppercase leading-tight tracking-tight md:max-w-[22rem] md:text-3xl lg:max-w-[34rem] lg:text-5xl"
+          className="mx-auto max-w-[17rem] text-center text-2xl uppercase leading-tight tracking-wider text-[#855866] md:max-w-[22rem] md:text-3xl lg:max-w-[34rem] lg:text-5xl"
           style={{ fontFamily: 'var(--font-draft-heading)' }}
         >
           Let&apos;s build
