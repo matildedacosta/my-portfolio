@@ -234,7 +234,7 @@ h3 {
 .digitalcasa-cursor [role='button'],
 .digitalcasa-cursor a *,
 .digitalcasa-cursor button * {
-  cursor: url('/digitalcasa-pointer-cursor.svg') 8 1, pointer;
+  cursor: pointer;
 }
 
 /* Hide scrollbars globally across all browsers */
