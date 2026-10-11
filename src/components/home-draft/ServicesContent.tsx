@@ -1,7 +1,29 @@
 'use client';
 
-import { ChevronLeft, ChevronRight, Globe, Layers, ScanSearch, Users } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import {
+  Archive,
+  ArrowRightLeft,
+  Blocks,
+  Bug,
+  ChevronLeft,
+  ChevronRight,
+  FileText,
+  FlaskConical,
+  Gauge,
+  Globe,
+  Layers,
+  PenTool,
+  RefreshCw,
+  Rocket,
+  ScanSearch,
+  Server,
+  ShieldAlert,
+  Sparkles,
+  Users,
+  Wallet,
+  Zap,
+} from 'lucide-react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { NavPill } from '@/components/home-draft/NavPill';
 
 // Same services/icons/copy as the live site's Services section — just
@@ -11,37 +33,115 @@ const SERVICES = [
     icon: Globe,
     title: 'Landing Pages & Marketing Sites',
     description: [
-      'A well-built landing page can make or break a first impression. I build fast, polished sites in React, Next.js or Framer that are easy to maintain and built to convert.',
-      "If you have brand guidelines or design references, I can handle the design too — though I'll always be upfront about what falls within my remit as a developer, not a designer.",
+      <Fragment key="intro">
+        <span className="font-semibold">
+          The intention behind your project drives every decision
+        </span>{' '}
+        in designing, building, and orchestrating its launch. If we&apos;re building a
+        portfolio, your craft&apos;s identity needs to shine through the page&apos;s skeleton
+        and live in the small details that invite the viewer to navigate. If it&apos;s a
+        marketing website, SEO and the placement of calls to action are fundamental to remind
+        the guest of the value of the product and guide them to convert.
+      </Fragment>,
+
+      <span key="role" className="font-semibold">
+        My role here is to understand that intention and execute the right solution, using the
+        tools that fit the job.
+      </span>,
     ],
-    pricingModel: 'Fixed price — defined through a scoping conversation.',
+    pills: [
+      { label: 'Create from scratch', icon: Sparkles },
+      { label: 'Build from design', icon: PenTool },
+      { label: 'Website migration', icon: ArrowRightLeft },
+      { label: 'Website optimisation', icon: Gauge },
+      { label: 'Hosting', icon: Server },
+    ],
+    pricingModel: 'Fixed price · defined through a scoping conversation.',
   },
   {
     icon: Layers,
     title: 'Frontend Project Lead',
     description: [
-      "Need someone to take ownership of a frontend project from start to finish? I'll handle the architecture, lead the build in React or Next.js, and make sure what gets shipped is solid, scalable and well-documented.",
-      'This goes beyond writing code — I bridge the gap between product decisions and technical execution so nothing gets lost in translation.',
+      <Fragment key="intro">
+        Need someone to{' '}
+        <span className="font-semibold">build the foundation of your frontend project</span>?
+        When the core is well thought out, executed with intention, and built systematically,
+        it pays off down the line: you save money, gain a sense of security, and feel more
+        confident adding new features, catching and fixing bugs, and understanding what your
+        app is actually doing.
+      </Fragment>,
+      <span key="closing" className="font-semibold">
+        I love starting projects from the ground up, and just as importantly, I thrive on
+        documenting them well, so you have a clear, easy understanding of what was actually
+        done and how your app works.
+      </span>,
     ],
-    pricingModel: 'Hourly or fixed price — defined through a scoping conversation.',
+    pills: [
+      { label: 'From scratch', icon: Sparkles },
+      { label: 'Error Handling', icon: ShieldAlert },
+      { label: 'Design Patterns', icon: Blocks },
+      { label: 'Testing System', icon: FlaskConical },
+      { label: 'Documentation', icon: FileText },
+    ],
+    pricingModel: 'Hourly or fixed price · defined through a scoping conversation.',
   },
   {
     icon: Users,
     title: 'Embedded Frontend Developer',
     description: [
-      'For teams that need a reliable frontend hand — someone who understands the product, communicates with everyone from designers to backend developers, and gets things done without needing to be micromanaged.',
-      "I work closely with your team on a flexible basis, bringing the same care and product mindset I'd bring if I were in-house. From debugging and refactoring to building out new features, I'm in it with you.",
+      <Fragment key="intro">
+        If you need an{' '}
+        <span className="font-semibold">
+          extra pair of hands for a project or a specific time frame
+        </span>
+        , I&apos;d love to help. I&apos;ve worked across all types of workflow environments,
+        from Agile to Waterfall, with everything from small startups to scale-up companies,
+        handling tight deadlines and fast-paced teams, from hotfixes to complex refactors.
+      </Fragment>,
+      <span key="closing" className="font-semibold">
+        I can help your team breathe a little easier, serving as a driving force for the
+        project.
+      </span>,
     ],
-    pricingModel: 'Hourly — engagement length and availability discussed upfront.',
+    pills: [
+      { label: 'Refactoring', icon: RefreshCw },
+      { label: 'Feature Implementation', icon: Rocket },
+      { label: 'Fast Delivery', icon: Zap },
+      { label: 'Bug Detection', icon: Bug },
+    ],
+    pricingModel: 'Hourly · engagement length and availability discussed upfront.',
   },
   {
     icon: ScanSearch,
     title: 'Frontend Audit & Action Plan',
     description: [
-      "Not sure why your frontend feels slow, fragile, or hard to maintain? I'll go through your codebase, identify what's holding it back, and deliver a clear, prioritised action plan so you know exactly what needs fixing and why.",
-      "You get a documented report you can act on — whether that's with me or your own team.",
+      <Fragment key="intro">
+        Sometimes we move fast in the beginning, and before we know it, the project has grown
+        large, legacy code has piled up, and bugs are popping up out of nowhere. This is where
+        a <span className="font-semibold">Frontend Audit becomes fundamental</span>. It helps
+        us get a clearer picture of what&apos;s actually happening, where the mold is or
+        what&apos;s creating humidity, and{' '}
+        <span className="font-semibold">
+          takes the overwhelm away by defining a list of priorities, going corner by corner to
+          clean the house
+        </span>
+        .
+      </Fragment>,
+      <span key="closing" className="font-semibold">
+        My role here is to perform a thorough diagnosis of your project and deliver a full
+        report covering what&apos;s causing development delays, possible security threats, and
+        vulnerabilities that could lead to bugs, along with an action plan backed by risk
+        analysis.
+      </span>,
     ],
-    pricingModel: 'Hourly — scope and estimated time discussed upfront.',
+    pills: [
+      { label: 'Risk Identification', icon: ShieldAlert },
+      { label: 'Bug Detection', icon: Bug },
+      { label: 'Refactor Opportunities', icon: RefreshCw },
+      { label: 'Performance Bottlenecks', icon: Gauge },
+      { label: 'Legacy Code Diagnosis', icon: Archive },
+    ],
+    pricingModel: 'Hourly · scope and estimated time discussed upfront.',
   },
 ];
 
@@ -78,12 +178,16 @@ export function ServicesContent() {
   };
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-2">
       <div>
         <h3 className="mb-1 text-base font-semibold text-black">
           Let&apos;s choose the blueprint
         </h3>
-        <p className="text-sm font-light text-black/70">
+        <p className="text-sm font-light text-black/70 md:hidden">
+          I&apos;m enthusiastic about the possibility of us working together! If you can&apos;t
+          find anything here resembling what you need, please reach out.
+        </p>
+        <p className="hidden text-sm font-light text-black/70 md:block">
           I&apos;m enthusiastic about the possibility of us working together and committed to
           doing the best work I can for you. If you can&apos;t find anything here resembling
           what you need, please don&apos;t feel discouraged. Reach out and let&apos;s see if
@@ -136,14 +240,37 @@ export function ServicesContent() {
         )}
       </div>
 
-      {/* Copy for the active service */}
+      {/* Copy for the active service — the pills (if this tab has any) sit
+          in a wrapped row right after the first paragraph, before the rest.
+          The min-height on lg+ keeps this region (and so the modal, which
+          sizes itself to its content) a constant size across tabs, sized to
+          fit the longest tab's copy without needing to scroll. */}
       <div className="flex flex-col gap-3">
-        {active.description.map((paragraph) => (
-          <p key={paragraph} className="text-sm leading-relaxed text-black">
-            {paragraph}
-          </p>
-        ))}
-        <p className="text-xs font-light italic text-black/60">{active.pricingModel}</p>
+        <div className="flex flex-col gap-3 lg:min-h-[12rem]">
+          {active.description.map((paragraph, index) => (
+            <Fragment key={index}>
+              <p className="text-xs leading-relaxed text-black md:text-sm">{paragraph}</p>
+              {active.pills && index === 0 && (
+                <div className="flex flex-wrap gap-1.5 md:gap-2">
+                  {active.pills.map((pill) => (
+                    <div
+                      key={pill.label}
+                      className="flex items-center gap-1.5 rounded-[6px] border border-primary/15 bg-primary/10 px-2 py-1 text-xs text-black md:gap-2 md:rounded-[8px] md:px-3 md:py-1.5 md:text-sm lg:rounded-[10px]"
+                    >
+                      <pill.icon className="h-3 w-3 shrink-0 text-primary md:h-3.5 md:w-3.5" />
+                      <span>{pill.label}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </Fragment>
+          ))}
+        </div>
+
+        <div className="flex w-full items-center justify-center gap-1.5 bg-[#F4EFF175] py-2 text-xs font-light text-[#5a3a44]">
+          <Wallet size={14} className="shrink-0" />
+          <span>{active.pricingModel}</span>
+        </div>
       </div>
     </div>
   );

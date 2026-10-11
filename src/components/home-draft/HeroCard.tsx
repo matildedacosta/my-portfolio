@@ -43,7 +43,7 @@ export function HeroCard() {
       <Modal
         isOpen={isAboutOpen}
         onClose={() => setIsAboutOpen(false)}
-        title="About Me"
+        title="About"
         roomNumber={1}
         className="digitalcasa-cursor"
       >
@@ -56,7 +56,6 @@ export function HeroCard() {
         title="Services"
         roomNumber={3}
         className="digitalcasa-cursor"
-        fixedHeight="compact"
       >
         <ServicesContent />
       </Modal>

@@ -4,7 +4,7 @@ import { DraftHeader } from '@/components/home-draft/DraftHeader';
 import { HeroCard } from '@/components/home-draft/HeroCard';
 
 export const metadata: Metadata = {
-  title: 'Digital Casa • Freelance Frontend Development',
+  title: 'Digital Casa • Freelance Web Development',
   description: 'Freelance frontend developer specializing in creating modern, responsive web applications.',
   robots: {
     index: false,
