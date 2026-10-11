@@ -24,7 +24,6 @@ import {
   Zap,
 } from 'lucide-react';
 import { Fragment, useEffect, useRef, useState } from 'react';
-import { NavPill } from '@/components/home-draft/NavPill';
 
 // Same services/icons/copy as the live site's Services section — just
 // reordered per the requested tab order. Curating the wording comes later.
@@ -197,8 +196,10 @@ export function ServicesContent() {
 
       <div className="h-px bg-primary/10" aria-hidden="true" />
 
-      {/* Service tabs — a single-line carousel; the arrows only show up when
-          there's more to scroll to on that side */}
+      {/* Service tabs — a single continuous strip (like the footer bar),
+          segments divided by a faint primary divider; the active segment
+          gets the primary fill + shadow. Still a carousel on narrow
+          screens; the arrows only show up when there's more to scroll to. */}
       <div className="flex items-center gap-1">
         {canScrollLeft && (
           <button
@@ -213,18 +214,26 @@ export function ServicesContent() {
 
         <div
           ref={trackRef}
-          className="flex flex-nowrap gap-1.5 overflow-x-auto scroll-smooth p-1 pb-2 md:gap-2 lg:gap-3"
+          className="flex flex-nowrap items-stretch overflow-x-auto scroll-smooth rounded-[8px] bg-[#F4EFF1] md:rounded-[10px] lg:rounded-[12px]"
         >
           {SERVICES.map(({ icon: Icon, title }, index) => (
-            <NavPill
-              key={title}
-              label={title}
-              icon={<Icon size={14} className="shrink-0" />}
-              variant={index === activeIndex ? 'inverted' : 'default'}
-              size="sm"
-              onClick={() => setActiveIndex(index)}
-              className="shrink-0"
-            />
+            <Fragment key={title}>
+              {index > 0 && (
+                <div className="w-px shrink-0 self-stretch bg-primary/10" aria-hidden="true" />
+              )}
+              <button
+                type="button"
+                onClick={() => setActiveIndex(index)}
+                className={`flex shrink-0 items-center gap-1 whitespace-nowrap px-2 py-1.5 text-xs font-medium transition-colors md:gap-1.5 md:px-2.5 md:py-1.5 md:text-sm lg:px-3 lg:py-2 ${
+                  index === activeIndex
+                    ? 'bg-[#855866] text-[#FDFDFD] shadow-[1.5px_1px_0_0_#E1D2D6] md:shadow-[2px_1px_0_0_#E1D2D6] lg:shadow-[3px_1.5px_0_0_#E1D2D6]'
+                    : 'text-black/70 hover:opacity-70'
+                }`}
+              >
+                <Icon size={13} className="shrink-0" />
+                <span>{title}</span>
+              </button>
+            </Fragment>
           ))}
         </div>
 
@@ -255,9 +264,9 @@ export function ServicesContent() {
                   {active.pills.map((pill) => (
                     <div
                       key={pill.label}
-                      className="flex items-center gap-1.5 rounded-[6px] border border-primary/15 bg-primary/10 px-2 py-1 text-xs text-black md:gap-2 md:rounded-[8px] md:px-3 md:py-1.5 md:text-sm lg:rounded-[10px]"
+                      className="flex items-center gap-1.5 rounded-[6px] border border-primary/15 bg-primary/10 px-2 py-1 text-xs text-black md:gap-2 md:rounded-[8px] md:px-3 md:py-1.5 md:text-sm lg:gap-1.5 lg:rounded-[10px] lg:px-2 lg:py-1 lg:text-xs"
                     >
-                      <pill.icon className="h-3 w-3 shrink-0 text-primary md:h-3.5 md:w-3.5" />
+                      <pill.icon className="h-3 w-3 shrink-0 text-primary md:h-3.5 md:w-3.5 lg:h-3 lg:w-3" />
                       <span>{pill.label}</span>
                     </div>
                   ))}
