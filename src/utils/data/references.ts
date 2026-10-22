@@ -8,6 +8,20 @@ export interface Reference {
 
 export const references: Reference[] = [
   {
+    name: 'Lana Shlafer',
+    role: 'Co-Founder & CMO',
+    company: 'Cashflowy',
+    text: "Matilde has been absolutely fantastic to work with. She's incredibly responsive, professional and thoughtful. What I value most is how she thinks. She looks at the scope of the task and the bigger project, and she asks the key questions that save you from problems later. When she audited our site, she caught things we'd missed and came back with clear options, not just a list of issues. I have nothing but glowing things to say about her.",
+    link: 'https://www.linkedin.com/in/lanashlafer/',
+  },
+  {
+    name: 'Paula G.',
+    role: 'Marketing Director',
+    company: 'Cashflowy',
+    text: 'Matilde is hands down one of the best professionals I’ve ever worked with. She’s incredibly efficient, organized, and an excellent communicator. She understands the vision, asks the right questions, welcomes feedback, and consistently delivers great work. Working with someone so talented, reliable, and easy to collaborate with is genuinely a pleasure. I can’t recommend her enough!',
+    link: 'https://www.linkedin.com/in/paulagutierrezs/',
+  },
+  {
     name: 'Anthony Oliveira',
     role: 'Engineering Lead',
     company: 'tb.lx by Daimler Truck',
