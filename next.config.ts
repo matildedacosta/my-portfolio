@@ -15,9 +15,19 @@ const nextConfig: NextConfig = {
     unoptimized: false,
   },
 
-  // The new home page was built at /home-draft before replacing "/".
   async redirects() {
-    return [{ source: '/home-draft', destination: '/', permanent: true }];
+    return [
+      // The new home page was built at /home-draft before replacing "/".
+      { source: '/home-draft', destination: '/', permanent: true },
+      // The site moved from its Vercel subdomain to digitalcasa.pt. Only the
+      // old production host matches, so preview deployments still work.
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'matildedacosta.vercel.app' }],
+        destination: 'https://www.digitalcasa.pt/:path*',
+        permanent: true,
+      },
+    ];
   },
 };
 
