@@ -6,7 +6,7 @@ A modern, responsive portfolio website showcasing my work as a freelance fronten
 
 ## 🚀 Live Site
 
-Visit the live portfolio at: [matildedacosta.vercel.app](https://matildedacosta.vercel.app)
+Visit the live portfolio at: [www.digitalcasa.pt](https://www.digitalcasa.pt)
 
 ## 🛠️ Tech Stack
 

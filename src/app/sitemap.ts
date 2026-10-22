@@ -1,7 +1,7 @@
 import { MetadataRoute } from 'next';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://matildedacosta.vercel.app';
+  const baseUrl = 'https://www.digitalcasa.pt';
 
   return [
     {

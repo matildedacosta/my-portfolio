@@ -49,7 +49,7 @@ export async function POST(request: Request) {
           <hr style="border: none; border-top: 1px solid #ddd; margin: 30px 0;" />
 
           <p style="color: #666; font-size: 14px;">
-            This email was sent from your portfolio contact form at matildedacosta.vercel.app
+            This email was sent from your portfolio contact form at www.digitalcasa.pt
           </p>
         </div>
       `,

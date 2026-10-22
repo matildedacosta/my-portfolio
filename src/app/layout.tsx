@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://matildedacosta.vercel.app',
+    url: 'https://www.digitalcasa.pt',
     title: 'Matilde da Costa - Product Frontend Developer',
     description:
       'Product Frontend Developer with 3+ years in startup and product teams. Building in React, Next.js, and TypeScript — bridging product thinking and technical execution. Based in Lisbon, open to remote.',
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
-  metadataBase: new URL('https://matildedacosta.vercel.app'),
+  metadataBase: new URL('https://www.digitalcasa.pt'),
 };
 
 export default function RootLayout({
