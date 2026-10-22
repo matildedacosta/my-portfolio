@@ -128,8 +128,8 @@ export function SkillsContent() {
   return (
     <div className="flex flex-col gap-4">
       <div>
-        <h3 className="mb-1 text-base font-semibold text-black">My box of tools and wires</h3>
-        <p className="text-sm font-light text-black/70">
+        <h3 className="mb-1 text-base font-semibold text-black lg:text-lg">My box of tools and wires</h3>
+        <p className="text-sm font-light text-black/70 lg:text-base">
           I have been lucky enough to work across a variety of projects and curious enough to
           ask questions and keep learning. Here&apos;s a glimpse of the skills I&apos;ve picked up
           along the way.

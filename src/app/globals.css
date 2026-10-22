@@ -223,6 +223,39 @@ h3 {
   }
 }
 
+/* Home-draft — Services plaques swing side to side on hover, pivoting from
+   the nail at the top (~13% down the SVG) like a sign hanging on a wall. */
+@keyframes plaque-swing {
+  0% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(5deg);
+  }
+  75% {
+    transform: rotate(-5deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+.plaque-swing {
+  transform-origin: 50% 13%;
+}
+
+.group:hover .plaque-swing,
+.group:focus-visible .plaque-swing {
+  animation: plaque-swing 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .group:hover .plaque-swing,
+  .group:focus-visible .plaque-swing {
+    animation: none;
+  }
+}
+
 /* Home-draft — tagline marquee: the track holds several copies of the phrase
    back-to-back, and scrolling by exactly one copy's width (passed in via
    --marquee-shift, since it depends on how many copies are rendered) loops

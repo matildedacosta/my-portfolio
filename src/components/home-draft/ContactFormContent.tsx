@@ -81,8 +81,8 @@ export function ContactFormContent() {
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <h3 className="mb-1 text-base font-semibold text-black">Let&apos;s work together</h3>
-        <p className="text-sm font-light text-black/70">
+        <h3 className="mb-1 text-base font-semibold text-black lg:text-lg">Let&apos;s work together</h3>
+        <p className="text-sm font-light text-black/70 lg:text-base">
           If you know what you need or just want to have a first conversation, I&apos;d love to
           hear from you.
         </p>
