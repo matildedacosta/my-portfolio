@@ -199,6 +199,168 @@ h3 {
   }
 }
 
+/* Home-draft — gentle wind sway for background leaves */
+@keyframes leaf-sway {
+  0% {
+    transform: rotate(-4deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: rotate(4deg) translate3d(4px, -5px, 0);
+  }
+  100% {
+    transform: rotate(-4deg) translate3d(0, 0, 0);
+  }
+}
+
+.leaf-sway {
+  animation: leaf-sway 9s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leaf-sway {
+    animation: none;
+  }
+}
+
+/* Home-draft — Services plaques (and Projects frames) swing side to side on
+   hover, pivoting from the nail at the top like a sign hanging on a wall:
+   ~13% down the plaque SVGs, ~7% down the frames. */
+@keyframes plaque-swing {
+  0% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(5deg);
+  }
+  75% {
+    transform: rotate(-5deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+.plaque-swing {
+  transform-origin: 50% 13%;
+}
+
+.frame-sway {
+  transform-origin: 50% 7%;
+}
+
+@media (hover: hover) {
+  .group:hover .plaque-swing,
+  .group:hover .frame-sway {
+    animation: plaque-swing 1.6s ease-in-out infinite;
+  }
+}
+
+.group:focus-visible .plaque-swing,
+.group:focus-visible .frame-sway {
+  animation: plaque-swing 1.6s ease-in-out infinite;
+}
+
+/* On touch screens there's no hover, so a tap plays one quick swing
+   (.wall-pressed, set by WallPicker) before navigating. */
+.wall-pressed .plaque-swing,
+.wall-pressed .frame-sway {
+  animation: plaque-swing 0.6s ease-in-out 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .group:hover .plaque-swing,
+  .group:hover .frame-sway,
+  .group:focus-visible .plaque-swing,
+  .group:focus-visible .frame-sway,
+  .wall-pressed .plaque-swing,
+  .wall-pressed .frame-sway {
+    animation: none;
+  }
+}
+
+/* Home-draft — tagline marquee: the track holds several copies of the phrase
+   back-to-back, and scrolling by exactly one copy's width (passed in via
+   --marquee-shift, since it depends on how many copies are rendered) loops
+   seamlessly. Needs enough copies that the track is always wider than the
+   container, on any screen size — 2 copies is only safe if the container is
+   narrower than one phrase, which fails once the bar is wider than that
+   (desktop), even though it looks fine on a narrow mobile bar. */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(var(--marquee-shift, -50%));
+  }
+}
+
+.marquee-track {
+  animation: marquee 16s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+/* Modal — fade/slide/scale in on open. These are plain "appear" animations:
+   since the modal unmounts entirely on close, a fresh element is inserted
+   into the DOM every time it opens, which is all a CSS animation needs to
+   replay from the start — no enter/exit state to track in JS. */
+@keyframes modal-backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes modal-panel-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(12px);
+  }
+}
+
+.modal-backdrop-in {
+  animation: modal-backdrop-in 0.2s ease-out;
+}
+
+.modal-panel-in {
+  animation: modal-panel-in 0.25s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-backdrop-in,
+  .modal-panel-in {
+    animation: none;
+  }
+}
+
+/* Home-draft — custom digitalcasa cursor */
+.digitalcasa-cursor,
+.digitalcasa-cursor * {
+  cursor: url('/digitalcasa-cursor.svg') 3 2, auto;
+}
+
+.digitalcasa-cursor a,
+.digitalcasa-cursor button,
+.digitalcasa-cursor [role='button'],
+.digitalcasa-cursor a *,
+.digitalcasa-cursor button * {
+  cursor: pointer;
+}
+
+/* Disabled buttons should show the forbidden cursor, not the pointer above.
+   This has to be written explicitly (rather than relying on Tailwind's
+   disabled:cursor-not-allowed utility) because Tailwind's utilities compile
+   into a @layer, and unlayered CSS like the rule above always wins over a
+   layered one regardless of specificity. */
+.digitalcasa-cursor button:disabled,
+.digitalcasa-cursor button:disabled * {
+  cursor: not-allowed;
+}
+
 /* Hide scrollbars globally across all browsers */
 * {
   scrollbar-width: none; /* Firefox */

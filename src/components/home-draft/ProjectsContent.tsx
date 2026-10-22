@@ -1,0 +1,159 @@
+'use client';
+
+import { ExternalLink, Lock } from 'lucide-react';
+import { useState } from 'react';
+import { ImageWithFallback } from '@/components/Image/ImageWithFallback';
+import { Select } from '@/components/core/Select';
+import { RoomHeader } from '@/components/home-draft/RoomHeader';
+import { ScrollTabs } from '@/components/home-draft/ScrollTabs';
+import { WallPicker } from '@/components/home-draft/WallPicker';
+import {
+  DEFAULT_PROJECT_IMAGE,
+  PROJECT_GALLERIES,
+  type DraftProject,
+} from '@/utils/data/home-draft-projects';
+
+const FRAMES = PROJECT_GALLERIES.map(({ frame, label }) => ({ src: frame, label }));
+
+// One project's "museum label": image on the left (top on mobile), then
+// company + link, title, description and tech pills.
+function ProjectLabel({ project }: { project: DraftProject }) {
+  const isComingSoon = project.status === 'coming-soon';
+
+  return (
+    <div className="flex flex-col gap-4 md:flex-row md:items-start md:gap-6">
+      <div className="relative shrink-0 md:w-[45%]">
+        <ImageWithFallback
+          src={project.image ?? DEFAULT_PROJECT_IMAGE}
+          alt={project.title}
+          className="aspect-video w-full rounded-[8px] border border-primary/10 object-cover md:rounded-[10px]"
+        />
+        {isComingSoon && (
+          <span className="absolute left-2 top-2 rounded-[6px] bg-[#855866] px-2 py-0.5 text-xs font-medium text-[#FDFDFD] shadow-[1.5px_1px_0_0_#E1D2D6]">
+            Coming soon
+          </span>
+        )}
+      </div>
+
+      <div className="flex flex-col gap-2 md:flex-1">
+        <div className="flex items-center gap-1.5 text-sm font-medium text-[#855866]">
+          <span>{project.company}</span>
+          {project.url && !isComingSoon && (
+            <a
+              href={project.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Visit ${project.company}`}
+              className="transition-opacity hover:opacity-70"
+            >
+              <ExternalLink size={14} />
+            </a>
+          )}
+        </div>
+        <h4 className="text-lg font-semibold text-black lg:text-xl">{project.title}</h4>
+        <p className="text-sm leading-relaxed text-black">{project.description}</p>
+        <div className="flex flex-wrap gap-2 pt-1">
+          {project.tech.map((tech) => (
+            <span
+              key={tech}
+              className="rounded-[8px] border border-primary/15 bg-primary/10 px-3 py-1 text-sm text-black md:rounded-[10px]"
+            >
+              {tech}
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function ProjectsContent() {
+  const [selectedGallery, setSelectedGallery] = useState<number | null>(null);
+  // Remembered so the mobile carousel reopens on the frame just visited.
+  const [lastGallery, setLastGallery] = useState(0);
+  const [activeProject, setActiveProject] = useState(0);
+  const gallery = selectedGallery === null ? null : PROJECT_GALLERIES[selectedGallery];
+
+  const openGallery = (index: number) => {
+    setSelectedGallery(index);
+    setLastGallery(index);
+    setActiveProject(0);
+  };
+
+  return (
+    // Fixed width from lg up (the dialog otherwise sizes to its content), so
+    // the modal doesn't jump sideways moving between the wall and each type;
+    // the height still follows the content.
+    <div className="flex flex-col gap-4 lg:w-[46rem] xl:w-[58rem]">
+      {/* Intro + divider only on the gallery wall — each type of project
+          goes straight to its tabs. */}
+      {!gallery && (
+        <>
+          <div>
+            <h3 className="mb-1 text-base font-semibold text-black lg:text-lg">
+              The gallery wall
+            </h3>
+            <p className="text-sm font-light text-black/70 lg:text-base">
+              I&apos;ve had the privilege and joy of helping build digital homes for businesses
+              across all kinds of fields, from finance to the music industry to the environmental
+              sector.{' '}
+              <span className="font-semibold">
+                Take a stroll down the hall and stop at whichever frame catches your eye.
+              </span>
+            </p>
+          </div>
+
+          <div className="h-px bg-primary/10" aria-hidden="true" />
+        </>
+      )}
+
+      {gallery ? (
+        <div className="flex flex-col gap-4">
+          <RoomHeader
+            rootLabel="Gallery"
+            currentLabel={gallery.label}
+            backLabel="Back to the gallery wall"
+            onBack={() => setSelectedGallery(null)}
+          />
+          {/* Tab strip from md up, a select on mobile. */}
+          <div className="hidden md:block">
+            <ScrollTabs
+              tabs={gallery.projects.map(({ tabLabel }) => ({ label: tabLabel }))}
+              activeIndex={activeProject}
+              onChange={setActiveProject}
+            />
+          </div>
+          <Select
+            className="md:hidden"
+            compact
+            value={gallery.projects[activeProject].tabLabel}
+            onChange={(label) =>
+              setActiveProject(gallery.projects.findIndex((p) => p.tabLabel === label))
+            }
+            options={gallery.projects.map(({ tabLabel }) => tabLabel)}
+          />
+          <ProjectLabel
+            key={gallery.projects[activeProject].tabLabel}
+            project={gallery.projects[activeProject]}
+          />
+          {gallery.disclaimer && (
+            <div className="flex w-full items-center gap-2 bg-[#F4EFF175] px-3 py-2 text-sm font-light text-[#5a3a44]">
+              <Lock size={16} className="shrink-0" />
+              <span>{gallery.disclaimer}</span>
+            </div>
+          )}
+        </div>
+      ) : (
+        <WallPicker
+          items={FRAMES}
+          onSelect={openGallery}
+          initialIndex={lastGallery}
+          effect="frame"
+          playOnTap
+          mobileItemClassName="max-w-[14rem]"
+          desktopItemClassName="max-w-[13rem]"
+        />
+      )}
+    </div>
+  );
+}
