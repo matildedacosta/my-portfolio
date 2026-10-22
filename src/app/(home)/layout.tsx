@@ -23,7 +23,7 @@ const rubikGlitch = Rubik_Glitch({
   variable: '--font-draft-heading',
 });
 
-export default function HomeDraftLayout({ children }: { children: React.ReactNode }) {
+export default function HomeLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className={`digitalcasa-cursor ${rubikDoodleShadow.variable} ${rubikGlitch.variable}`}>
       {children}

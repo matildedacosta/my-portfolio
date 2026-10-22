@@ -14,6 +14,11 @@ const nextConfig: NextConfig = {
     // Optimize images on-demand (lazy loading)
     unoptimized: false,
   },
+
+  // The new home page was built at /home-draft before replacing "/".
+  async redirects() {
+    return [{ source: '/home-draft', destination: '/', permanent: true }];
+  },
 };
 
 export default nextConfig;

@@ -6,15 +6,9 @@ import { HeroCard } from '@/components/home-draft/HeroCard';
 export const metadata: Metadata = {
   title: 'Digital Casa • Freelance Web Development',
   description: 'Freelance frontend developer specializing in creating modern, responsive web applications.',
-  robots: {
-    index: false,
-    follow: false,
-    nocache: true,
-    googleBot: { index: false, follow: false },
-  },
 };
 
-export default function HomeDraftPage() {
+export default function HomePage() {
   return (
     <main
       className="relative isolate flex min-h-screen flex-col text-[#5A3A44]"
