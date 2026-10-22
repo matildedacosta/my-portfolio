@@ -6,11 +6,11 @@ const SOCIALS = [
   { label: 'Email', href: 'mailto:matildecosta.freelancing@gmail.com', Icon: Mail },
 ];
 
-export function DraftFooter() {
+export function HomeFooter() {
   return (
     <footer className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-5 py-3 text-[10px] md:px-8 md:py-3.5 md:text-[11px] lg:px-10 lg:py-4 lg:text-xs">
       <p>
-        <span className="font-[family-name:var(--font-draft-logo)]">digitalcasa</span> &middot;
+        <span className="font-[family-name:var(--font-home-logo)]">digitalcasa</span> &middot;
         Freelance Product Developer,
         based in Portugal, open to remote.
       </p>

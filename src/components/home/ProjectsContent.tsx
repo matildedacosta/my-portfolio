@@ -4,20 +4,20 @@ import { ExternalLink, Lock } from 'lucide-react';
 import { useState } from 'react';
 import { ImageWithFallback } from '@/components/Image/ImageWithFallback';
 import { Select } from '@/components/core/Select';
-import { RoomHeader } from '@/components/home-draft/RoomHeader';
-import { ScrollTabs } from '@/components/home-draft/ScrollTabs';
-import { WallPicker } from '@/components/home-draft/WallPicker';
+import { RoomHeader } from '@/components/home/RoomHeader';
+import { ScrollTabs } from '@/components/home/ScrollTabs';
+import { WallPicker } from '@/components/home/WallPicker';
 import {
   DEFAULT_PROJECT_IMAGE,
   PROJECT_GALLERIES,
-  type DraftProject,
-} from '@/utils/data/home-draft-projects';
+  type HomeProject,
+} from '@/utils/data/home-projects';
 
 const FRAMES = PROJECT_GALLERIES.map(({ frame, label }) => ({ src: frame, label }));
 
 // One project's "museum label": image on the left (top on mobile), then
 // company + link, title, description and tech pills.
-function ProjectLabel({ project }: { project: DraftProject }) {
+function ProjectLabel({ project }: { project: HomeProject }) {
   const isComingSoon = project.status === 'coming-soon';
 
   return (

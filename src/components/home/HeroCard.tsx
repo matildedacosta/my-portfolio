@@ -2,14 +2,14 @@
 
 import { useState } from 'react';
 import { Modal } from '@/components/core/Modal';
-import { AboutMeContent } from '@/components/home-draft/AboutMeContent';
-import { ContactFormContent } from '@/components/home-draft/ContactFormContent';
-import { NavPill } from '@/components/home-draft/NavPill';
-import { ProjectsContent } from '@/components/home-draft/ProjectsContent';
-import { ServicesContent } from '@/components/home-draft/ServicesContent';
-import { SkillsContent } from '@/components/home-draft/SkillsContent';
-import { TaglineMarquee } from '@/components/home-draft/TaglineMarquee';
-import { TestimonialsContent } from '@/components/home-draft/TestimonialsContent';
+import { AboutMeContent } from '@/components/home/AboutMeContent';
+import { ContactFormContent } from '@/components/home/ContactFormContent';
+import { NavPill } from '@/components/home/NavPill';
+import { ProjectsContent } from '@/components/home/ProjectsContent';
+import { ServicesContent } from '@/components/home/ServicesContent';
+import { SkillsContent } from '@/components/home/SkillsContent';
+import { TaglineMarquee } from '@/components/home/TaglineMarquee';
+import { TestimonialsContent } from '@/components/home/TestimonialsContent';
 
 // All nav links live in the one bar below the hero content, in this order —
 // stacked full-width on mobile, a wrapped row from md up. The bar above is
@@ -115,7 +115,7 @@ export function HeroCard() {
           // Very subtle wash in the same color as the top/bottom nav bars
           // (#F4EFF1), rather than a blur, so the photo still reads clearly.
           backgroundImage:
-            "linear-gradient(rgba(244, 239, 241, 0.75), rgba(244, 239, 241, 0.75)), url('/home-draft-textures/brick-wall-texture.jpg')",
+            "linear-gradient(rgba(244, 239, 241, 0.75), rgba(244, 239, 241, 0.75)), url('/home-textures/brick-wall-texture.jpg')",
           backgroundSize: 'cover',
           backgroundPosition: 'center',
           // Lets the heading size itself off this div's own width (see cqw
@@ -128,7 +128,7 @@ export function HeroCard() {
           <h1
             className="text-center uppercase leading-tight tracking-wider text-[#855866]"
             style={{
-              fontFamily: 'var(--font-draft-heading)',
+              fontFamily: 'var(--font-home-heading)',
               // Scales with the container's own width (not the viewport), so
               // the longest line always spans roughly the same share of it
               // and never has to wrap further or overflow at any screen

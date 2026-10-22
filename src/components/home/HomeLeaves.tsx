@@ -24,7 +24,7 @@ const LEAVES: Leaf[] = [
   { src: 'big-leaf-2-svg.svg', className: 'left-[52%] top-[3%] w-16', tilt: -22, opacity: 0.3, dur: 11, delay: -4.5 },
 ];
 
-export function DraftLeaves() {
+export function HomeLeaves() {
   return (
     <div
       aria-hidden
@@ -38,7 +38,7 @@ export function DraftLeaves() {
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={`/home-draft-svgs/${leaf.src}`}
+            src={`/home-svgs/${leaf.src}`}
             alt=""
             className="leaf-sway block w-full"
             style={{ animationDuration: `${leaf.dur}s`, animationDelay: `${leaf.delay}s` }}

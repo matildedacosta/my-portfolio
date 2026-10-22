@@ -199,7 +199,7 @@ h3 {
   }
 }
 
-/* Home-draft — gentle wind sway for background leaves */
+/* Home — gentle wind sway for background leaves */
 @keyframes leaf-sway {
   0% {
     transform: rotate(-4deg) translate3d(0, 0, 0);
@@ -223,7 +223,7 @@ h3 {
   }
 }
 
-/* Home-draft — Services plaques (and Projects frames) swing side to side on
+/* Home — Services plaques (and Projects frames) swing side to side on
    hover, pivoting from the nail at the top like a sign hanging on a wall:
    ~13% down the plaque SVGs, ~7% down the frames. */
 @keyframes plaque-swing {
@@ -279,7 +279,7 @@ h3 {
   }
 }
 
-/* Home-draft — tagline marquee: the track holds several copies of the phrase
+/* Home — tagline marquee: the track holds several copies of the phrase
    back-to-back, and scrolling by exactly one copy's width (passed in via
    --marquee-shift, since it depends on how many copies are rendered) loops
    seamlessly. Needs enough copies that the track is always wider than the
@@ -337,7 +337,7 @@ h3 {
   }
 }
 
-/* Home-draft — custom digitalcasa cursor */
+/* Home — custom digitalcasa cursor */
 .digitalcasa-cursor,
 .digitalcasa-cursor * {
   cursor: url('/digitalcasa-cursor.svg') 3 2, auto;

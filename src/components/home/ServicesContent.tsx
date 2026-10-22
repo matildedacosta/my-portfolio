@@ -22,9 +22,9 @@ import {
   Zap,
 } from 'lucide-react';
 import { Fragment, useState } from 'react';
-import { RoomHeader } from '@/components/home-draft/RoomHeader';
-import { ScrollTabs } from '@/components/home-draft/ScrollTabs';
-import { WallPicker } from '@/components/home-draft/WallPicker';
+import { RoomHeader } from '@/components/home/RoomHeader';
+import { ScrollTabs } from '@/components/home/ScrollTabs';
+import { WallPicker } from '@/components/home/WallPicker';
 
 // Same services/icons/copy as the live site's Services section — just
 // reordered per the requested tab order. Curating the wording comes later.

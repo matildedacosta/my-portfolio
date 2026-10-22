@@ -80,7 +80,7 @@ export function WallPicker({
       className={`group w-full ${className} ${index === pressedIndex ? 'wall-pressed' : ''}`}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={`/home-draft-svgs/${src}`} alt="" className={`${EFFECT_CLASS[effect]} h-auto w-full`} />
+      <img src={`/home-svgs/${src}`} alt="" className={`${EFFECT_CLASS[effect]} h-auto w-full`} />
     </button>
   );
 
