@@ -9,7 +9,7 @@ const STRUCTURED_DATA = {
   '@type': 'ProfessionalService',
   name: 'Digital Casa',
   url: 'https://www.digitalcasa.pt',
-  image: 'https://www.digitalcasa.pt/og-image.png',
+  image: 'https://www.digitalcasa.pt/og-image.jpg',
   logo: 'https://www.digitalcasa.pt/icon-512.png',
   description:
     'Freelance web development studio by Matilde da Costa: marketing websites, portfolios, blogs and landing pages, from start to launch.',

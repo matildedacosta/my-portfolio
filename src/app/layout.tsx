@@ -8,7 +8,7 @@ const PREVIEW_TITLE = 'Digital Casa · Your digital home, built with intention';
 const PREVIEW_DESCRIPTION =
   'Marketing websites, portfolios and landing pages, designed around what you want them to do. Freelance web development by Matilde da Costa, based in Lisbon.';
 const PREVIEW_IMAGE = {
-  url: '/og-image.png',
+  url: '/og-image.jpg',
   width: 1200,
   height: 630,
   alt: 'Digital Casa: your digital home, built with intention. Websites, portfolios and landing pages.',
