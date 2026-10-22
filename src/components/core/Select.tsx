@@ -8,7 +8,7 @@ interface SelectProps {
   options: readonly string[];
   defaultValue?: string;
   className?: string;
-  /** Smaller, light-pink variant (used in the home draft's modals). */
+  /** Smaller, light-pink variant (used in the home page's modals). */
   compact?: boolean;
 }
 

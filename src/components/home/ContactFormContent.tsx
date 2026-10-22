@@ -2,7 +2,7 @@
 
 import { Clock, Mail, MapPin, MessageSquare } from 'lucide-react';
 import { useState } from 'react';
-import { NavPill } from '@/components/home-draft/NavPill';
+import { NavPill } from '@/components/home/NavPill';
 
 const CONTACT_DETAILS = [
   { Icon: Mail, label: 'matildecosta.freelancing@gmail.com' },

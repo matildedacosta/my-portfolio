@@ -1,13 +1,13 @@
-// Projects for the home draft's Projects modal (the gallery wall), grouped
-// by type — one frame per type. Kept separate from projects.ts so the live
-// site's Projects section stays untouched. Copy is carried over from the
-// live site for now; each type gets reworked (copy, photos) one at a time.
+// Projects for the home page's Projects modal (the gallery wall), grouped
+// by type — one frame per type. Separate from projects.ts, which the
+// archived home page still uses. Copy was carried over from the previous
+// site; each type gets reworked (copy, photos) one at a time.
 
-export const DEFAULT_PROJECT_IMAGE = '/home-draft-svgs/project-default-svg.svg';
+export const DEFAULT_PROJECT_IMAGE = '/home-svgs/project-default-svg.svg';
 
 export type ProjectStatus = 'live' | 'coming-soon';
 
-export interface DraftProject {
+export interface HomeProject {
   // Short, distinct name for the tab strip.
   tabLabel: string;
   company: string;
@@ -24,7 +24,7 @@ export interface ProjectGallery {
   frame: string;
   // Shown in a light strip under the project, e.g. why there are no images.
   disclaimer?: string;
-  projects: DraftProject[];
+  projects: HomeProject[];
 }
 
 export const PROJECT_GALLERIES: ProjectGallery[] = [

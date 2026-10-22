@@ -9,7 +9,7 @@ const ITEMS: { src: string; className: string }[] = [
   { src: 'dog-svg.svg', className: 'right-[4%] bottom-[2%] w-20 rotate-[6deg]' },
 ];
 
-export function DraftScatter() {
+export function HomeScatter() {
   return (
     <div
       aria-hidden
@@ -19,7 +19,7 @@ export function DraftScatter() {
         // eslint-disable-next-line @next/next/no-img-element
         <img
           key={i}
-          src={`/home-draft-svgs/${item.src}`}
+          src={`/home-svgs/${item.src}`}
           alt=""
           className={`absolute ${item.className}`}
         />
