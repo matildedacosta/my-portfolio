@@ -223,8 +223,9 @@ h3 {
   }
 }
 
-/* Home-draft — Services plaques swing side to side on hover, pivoting from
-   the nail at the top (~13% down the SVG) like a sign hanging on a wall. */
+/* Home-draft — Services plaques (and Projects frames) swing side to side on
+   hover, pivoting from the nail at the top like a sign hanging on a wall:
+   ~13% down the plaque SVGs, ~7% down the frames. */
 @keyframes plaque-swing {
   0% {
     transform: rotate(0deg);
@@ -244,14 +245,36 @@ h3 {
   transform-origin: 50% 13%;
 }
 
-.group:hover .plaque-swing,
-.group:focus-visible .plaque-swing {
+.frame-sway {
+  transform-origin: 50% 7%;
+}
+
+@media (hover: hover) {
+  .group:hover .plaque-swing,
+  .group:hover .frame-sway {
+    animation: plaque-swing 1.6s ease-in-out infinite;
+  }
+}
+
+.group:focus-visible .plaque-swing,
+.group:focus-visible .frame-sway {
   animation: plaque-swing 1.6s ease-in-out infinite;
+}
+
+/* On touch screens there's no hover, so a tap plays one quick swing
+   (.wall-pressed, set by WallPicker) before navigating. */
+.wall-pressed .plaque-swing,
+.wall-pressed .frame-sway {
+  animation: plaque-swing 0.6s ease-in-out 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .group:hover .plaque-swing,
-  .group:focus-visible .plaque-swing {
+  .group:hover .frame-sway,
+  .group:focus-visible .plaque-swing,
+  .group:focus-visible .frame-sway,
+  .wall-pressed .plaque-swing,
+  .wall-pressed .frame-sway {
     animation: none;
   }
 }

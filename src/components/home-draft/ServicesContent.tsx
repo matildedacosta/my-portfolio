@@ -5,8 +5,6 @@ import {
   ArrowRightLeft,
   Blocks,
   Bug,
-  ChevronLeft,
-  ChevronRight,
   FileText,
   FlaskConical,
   Gauge,
@@ -23,7 +21,10 @@ import {
   Wallet,
   Zap,
 } from 'lucide-react';
-import { Fragment, useEffect, useRef, useState } from 'react';
+import { Fragment, useState } from 'react';
+import { RoomHeader } from '@/components/home-draft/RoomHeader';
+import { ScrollTabs } from '@/components/home-draft/ScrollTabs';
+import { WallPicker } from '@/components/home-draft/WallPicker';
 
 // Same services/icons/copy as the live site's Services section — just
 // reordered per the requested tab order. Curating the wording comes later.
@@ -285,58 +286,13 @@ export function ServicesContent() {
   const active = SERVICES[activeIndex];
 
   const [selectedPlaque, setSelectedPlaque] = useState<number | null>(null);
+  // Remembered so the mobile carousel reopens on the plaque just visited.
+  const [lastPlaque, setLastPlaque] = useState(0);
   const plaque = selectedPlaque === null ? null : PLAQUES[selectedPlaque];
 
-  const carouselRef = useRef<HTMLDivElement>(null);
-  const [carouselIndex, setCarouselIndex] = useState(0);
-
-  const onCarouselScroll = () => {
-    const el = carouselRef.current;
-    if (!el) return;
-    setCarouselIndex(Math.round(el.scrollLeft / el.clientWidth));
-  };
-
-  // Coming back from a room remounts the carousel at the start — jump it
-  // back to the plaque that was showing so it matches the dots.
-  useEffect(() => {
-    const el = carouselRef.current;
-    if (selectedPlaque !== null || !el) return;
-    el.scrollLeft = carouselIndex * el.clientWidth;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedPlaque]);
-
-  const scrollToPlaque = (index: number) => {
-    const el = carouselRef.current;
-    if (!el) return;
-    el.scrollTo({ left: index * el.clientWidth, behavior: 'smooth' });
-  };
-
-  const trackRef = useRef<HTMLDivElement>(null);
-  const [canScrollLeft, setCanScrollLeft] = useState(false);
-  const [canScrollRight, setCanScrollRight] = useState(false);
-
-  const updateScrollArrows = () => {
-    const el = trackRef.current;
-    if (!el) return;
-    setCanScrollLeft(el.scrollLeft > 1);
-    setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 1);
-  };
-
-  useEffect(() => {
-    updateScrollArrows();
-    const el = trackRef.current;
-    if (!el) return;
-
-    el.addEventListener('scroll', updateScrollArrows, { passive: true });
-    window.addEventListener('resize', updateScrollArrows);
-    return () => {
-      el.removeEventListener('scroll', updateScrollArrows);
-      window.removeEventListener('resize', updateScrollArrows);
-    };
-  }, []);
-
-  const scrollTabs = (direction: 1 | -1) => {
-    trackRef.current?.scrollBy({ left: direction * 200, behavior: 'smooth' });
+  const openPlaque = (index: number) => {
+    setSelectedPlaque(index);
+    setLastPlaque(index);
   };
 
   return (
@@ -372,180 +328,36 @@ export function ServicesContent() {
         </>
       )}
 
-      {/* Plaques — pick one to see its copy, the button returns to the plaques. */}
+      {/* Plaques — pick one to see its copy, the breadcrumb/back link returns. */}
       {plaque ? (
         <div className="flex flex-col gap-3">
-          {/* Breadcrumb on the left, back link on the far right. */}
-          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
-            <nav
-              aria-label="Breadcrumb"
-              className="flex items-center gap-1 text-sm font-medium"
-            >
-              <button
-                type="button"
-                onClick={() => setSelectedPlaque(null)}
-                className="text-black/50 transition-colors hover:text-black/70"
-              >
-                Office
-              </button>
-              <ChevronRight size={14} className="shrink-0 text-black/50" aria-hidden="true" />
-              <span className="text-[#855866]" aria-current="page">
-                {plaque.label}
-              </span>
-            </nav>
-            <button
-              type="button"
-              onClick={() => setSelectedPlaque(null)}
-              className="ml-auto hidden items-center gap-1 text-sm font-medium text-[#855866] transition-opacity hover:opacity-70 md:flex"
-            >
-              <ChevronLeft size={16} className="shrink-0" />
-              <span>Back to the front desk</span>
-            </button>
-          </div>
+          <RoomHeader
+            rootLabel="Office"
+            currentLabel={plaque.label}
+            backLabel="Back to the front desk"
+            onBack={() => setSelectedPlaque(null)}
+          />
           <ServiceRoom service={plaque.service} />
         </div>
       ) : (
-        <>
-          {/* Mobile: one plaque at a time — swipeable (scroll-snap), with dots
-              on top showing there are three and arrows either side. */}
-          <div className="flex flex-col items-center gap-3 py-2 md:hidden">
-            <div className="flex items-center gap-1.5">
-              {PLAQUES.map(({ label }, index) => (
-                <button
-                  key={label}
-                  type="button"
-                  onClick={() => scrollToPlaque(index)}
-                  aria-label={`Show ${label}`}
-                  aria-current={index === carouselIndex}
-                  className={`h-2 rounded-full transition-all ${
-                    index === carouselIndex ? 'w-5 bg-[#855866]' : 'w-2 bg-[#E1D2D6]'
-                  }`}
-                />
-              ))}
-            </div>
-
-            <div className="flex w-full items-center gap-2">
-              <button
-                type="button"
-                onClick={() => scrollToPlaque(carouselIndex - 1)}
-                disabled={carouselIndex === 0}
-                aria-label="Previous"
-                className="shrink-0 text-[#855866] transition-opacity disabled:opacity-30"
-              >
-                <ChevronLeft size={24} />
-              </button>
-
-              <div
-                ref={carouselRef}
-                onScroll={onCarouselScroll}
-                className="scrollbar-hide flex flex-1 snap-x snap-mandatory overflow-x-auto"
-              >
-                {PLAQUES.map(({ src, label }, index) => (
-                  <div key={label} className="flex w-full shrink-0 snap-center justify-center py-2">
-                    <button
-                      type="button"
-                      onClick={() => setSelectedPlaque(index)}
-                      aria-label={label}
-                      className="group w-full max-w-[9rem]"
-                    >
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={`/home-draft-svgs/${src}`}
-                        alt=""
-                        className="plaque-swing h-auto w-full"
-                      />
-                    </button>
-                  </div>
-                ))}
-              </div>
-
-              <button
-                type="button"
-                onClick={() => scrollToPlaque(carouselIndex + 1)}
-                disabled={carouselIndex === PLAQUES.length - 1}
-                aria-label="Next"
-                className="shrink-0 text-[#855866] transition-opacity disabled:opacity-30"
-              >
-                <ChevronRight size={24} />
-              </button>
-            </div>
-          </div>
-
-          <div className="hidden grid-cols-3 gap-6 py-2 md:grid">
-            {PLAQUES.map(({ src, label }, index) => (
-              <button
-                key={label}
-                type="button"
-                onClick={() => setSelectedPlaque(index)}
-                aria-label={label}
-                className="group mx-auto w-full max-w-[10rem]"
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={`/home-draft-svgs/${src}`}
-                  alt=""
-                  className="plaque-swing h-auto w-full"
-                />
-              </button>
-            ))}
-          </div>
-        </>
+        <WallPicker
+          items={PLAQUES}
+          onSelect={openPlaque}
+          initialIndex={lastPlaque}
+          effect="plaque"
+          playOnTap
+          mobileItemClassName="max-w-[9rem]"
+          desktopItemClassName="max-w-[10rem]"
+        />
       )}
 
       {SHOW_TABS && (
         <>
-          {/* Service tabs — a single continuous strip (like the footer bar),
-              segments divided by a faint primary divider; the active segment
-              gets the primary fill + shadow. Still a carousel on narrow
-              screens; the arrows only show up when there's more to scroll to. */}
-          <div className="flex items-center gap-1">
-            {canScrollLeft && (
-              <button
-                type="button"
-                onClick={() => scrollTabs(-1)}
-                aria-label="Scroll tabs left"
-                className="shrink-0 text-primary transition-opacity hover:opacity-70"
-              >
-                <ChevronLeft size={18} />
-              </button>
-            )}
-
-            <div
-              ref={trackRef}
-              className="flex flex-nowrap items-stretch overflow-x-auto scroll-smooth rounded-[8px] bg-[#F4EFF1] md:rounded-[10px] lg:rounded-[12px]"
-            >
-              {SERVICES.map(({ icon: Icon, title }, index) => (
-                <Fragment key={title}>
-                  {index > 0 && (
-                    <div className="w-px shrink-0 self-stretch bg-primary/10" aria-hidden="true" />
-                  )}
-                  <button
-                    type="button"
-                    onClick={() => setActiveIndex(index)}
-                    className={`flex shrink-0 items-center gap-1 whitespace-nowrap px-2 py-1.5 text-xs font-medium transition-colors md:gap-1.5 md:px-2.5 md:py-1.5 md:text-sm lg:px-3 lg:py-2 ${
-                      index === activeIndex
-                        ? 'bg-[#855866] text-[#FDFDFD] shadow-[1.5px_1px_0_0_#E1D2D6] md:shadow-[2px_1px_0_0_#E1D2D6] lg:shadow-[3px_1.5px_0_0_#E1D2D6]'
-                        : 'text-black/70 hover:opacity-70'
-                    }`}
-                  >
-                    <Icon size={13} className="shrink-0" />
-                    <span>{title}</span>
-                  </button>
-                </Fragment>
-              ))}
-            </div>
-
-            {canScrollRight && (
-              <button
-                type="button"
-                onClick={() => scrollTabs(1)}
-                aria-label="Scroll tabs right"
-                className="shrink-0 text-primary transition-opacity hover:opacity-70"
-              >
-                <ChevronRight size={18} />
-              </button>
-            )}
-          </div>
+          <ScrollTabs
+            tabs={SERVICES.map(({ icon, title }) => ({ label: title, icon }))}
+            activeIndex={activeIndex}
+            onChange={setActiveIndex}
+          />
 
           {/* Copy for the active service — the pills (if this tab has any) sit
               in a wrapped row right after the first paragraph, before the rest.
