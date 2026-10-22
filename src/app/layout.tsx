@@ -11,7 +11,7 @@ const PREVIEW_IMAGE = {
   url: '/og-image.jpg',
   width: 1200,
   height: 630,
-  alt: 'Digital Casa: your digital home, built with intention. Websites, portfolios and landing pages.',
+  alt: 'Digital Casa: a digital home for your business. Websites, portfolios and landing pages.',
 };
 
 export const metadata: Metadata = {
