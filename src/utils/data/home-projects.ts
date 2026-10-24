@@ -175,7 +175,21 @@ export const PROJECT_GALLERIES: ProjectGallery[] = [
         company: 'RGBored',
         title: 'Designer Portfolio',
         description:
-          'A portfolio for a designer, with custom elements built from her own illustrations and brand identity.',
+          "A portfolio for a designer, with custom elements built from her own illustrations and brand identity. It's still in the works, so here's a peek at the first build and the wireframes.",
+        images: [
+          {
+            src: '/projects/rgbored/rgbored-project-hub.jpg',
+            alt: 'RGBored work in progress: header and Project Hub section',
+          },
+          {
+            src: '/projects/rgbored/rgbored-out-and-about.jpg',
+            alt: 'RGBored work in progress: Out & About events carousel and footer',
+          },
+          {
+            src: '/projects/rgbored/rgbored-wireframes.jpg',
+            alt: 'RGBored wireframes for the home, Project Hub, category and Story pages',
+          },
+        ],
         tech: ['Custom Illustrations', 'Brand Identity', 'Responsive'],
         status: 'coming-soon',
       },
