@@ -167,6 +167,12 @@ export const PROJECT_GALLERIES: ProjectGallery[] = [
         title: 'Music Studio Landing Page',
         description:
           'Designed and developed a landing page for a music producer and score composer, translating a creative brief into a polished, brand-aligned site.',
+        images: [
+          {
+            src: '/projects/lsquare/lsquare-home.jpg',
+            alt: 'LSquare home page: Music with intention. Songwriting, production and scoring for artists and filmmakers.',
+          },
+        ],
         tech: ['Next.js', 'Design', 'Responsive'],
         status: 'coming-soon',
       },
