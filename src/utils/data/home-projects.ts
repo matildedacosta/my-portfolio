@@ -23,6 +23,8 @@ export interface HomeProject {
   tech: string[];
   url?: string;
   status: ProjectStatus;
+  // Shown in a light strip under the project, e.g. parts that can't be shown.
+  note?: string;
 }
 
 export interface ProjectGallery {
@@ -80,10 +82,29 @@ export const PROJECT_GALLERIES: ProjectGallery[] = [
         company: 'Cashflowy',
         title: 'Blog & Content Backoffice',
         description:
-          "Built Cashflowy's blog along with a Sanity-powered backoffice, so the team can write, edit and publish articles on their own.",
+          "Built Cashflowy's blog and the Sanity backoffice behind it, so the team can write, edit and publish articles on their own. Readers can search and filter by topic, and each article comes with author bylines, FAQs and related reads, all set up with SEO in mind.",
+        images: [
+          {
+            src: '/projects/cashflowy/cashflowy-blog-index.jpg',
+            alt: 'Cashflowy blog page with search and topic filters',
+          },
+          {
+            src: '/projects/cashflowy/cashflowy-blog-article.jpg',
+            alt: 'Cashflowy blog article with category, title and author byline',
+          },
+          {
+            src: '/projects/cashflowy/cashflowy-blog-faq.jpg',
+            alt: 'Frequently asked questions section at the end of a Cashflowy article',
+          },
+          {
+            src: '/projects/cashflowy/cashflowy-blog-keep-reading.jpg',
+            alt: 'Keep reading section with related Cashflowy articles',
+          },
+        ],
         tech: ['Sanity', 'CMS', 'Blog', 'SEO'],
-        url: 'https://cashflowy.ai',
+        url: 'https://cashflowy.ai/blog',
         status: 'live',
+        note: "The Sanity backoffice where the team writes and publishes is private, so it isn't pictured here. I'm happy to tell you more about it on a call.",
       },
     ],
   },

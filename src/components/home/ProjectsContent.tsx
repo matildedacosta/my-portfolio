@@ -16,6 +16,16 @@ import {
 
 const FRAMES = PROJECT_GALLERIES.map(({ frame, label }) => ({ src: frame, label }));
 
+// Light strip with a lock icon, for things that can't be shown publicly.
+function PrivateNote({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="flex w-full items-center gap-2 bg-[#F4EFF175] px-3 py-2 text-sm font-light text-[#5a3a44]">
+      <Lock size={16} className="shrink-0" />
+      <span>{children}</span>
+    </div>
+  );
+}
+
 // A project's photos: swipeable (scroll-snap), with arrows over the image and
 // dots below when there's more than one. Screenshots are cropped from the
 // top so the page's header and hero always show.
@@ -215,12 +225,10 @@ export function ProjectsContent() {
             key={gallery.projects[activeProject].tabLabel}
             project={gallery.projects[activeProject]}
           />
-          {gallery.disclaimer && (
-            <div className="flex w-full items-center gap-2 bg-[#F4EFF175] px-3 py-2 text-sm font-light text-[#5a3a44]">
-              <Lock size={16} className="shrink-0" />
-              <span>{gallery.disclaimer}</span>
-            </div>
+          {gallery.projects[activeProject].note && (
+            <PrivateNote>{gallery.projects[activeProject].note}</PrivateNote>
           )}
+          {gallery.disclaimer && <PrivateNote>{gallery.disclaimer}</PrivateNote>}
         </div>
       ) : (
         <WallPicker
