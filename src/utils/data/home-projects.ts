@@ -97,6 +97,16 @@ export const PROJECT_GALLERIES: ProjectGallery[] = [
         title: 'Artist Press & Music Site',
         description:
           'Designed and developed a promotional site for a music artist, handling the full process from visual design to deployment. Built with Next.js and pure CSS, with a focus on atmosphere and brand identity.',
+        images: [
+          {
+            src: '/projects/amar-assim/amar-assim-home.jpg',
+            alt: 'Amar Assim home page: cover photo, song title and links to the song, credits and images',
+          },
+          {
+            src: '/projects/amar-assim/amar-assim-song.jpg',
+            alt: 'Amar Assim "A canção" modal with an audio player and the lyrics',
+          },
+        ],
         tech: ['Next.js', 'CSS', 'Design', 'Vercel', 'Responsive'],
         url: 'https://matilde-amar-assim.vercel.app',
         status: 'live',
