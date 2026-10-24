@@ -10,6 +10,12 @@ export type ProjectStatus = 'live' | 'coming-soon';
 export interface ProjectImage {
   src: string;
   alt: string;
+  // A screen recording instead of a screenshot; shown with player controls.
+  video?: {
+    poster?: string;
+    // Zooms in slightly from the bottom to hide a browser bar recorded at the top.
+    hideBrowserBar?: boolean;
+  };
 }
 
 export interface HomeProject {
@@ -82,7 +88,7 @@ export const PROJECT_GALLERIES: ProjectGallery[] = [
         company: 'Cashflowy',
         title: 'Blog & Content Backoffice',
         description:
-          "Built Cashflowy's blog and the Sanity backoffice behind it, so the team can write, edit and publish articles on their own. Readers can search and filter by topic, and each article comes with author bylines, FAQs and related reads, all set up with SEO in mind.",
+          "Built Cashflowy's blog, with search, topic filters, FAQs and related reads, plus the Sanity backoffice the team uses to publish on their own.",
         images: [
           {
             src: '/projects/cashflowy/cashflowy-blog-index.jpg',
@@ -104,7 +110,7 @@ export const PROJECT_GALLERIES: ProjectGallery[] = [
         tech: ['Sanity', 'CMS', 'Blog', 'SEO'],
         url: 'https://cashflowy.ai/blog',
         status: 'live',
-        note: "The Sanity backoffice where the team writes and publishes is private, so it isn't pictured here. I'm happy to tell you more about it on a call.",
+        note: "The Sanity backoffice is private, so it isn't pictured here.",
       },
     ],
   },
@@ -137,6 +143,20 @@ export const PROJECT_GALLERIES: ProjectGallery[] = [
         company: 'Matilde na Lua',
         title: 'Singer-Songwriter Landing Page',
         description: 'A landing page for a singer-songwriter. More details coming soon.',
+        images: [
+          {
+            src: '/projects/matilde-na-lua/matilde-na-lua-home.jpg',
+            alt: 'Matilde na Lua home page with a full-screen portrait and the logo',
+          },
+          {
+            src: '/projects/matilde-na-lua/matilde-na-lua-tour.mp4',
+            alt: 'Screen recording scrolling through the Matilde na Lua website',
+            video: {
+              poster: '/projects/matilde-na-lua/matilde-na-lua-home.jpg',
+              hideBrowserBar: true,
+            },
+          },
+        ],
         tech: ['Landing Page', 'Responsive'],
         url: 'https://matildenalua.com/',
         status: 'live',

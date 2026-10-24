@@ -52,14 +52,31 @@ function ProjectPhotos({ images }: { images: ProjectImage[] }) {
           onScroll={onScroll}
           className="scrollbar-hide flex aspect-video w-full snap-x snap-mandatory overflow-x-auto rounded-[8px] border border-primary/10 md:rounded-[10px]"
         >
-          {images.map((image) => (
-            <ImageWithFallback
-              key={image.src}
-              src={image.src}
-              alt={image.alt}
-              className="h-full w-full shrink-0 snap-center object-cover object-top"
-            />
-          ))}
+          {images.map((image) =>
+            image.video ? (
+              <div key={image.src} className="h-full w-full shrink-0 snap-center overflow-hidden">
+                <video
+                  src={image.src}
+                  poster={image.video.poster}
+                  aria-label={image.alt}
+                  controls
+                  muted
+                  playsInline
+                  preload="none"
+                  className={`h-full w-full object-cover object-top ${
+                    image.video.hideBrowserBar ? 'origin-bottom scale-[1.07]' : ''
+                  }`}
+                />
+              </div>
+            ) : (
+              <ImageWithFallback
+                key={image.src}
+                src={image.src}
+                alt={image.alt}
+                className="h-full w-full shrink-0 snap-center object-cover object-top"
+              />
+            )
+          )}
         </div>
 
         {hasMany && (
