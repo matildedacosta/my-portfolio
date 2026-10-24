@@ -7,13 +7,19 @@ export const DEFAULT_PROJECT_IMAGE = '/home-svgs/project-default-svg.svg';
 
 export type ProjectStatus = 'live' | 'coming-soon';
 
+export interface ProjectImage {
+  src: string;
+  alt: string;
+}
+
 export interface HomeProject {
   // Short, distinct name for the tab strip.
   tabLabel: string;
   company: string;
   title: string;
   description: string;
-  image?: string;
+  // Shown as a carousel; projects without any fall back to the default image.
+  images?: ProjectImage[];
   tech: string[];
   url?: string;
   status: ProjectStatus;
@@ -35,9 +41,27 @@ export const PROJECT_GALLERIES: ProjectGallery[] = [
       {
         tabLabel: 'Cashflowy · Marketing',
         company: 'Cashflowy',
-        title: 'Marketing Website, Landing & Sales Pages',
+        title: 'Marketing Website, SEO & Sales Pages',
         description:
-          "Built Cashflowy's marketing website along with its landing, SEO and sales pages. Started in Framer, then led the migration to code and Lovable, and set up email flows with GoHighLevel and Loops alongside analytics with Framer, PostHog and Google Tag Manager.",
+          "Built and grew Cashflowy's marketing website, from landing and sales pages to pricing, customer stories and SEO resources like their accounting glossary. Started in Framer, then led the migration to code and Lovable, and connected email flows (GoHighLevel, Loops) and analytics (Framer, PostHog, Google Tag Manager) so the team can see what's working.",
+        images: [
+          {
+            src: '/projects/cashflowy/cashflowy-integrations.jpg',
+            alt: 'Cashflowy landing page: Connect your bank. See your numbers. Start today.',
+          },
+          {
+            src: '/projects/cashflowy/cashflowy-glossary.jpg',
+            alt: 'Cashflowy accounting glossary, an SEO resource page',
+          },
+          {
+            src: '/projects/cashflowy/cashflowy-customer-stories.jpg',
+            alt: 'Cashflowy customer success stories page',
+          },
+          {
+            src: '/projects/cashflowy/cashflowy-pricing.jpg',
+            alt: 'Cashflowy pricing page: One plan. No surprises.',
+          },
+        ],
         tech: [
           'Framer',
           'Lovable',
@@ -48,6 +72,7 @@ export const PROJECT_GALLERIES: ProjectGallery[] = [
           'PostHog',
           'Google Tag Manager',
         ],
+        url: 'https://cashflowy.ai',
         status: 'live',
       },
       {
@@ -57,6 +82,7 @@ export const PROJECT_GALLERIES: ProjectGallery[] = [
         description:
           "Built Cashflowy's blog along with a Sanity-powered backoffice, so the team can write, edit and publish articles on their own.",
         tech: ['Sanity', 'CMS', 'Blog', 'SEO'],
+        url: 'https://cashflowy.ai',
         status: 'live',
       },
     ],
@@ -116,7 +142,7 @@ export const PROJECT_GALLERIES: ProjectGallery[] = [
         title: 'Fintech Mobile App',
         description:
           "Built and shipped new features for Rauva's React Native app, ensuring a consistent UI across iOS and Android. Took features from development through to App Store and Play Store releases, and presented demos to the wider team.",
-        image: '/rauva-app.png',
+        images: [{ src: '/rauva-app.png', alt: 'Fintech Mobile App screenshot' }],
         tech: ['React Native', 'StyleSheet', 'MobX', 'Product x Dev Collaboration'],
         url: 'https://apps.apple.com/pt/app/rauva-plataforma-empresarial/id6444049084',
         status: 'live',
@@ -127,7 +153,7 @@ export const PROJECT_GALLERIES: ProjectGallery[] = [
         title: 'Fintech CRM Platform',
         description:
           'Kickstarted a fintech CRM from the ground up, establishing the frontend architecture using Atomic Design, separation of concerns, and a Facade pattern for API and error management. Worked closely with the product owner and backend engineer throughout.',
-        image: '/rauva-site.png',
+        images: [{ src: '/rauva-site.png', alt: 'Fintech CRM Platform screenshot' }],
         tech: [
           'Next.js',
           'TailwindCSS',
@@ -145,7 +171,7 @@ export const PROJECT_GALLERIES: ProjectGallery[] = [
         title: 'Personal & Professional Growth Platform',
         description:
           'Shipped complex features at pace alongside the PM, CEO and backend engineer — including data-driven dashboards and analytics components. Designed engineering-oriented Figma mockups to support a clean, scalable frontend build.',
-        image: '/tijubu-photo.png',
+        images: [{ src: '/tijubu-photo.png', alt: 'Personal & Professional Growth Platform screenshot' }],
         tech: ['Vite', 'CSS', 'D3', 'Figma'],
         url: 'https://tijubu.com/',
         status: 'live',
@@ -156,7 +182,7 @@ export const PROJECT_GALLERIES: ProjectGallery[] = [
         title: 'Environmental Data Platform',
         description:
           'Led frontend development on an environmental data platform, collaborating with backend, product and design to define the technical approach. Implemented complex UI flows and data visualisations, underpinned by a custom frontend architecture I researched, documented and introduced to the team.',
-        image: '/nature.jpg',
+        images: [{ src: '/nature.jpg', alt: 'Environmental Data Platform screenshot' }],
         tech: ['React', 'Chakra UI', 'Google Charts', 'Frontend Architecture', 'API Integration'],
         url: 'https://www.procimo.com/',
         status: 'live',
@@ -167,7 +193,7 @@ export const PROJECT_GALLERIES: ProjectGallery[] = [
         title: 'Component Library for Modern Backoffice',
         description:
           'Partnered with the product design team to translate a Figma design system into a production-ready component library. Structured using Atomic Design, TypeScript and clean code practices, documented and presented through a custom Storybook setup.',
-        image: '/atomic.jpg',
+        images: [{ src: '/atomic.jpg', alt: 'Component Library for Modern Backoffice screenshot' }],
         tech: ['React', 'Chakra UI', 'Storybook', 'Atomic Design', 'Design x Dev Collaboration'],
         url: 'https://www.procimo.com/',
         status: 'live',
@@ -178,7 +204,7 @@ export const PROJECT_GALLERIES: ProjectGallery[] = [
         title: 'Factory Backoffice Platforms',
         description:
           'Developed multiple backoffice platforms for a factory environment. Collaborated with the client and team lead to scope a complex third-party door-tracking feature, and contributed to a real-time system for monitoring machine positioning and movement.',
-        image: '/factory.jpg',
+        images: [{ src: '/factory.jpg', alt: 'Factory Backoffice Platforms screenshot' }],
         tech: ['React', 'Chakra UI', 'Client Communication', 'Firebase', 'Real-time Systems'],
         url: 'https://www.procimo.com/',
         status: 'live',
@@ -189,7 +215,7 @@ export const PROJECT_GALLERIES: ProjectGallery[] = [
         title: 'Rent-a-car Platform',
         description:
           'Integrated into a long-running, highly interdependent codebase, modernising legacy code and resolving complex technical issues while delivering new features. A test of adaptability, code reading skills and careful, considered engineering.',
-        image: '/rummo.png',
+        images: [{ src: '/rummo.png', alt: 'Rent-a-car Platform screenshot' }],
         tech: ['React', 'TypeScript', 'Jest', 'Legacy Code', 'Code Review'],
         url: 'https://rummo.to/',
         status: 'live',

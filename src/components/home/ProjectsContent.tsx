@@ -1,7 +1,7 @@
 'use client';
 
-import { ExternalLink, Lock } from 'lucide-react';
-import { useState } from 'react';
+import { ChevronLeft, ChevronRight, ExternalLink, Lock } from 'lucide-react';
+import { useRef, useState } from 'react';
 import { ImageWithFallback } from '@/components/Image/ImageWithFallback';
 import { Select } from '@/components/core/Select';
 import { RoomHeader } from '@/components/home/RoomHeader';
@@ -11,11 +11,92 @@ import {
   DEFAULT_PROJECT_IMAGE,
   PROJECT_GALLERIES,
   type HomeProject,
+  type ProjectImage,
 } from '@/utils/data/home-projects';
 
 const FRAMES = PROJECT_GALLERIES.map(({ frame, label }) => ({ src: frame, label }));
 
-// One project's "museum label": image on the left (top on mobile), then
+// A project's photos: swipeable (scroll-snap), with arrows over the image and
+// dots below when there's more than one. Screenshots are cropped from the
+// top so the page's header and hero always show.
+function ProjectPhotos({ images }: { images: ProjectImage[] }) {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [index, setIndex] = useState(0);
+  const hasMany = images.length > 1;
+
+  const onScroll = () => {
+    const el = trackRef.current;
+    if (el) setIndex(Math.round(el.scrollLeft / el.clientWidth));
+  };
+
+  const goTo = (i: number) => {
+    const el = trackRef.current;
+    if (el) el.scrollTo({ left: i * el.clientWidth, behavior: 'smooth' });
+  };
+
+  return (
+    <div className="flex flex-col items-center gap-2">
+      <div className="relative w-full">
+        <div
+          ref={trackRef}
+          onScroll={onScroll}
+          className="scrollbar-hide flex aspect-video w-full snap-x snap-mandatory overflow-x-auto rounded-[8px] border border-primary/10 md:rounded-[10px]"
+        >
+          {images.map((image) => (
+            <ImageWithFallback
+              key={image.src}
+              src={image.src}
+              alt={image.alt}
+              className="h-full w-full shrink-0 snap-center object-cover object-top"
+            />
+          ))}
+        </div>
+
+        {hasMany && (
+          <>
+            <button
+              type="button"
+              onClick={() => goTo(index - 1)}
+              disabled={index === 0}
+              aria-label="Previous photo"
+              className="absolute left-2 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full bg-[#FDFDFD]/90 text-[#855866] shadow-[1.5px_1px_0_0_#E1D2D6] transition-opacity hover:opacity-80 disabled:opacity-0"
+            >
+              <ChevronLeft size={18} />
+            </button>
+            <button
+              type="button"
+              onClick={() => goTo(index + 1)}
+              disabled={index === images.length - 1}
+              aria-label="Next photo"
+              className="absolute right-2 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full bg-[#FDFDFD]/90 text-[#855866] shadow-[1.5px_1px_0_0_#E1D2D6] transition-opacity hover:opacity-80 disabled:opacity-0"
+            >
+              <ChevronRight size={18} />
+            </button>
+          </>
+        )}
+      </div>
+
+      {hasMany && (
+        <div className="flex items-center gap-1.5">
+          {images.map((image, i) => (
+            <button
+              key={image.src}
+              type="button"
+              onClick={() => goTo(i)}
+              aria-label={`Show photo ${i + 1} of ${images.length}`}
+              aria-current={i === index}
+              className={`h-2 rounded-full transition-all ${
+                i === index ? 'w-5 bg-[#855866]' : 'w-2 bg-[#E1D2D6]'
+              }`}
+            />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+// One project's "museum label": photos on the left (top on mobile), then
 // company + link, title, description and tech pills.
 function ProjectLabel({ project }: { project: HomeProject }) {
   const isComingSoon = project.status === 'coming-soon';
@@ -23,10 +104,8 @@ function ProjectLabel({ project }: { project: HomeProject }) {
   return (
     <div className="flex flex-col gap-4 md:flex-row md:items-start md:gap-6">
       <div className="relative shrink-0 md:w-[45%]">
-        <ImageWithFallback
-          src={project.image ?? DEFAULT_PROJECT_IMAGE}
-          alt={project.title}
-          className="aspect-video w-full rounded-[8px] border border-primary/10 object-cover md:rounded-[10px]"
+        <ProjectPhotos
+          images={project.images ?? [{ src: DEFAULT_PROJECT_IMAGE, alt: project.title }]}
         />
         {isComingSoon && (
           <span className="absolute left-2 top-2 rounded-[6px] bg-[#855866] px-2 py-0.5 text-xs font-medium text-[#FDFDFD] shadow-[1.5px_1px_0_0_#E1D2D6]">
