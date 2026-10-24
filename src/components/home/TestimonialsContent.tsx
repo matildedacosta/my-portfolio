@@ -8,6 +8,33 @@ import { useState } from 'react';
 const PAGE_SIZE = 3;
 const PAGE_COUNT = Math.ceil(references.length / PAGE_SIZE);
 
+// Round photo next to the name, or the person's initials until there's one.
+function Avatar({ name, photo }: { name: string; photo?: string }) {
+  if (photo) {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img src={photo} alt="" className="h-7 w-7 shrink-0 rounded-full object-cover" />
+    );
+  }
+
+  const initials = name
+    .split(' ')
+    .filter((part) => /^[A-ZÀ-Ý]/.test(part))
+    .slice(0, 2)
+    .map((part) => part[0])
+    .join('')
+    .toUpperCase();
+
+  return (
+    <span
+      aria-hidden="true"
+      className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#E1D2D6] text-[10px] font-semibold text-[#855866]"
+    >
+      {initials}
+    </span>
+  );
+}
+
 export function TestimonialsContent() {
   const [page, setPage] = useState(0);
 
@@ -38,6 +65,7 @@ export function TestimonialsContent() {
             >
               <p className="text-sm leading-relaxed text-black">&ldquo;{reference.text}&rdquo;</p>
               <p className="flex flex-wrap items-center gap-1.5 text-[11px] text-black/70">
+                <Avatar name={reference.name} photo={reference.photo} />
                 <a
                   href={reference.link}
                   target="_blank"
