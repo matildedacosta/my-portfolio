@@ -1,21 +1,14 @@
 'use client';
 
 import { X } from 'lucide-react';
-import { useEffect } from 'react';
-import { createPortal } from 'react-dom';
+import { useEffect, useId, useRef } from 'react';
 
 interface ModalProps {
-  isOpen: boolean;
   onClose: () => void;
   title?: string;
   /** Shows a "• Room N" label in the primary color before the title. */
   roomNumber?: number;
-  /**
-   * Extra classes for the portal's root element. The modal renders into
-   * `document.body` via a portal, outside whatever DOM subtree it was
-   * opened from — so page-scoped classes (e.g. a custom-cursor scope) need
-   * to be re-applied here to still reach the modal's content.
-   */
+  /** Extra classes for the modal's root element. */
   className?: string;
   /**
    * Keep the lg+ dialog at a constant height instead of auto-sizing to its
@@ -34,8 +27,14 @@ const FIXED_HEIGHT_CLASSES = {
   auto: 'lg:h-auto lg:max-h-[85vh]',
 };
 
+const FOCUSABLE =
+  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), video[controls], [tabindex]:not([tabindex="-1"])';
+
+// Mount it to open it, unmount it to close it. It renders in place rather
+// than through a portal, so a room opened from its URL is part of the server
+// HTML that search engines read. Keep it outside any element with a
+// transform/filter/backdrop-filter, or `fixed` stops covering the viewport.
 export function Modal({
-  isOpen,
   onClose,
   title,
   roomNumber,
@@ -43,11 +42,47 @@ export function Modal({
   fixedHeight = false,
   children,
 }: ModalProps) {
+  const panelRef = useRef<HTMLDivElement>(null);
+  const titleId = useId();
+
+  // Read through a ref so a new onClose on every render doesn't re-run the
+  // effect below (which would keep pulling focus back to the panel).
+  const onCloseRef = useRef(onClose);
   useEffect(() => {
-    if (!isOpen) return;
+    onCloseRef.current = onClose;
+  });
+
+  useEffect(() => {
+    const panel = panelRef.current;
+    // Focus moves into the dialog on open and back to whatever opened it
+    // (e.g. the nav link) on close.
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+    panel?.focus();
 
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') {
+        onCloseRef.current();
+        return;
+      }
+      if (e.key !== 'Tab' || !panel) return;
+
+      // Keep Tab / Shift+Tab cycling inside the dialog. Elements hidden at
+      // this breakpoint (display: none) have no client rects, so skip them.
+      const focusable = Array.from(panel.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(
+        (el) => el.getClientRects().length > 0
+      );
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement;
+
+      if (e.shiftKey && (active === first || active === panel)) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && active === last) {
+        e.preventDefault();
+        first.focus();
+      }
     };
     document.addEventListener('keydown', onKeyDown);
 
@@ -57,15 +92,11 @@ export function Modal({
     return () => {
       document.removeEventListener('keydown', onKeyDown);
       document.body.style.overflow = previousOverflow;
+      previouslyFocused?.focus?.();
     };
-  }, [isOpen, onClose]);
+  }, []);
 
-  // `isOpen` starts false, so this only ever becomes true from a client-side
-  // interaction — by then we're guaranteed to be in the browser, so it's safe
-  // to touch `document` here without the SSR/hydration dance.
-  if (!isOpen) return null;
-
-  return createPortal(
+  return (
     <div className={`fixed inset-0 z-[1000] flex items-center justify-center ${className}`}>
       {/* Backdrop */}
       <div
@@ -76,17 +107,22 @@ export function Modal({
 
       {/* Panel — full screen on mobile/small tablet, contained dialog from lg up */}
       <div
+        ref={panelRef}
         role="dialog"
         aria-modal="true"
-        aria-label={title}
-        className={`modal-panel-in relative flex h-full w-full flex-col bg-off-white lg:w-auto lg:min-w-[32rem] lg:max-w-[54rem] lg:rounded-2xl xl:max-w-[68rem] ${
+        aria-labelledby={title ? titleId : undefined}
+        tabIndex={-1}
+        className={`modal-panel-in relative flex h-full w-full flex-col bg-off-white outline-none lg:w-auto lg:min-w-[32rem] lg:max-w-[54rem] lg:rounded-2xl xl:max-w-[68rem] ${
           FIXED_HEIGHT_CLASSES[fixedHeight === 'compact' ? 'compact' : fixedHeight ? 'full' : 'auto']
         }`}
       >
         {/* Sticky header — title (with the "Room" label) and close button stay put while content scrolls */}
         <div className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-surface bg-off-white px-6 py-4 lg:px-8 lg:py-5">
           {title && (
-            <h2 className="flex items-center gap-2 text-base font-semibold text-black md:text-lg lg:text-xl">
+            <h2
+              id={titleId}
+              className="flex items-center gap-2 text-base font-semibold text-black md:text-lg lg:text-xl"
+            >
               {roomNumber !== undefined && (
                 <>
                   <span className="text-primary">Room {roomNumber}</span>
@@ -111,7 +147,6 @@ export function Modal({
           {children}
         </div>
       </div>
-    </div>,
-    document.body
+    </div>
   );
 }

@@ -2,8 +2,10 @@
 
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import { isPlainClick } from '@/components/home/navigation';
 
-export type WallItem = { src: string; label: string };
+// With an href, the item is a link (its room's URL) instead of a button.
+export type WallItem = { src: string; label: string; href?: string };
 
 // Both swing from a nail; the frames' nail sits higher up their SVG.
 const EFFECT_CLASS = { plaque: 'plaque-swing', frame: 'frame-sway' } as const;
@@ -71,18 +73,34 @@ export function WallPicker({
     tapTimeout.current = setTimeout(() => onSelect(index), TAP_DELAY_MS);
   };
 
-  const renderItem = ({ src, label }: WallItem, index: number, className: string) => (
-    <button
-      key={label}
-      type="button"
-      onClick={() => select(index)}
-      aria-label={label}
-      className={`group w-full ${className} ${index === pressedIndex ? 'wall-pressed' : ''}`}
-    >
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={`/home-svgs/${src}`} alt="" className={`${EFFECT_CLASS[effect]} h-auto w-full`} />
-    </button>
-  );
+  const renderItem = ({ src, label, href }: WallItem, index: number, className: string) => {
+    const props = {
+      'aria-label': label,
+      className: `group block w-full ${className} ${index === pressedIndex ? 'wall-pressed' : ''}`,
+      children: (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={`/home-svgs/${src}`} alt="" className={`${EFFECT_CLASS[effect]} h-auto w-full`} />
+      ),
+    };
+
+    if (href) {
+      return (
+        <a
+          key={label}
+          href={href}
+          onClick={(e) => {
+            // Cmd/ctrl-click etc. opens the room in a new tab as usual.
+            if (!isPlainClick(e)) return;
+            e.preventDefault();
+            select(index);
+          }}
+          {...props}
+        />
+      );
+    }
+
+    return <button key={label} type="button" onClick={() => select(index)} {...props} />;
+  };
 
   return (
     <>

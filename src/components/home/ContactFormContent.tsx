@@ -21,7 +21,7 @@ const SERVICE_OPTIONS = [
 ];
 
 const fieldClasses =
-  'w-full rounded-[8px] border border-[#F4EFF1] bg-[#FDFDFD]/75 px-3 py-2 text-sm text-black placeholder:text-black/40 focus:border-primary focus:outline-none transition-colors md:rounded-[10px] lg:rounded-[12px]';
+  'w-full rounded-[8px] border border-[#F4EFF1] bg-[#FDFDFD]/75 px-3 py-2 text-sm text-black placeholder:text-black/60 focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 transition-colors md:rounded-[10px] lg:rounded-[12px]';
 
 export function ContactFormContent() {
   const [formData, setFormData] = useState({
@@ -170,15 +170,19 @@ export function ContactFormContent() {
           />
         </div>
 
-        {submitStatus.type && (
-          <p
-            className={`text-sm ${
-              submitStatus.type === 'success' ? 'text-green-700' : 'text-red-700'
-            }`}
-          >
-            {submitStatus.message}
-          </p>
-        )}
+        {/* Always in the DOM so screen readers announce the message when it appears
+            (the negative margin cancels the form gap while it is empty). */}
+        <div role="status" aria-live="polite" className="empty:-mt-4">
+          {submitStatus.type && (
+            <p
+              className={`text-sm ${
+                submitStatus.type === 'success' ? 'text-green-700' : 'text-red-700'
+              }`}
+            >
+              {submitStatus.message}
+            </p>
+          )}
+        </div>
 
         <NavPill
           label={isSubmitting ? 'Sending...' : 'Contact'}

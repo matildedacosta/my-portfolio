@@ -25,6 +25,8 @@ import { Fragment, useState } from 'react';
 import { RoomHeader } from '@/components/home/RoomHeader';
 import { ScrollTabs } from '@/components/home/ScrollTabs';
 import { WallPicker } from '@/components/home/WallPicker';
+import { goTo, useRoomPath } from '@/components/home/navigation';
+import type { ServiceSlug } from '@/utils/data/pages';
 
 // Same services/icons/copy as the live site's Services section — just
 // reordered per the requested tab order. Curating the wording comes later.
@@ -184,15 +186,20 @@ const FRONTEND_SERVICE: Service = {
   pricingModel: 'Hourly or fixed price · depending on the scope and time frame.',
 };
 
-// Plaque buttons shown below the divider, each opening its service's room.
+// Plaque links shown below the divider, each opening its service's room at
+// /services/<slug> (titles and descriptions for search live in pages.ts).
+const makePlaque = (slug: ServiceSlug, src: string, label: string, service: Service) => ({
+  slug,
+  src,
+  label,
+  service,
+  href: `/services/${slug}`,
+});
+
 const PLAQUES = [
-  {
-    src: 'landing-pages-plaque-svg.svg',
-    label: 'Landing Pages & Marketing Sites',
-    service: SERVICES[0],
-  },
-  { src: 'frontend-plaque-svg.svg', label: 'Frontend', service: FRONTEND_SERVICE },
-  { src: 'audits-plaque-svg.svg', label: 'Audits', service: SERVICES[3] },
+  makePlaque('landing-pages', 'landing-pages-plaque-svg.svg', 'Landing Pages & Marketing Sites', SERVICES[0]),
+  makePlaque('frontend', 'frontend-plaque-svg.svg', 'Frontend', FRONTEND_SERVICE),
+  makePlaque('audits', 'audits-plaque-svg.svg', 'Audits', SERVICES[3]),
 ];
 
 // The tab strip + tab content is hidden for now in favour of the plaques,
@@ -285,21 +292,23 @@ export function ServicesContent() {
   const [activeIndex, setActiveIndex] = useState(0);
   const active = SERVICES[activeIndex];
 
-  const [selectedPlaque, setSelectedPlaque] = useState<number | null>(null);
+  // The front desk is /services; each plaque is /services/<slug>.
+  const { sub } = useRoomPath();
+  const selectedPlaque = PLAQUES.findIndex(({ slug }) => slug === sub);
+  const current = selectedPlaque === -1 ? null : PLAQUES[selectedPlaque];
   // Remembered so the mobile carousel reopens on the plaque just visited.
-  const [lastPlaque, setLastPlaque] = useState(0);
-  const plaque = selectedPlaque === null ? null : PLAQUES[selectedPlaque];
+  const [lastPlaque, setLastPlaque] = useState(Math.max(selectedPlaque, 0));
 
   const openPlaque = (index: number) => {
-    setSelectedPlaque(index);
     setLastPlaque(index);
+    goTo(PLAQUES[index].href);
   };
 
   return (
     <div className="flex flex-col gap-2">
       {/* Intro + divider only on the front desk (the plaques view) — each
           service page goes straight to its own copy. */}
-      {!plaque && (
+      {!current && (
         <>
           <div>
             <h3 className="mb-1 text-base font-semibold text-black lg:text-lg">
@@ -329,15 +338,15 @@ export function ServicesContent() {
       )}
 
       {/* Plaques — pick one to see its copy, the breadcrumb/back link returns. */}
-      {plaque ? (
+      {current ? (
         <div className="flex flex-col gap-3">
           <RoomHeader
             rootLabel="Office"
-            currentLabel={plaque.label}
+            currentLabel={current.label}
             backLabel="Back to the front desk"
-            onBack={() => setSelectedPlaque(null)}
+            onBack={() => goTo('/services')}
           />
-          <ServiceRoom service={plaque.service} />
+          <ServiceRoom service={current.service} />
         </div>
       ) : (
         <WallPicker

@@ -10,9 +10,9 @@
   --color-surface: #ebe6df;
 
   /* Typography - Font Families */
-  --font-logo: 'Cabinet Grotesk', sans-serif;
-  --font-heading: 'Plus Jakarta Sans', sans-serif;
-  --font-sans: 'DM Sans', sans-serif;
+  --font-logo: 'Cabinet Grotesk', sans-serif; /* archived page only, loaded there */
+  --font-heading: var(--font-plus-jakarta-sans), sans-serif;
+  --font-sans: var(--font-dm-sans), sans-serif;
 
   /* Typography - Font Sizes for consistent text hierarchy */
   --font-size-xs: 0.75rem; /* 12px - Small labels, captions */
@@ -299,6 +299,11 @@ h3 {
   animation: marquee 16s linear infinite;
 }
 
+.marquee:hover .marquee-track,
+.marquee-paused {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .marquee-track {
     animation: none;
@@ -361,16 +366,13 @@ h3 {
   cursor: not-allowed;
 }
 
-/* Hide scrollbars globally across all browsers */
-* {
+/* Scrollbars follow the visitor's own system/browser settings (e.g. on a Mac
+   with "Show scroll bars: When scrolling" they stay out of sight). Only the
+   swipeable strips that have their own controls hide them. */
+.scrollbar-hide {
   scrollbar-width: none; /* Firefox */
-  -ms-overflow-style: none; /* IE and Edge */
-}
-
-*::-webkit-scrollbar {
-  display: none; /* Chrome, Safari, Opera */
 }
 
 .scrollbar-hide::-webkit-scrollbar {
-  display: none;
+  display: none; /* Chrome, Safari */
 }

@@ -21,6 +21,8 @@ export interface ProjectImage {
 export interface HomeProject {
   // Short, distinct name for the tab strip.
   tabLabel: string;
+  // The project's URL: /projects/<slug>.
+  slug: string;
   company: string;
   title: string;
   description: string;
@@ -48,6 +50,7 @@ export const PROJECT_GALLERIES: ProjectGallery[] = [
     projects: [
       {
         tabLabel: 'Cashflowy · Marketing',
+        slug: 'cashflowy-marketing',
         company: 'Cashflowy',
         title: 'Marketing Website, SEO & Sales Pages',
         description:
@@ -85,6 +88,7 @@ export const PROJECT_GALLERIES: ProjectGallery[] = [
       },
       {
         tabLabel: 'Cashflowy · Blog',
+        slug: 'cashflowy-blog',
         company: 'Cashflowy',
         title: 'Blog & Content Backoffice',
         description:
@@ -120,6 +124,7 @@ export const PROJECT_GALLERIES: ProjectGallery[] = [
     projects: [
       {
         tabLabel: 'Amar Assim',
+        slug: 'amar-assim',
         company: 'Amar Assim',
         title: 'Artist Press & Music Site',
         description:
@@ -140,6 +145,7 @@ export const PROJECT_GALLERIES: ProjectGallery[] = [
       },
       {
         tabLabel: 'Matilde na Lua',
+        slug: 'matilde-na-lua',
         company: 'Matilde na Lua',
         title: 'Singer-Songwriter Landing Page',
         description: 'A landing page for a singer-songwriter. More details coming soon.',
@@ -163,6 +169,7 @@ export const PROJECT_GALLERIES: ProjectGallery[] = [
       },
       {
         tabLabel: 'LSquare',
+        slug: 'lsquare',
         company: 'LSquare',
         title: 'Music Studio Landing Page',
         description:
@@ -178,6 +185,7 @@ export const PROJECT_GALLERIES: ProjectGallery[] = [
       },
       {
         tabLabel: 'RGBored',
+        slug: 'rgbored',
         company: 'RGBored',
         title: 'Designer Portfolio',
         description:
@@ -209,6 +217,7 @@ export const PROJECT_GALLERIES: ProjectGallery[] = [
     projects: [
       {
         tabLabel: 'Rauva · App',
+        slug: 'rauva-app',
         company: 'Rauva',
         title: 'Fintech Mobile App',
         description:
@@ -220,6 +229,7 @@ export const PROJECT_GALLERIES: ProjectGallery[] = [
       },
       {
         tabLabel: 'Rauva · CRM',
+        slug: 'rauva-crm',
         company: 'Rauva',
         title: 'Fintech CRM Platform',
         description:
@@ -238,6 +248,7 @@ export const PROJECT_GALLERIES: ProjectGallery[] = [
       },
       {
         tabLabel: 'TiJUBU',
+        slug: 'tijubu',
         company: 'TiJUBU',
         title: 'Personal & Professional Growth Platform',
         description:
@@ -249,6 +260,7 @@ export const PROJECT_GALLERIES: ProjectGallery[] = [
       },
       {
         tabLabel: 'Procimo · Data Platform',
+        slug: 'procimo-data-platform',
         company: 'Procimo',
         title: 'Environmental Data Platform',
         description:
@@ -260,6 +272,7 @@ export const PROJECT_GALLERIES: ProjectGallery[] = [
       },
       {
         tabLabel: 'Procimo · Components',
+        slug: 'procimo-components',
         company: 'Procimo',
         title: 'Component Library for Modern Backoffice',
         description:
@@ -271,6 +284,7 @@ export const PROJECT_GALLERIES: ProjectGallery[] = [
       },
       {
         tabLabel: 'Procimo · Factory',
+        slug: 'procimo-factory',
         company: 'Procimo',
         title: 'Factory Backoffice Platforms',
         description:
@@ -282,6 +296,7 @@ export const PROJECT_GALLERIES: ProjectGallery[] = [
       },
       {
         tabLabel: 'Rummo',
+        slug: 'rummo',
         company: 'Rummo',
         title: 'Rent-a-car Platform',
         description:

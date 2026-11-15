@@ -22,6 +22,13 @@ export const metadata: Metadata = {
 export default function ArchivedHomePage() {
   return (
     <>
+      {/* Cabinet Grotesk (the old logo font) is only used here, so it's only
+          loaded here. React moves this into <head>. */}
+      <link
+        rel="stylesheet"
+        href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,600,700&display=swap"
+        precedence="default"
+      />
       <Header />
 
       <main>

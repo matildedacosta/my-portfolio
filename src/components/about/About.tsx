@@ -92,8 +92,10 @@ export function About() {
             <div className="absolute inset-0 bg-primary rounded-3xl transform rotate-3"></div>
             <div className="relative h-full w-full aspect-square rounded-3xl overflow-hidden bg-surface">
               <ImageWithFallback
-                src="/matilde-da-costa.JPG"
+                src="/matilde-da-costa.jpg"
                 alt="portrait-image"
+                width={917}
+                height={837}
                 className="w-full h-full object-cover"
               />
             </div>

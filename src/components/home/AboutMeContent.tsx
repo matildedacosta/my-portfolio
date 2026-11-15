@@ -9,6 +9,12 @@ export function AboutMeContent() {
         <ImageWithFallback
           src="/matilde-da-costa.jpg"
           alt="Matilde da Costa"
+          width={917}
+          height={837}
+          // Shown at up to 12rem wide (w-48 from md up).
+          sizes="12rem"
+          // Above the fold whenever /about is opened, so load it straight away.
+          preload
           className="h-auto w-full rounded-[8px] md:rounded-[10px] lg:rounded-[12px]"
         />
       </div>
@@ -48,7 +54,7 @@ export function AboutMeContent() {
       <p className="mb-4">
         Alongside this constant search for improvement, I have 3+ years of experience working as
         a Software Developer at various startup companies, and recently I started my journey as a
-        Freelance Frontend Developer.
+        Freelance Web Developer.
       </p>
 
       <p className="mb-4">

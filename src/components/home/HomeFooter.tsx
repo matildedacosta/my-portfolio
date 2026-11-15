@@ -8,11 +8,11 @@ const SOCIALS = [
 
 export function HomeFooter() {
   return (
-    <footer className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-5 py-3 text-[10px] md:px-8 md:py-3.5 md:text-[11px] lg:px-10 lg:py-4 lg:text-xs">
+    <footer className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-5 py-3 text-xs md:px-8 md:py-3.5 lg:px-10 lg:py-4 lg:text-xs">
       <p>
         <span className="font-[family-name:var(--font-home-logo)]">digitalcasa</span> &middot;
-        Freelance Product Developer,
-        based in Portugal, open to remote.
+        Freelance Web Developer,
+        based in Lisbon, open to remote.
       </p>
 
       <div className="flex items-center gap-2.5 md:gap-3">

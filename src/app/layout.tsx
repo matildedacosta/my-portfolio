@@ -1,21 +1,32 @@
 import type { Metadata } from 'next';
+import { DM_Sans, Plus_Jakarta_Sans } from 'next/font/google';
+import { HOME_TITLE, PREVIEW_IMAGE, SITE_URL } from '@/utils/data/pages';
 import './globals.css';
 
-const TITLE = 'Digital Casa · Websites, Portfolios & Landing Pages by Matilde da Costa';
+// Self-hosted by Next.js (no request to Google, no render-blocking stylesheet).
+// Same weights as before; globals.css points --font-sans/--font-heading here.
+const dmSans = DM_Sans({
+  weight: ['400', '500', '600', '700'],
+  subsets: ['latin', 'latin-ext'],
+  display: 'swap',
+  variable: '--font-dm-sans',
+});
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  weight: ['400', '500', '600', '700'],
+  subsets: ['latin', 'latin-ext'],
+  display: 'swap',
+  variable: '--font-plus-jakarta-sans',
+});
+
 const DESCRIPTION =
   "Freelance web developer in Lisbon building marketing websites, portfolios, blogs and landing pages with intention, from start to launch. Let's build your digital home.";
 const PREVIEW_TITLE = 'Digital Casa · Your digital home, built with intention';
 const PREVIEW_DESCRIPTION =
   'Marketing websites, portfolios and landing pages, designed around what you want them to do. Freelance web development by Matilde da Costa, based in Lisbon.';
-const PREVIEW_IMAGE = {
-  url: '/og-image.jpg',
-  width: 1200,
-  height: 630,
-  alt: 'Digital Casa: a digital home for your business. Websites, portfolios and landing pages.',
-};
 
 export const metadata: Metadata = {
-  title: TITLE,
+  title: HOME_TITLE,
   description: DESCRIPTION,
   // Plain-language terms people use when looking for someone to build their
   // site (Google ignores this tag, but other engines and tools still read it).
@@ -44,7 +55,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://www.digitalcasa.pt',
+    url: '/',
     title: PREVIEW_TITLE,
     description: PREVIEW_DESCRIPTION,
     siteName: 'Digital Casa',
@@ -67,7 +78,7 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
-  metadataBase: new URL('https://www.digitalcasa.pt'),
+  metadataBase: new URL(SITE_URL),
 };
 
 export default function RootLayout({
@@ -76,20 +87,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://api.fontshare.com" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,600,700&display=swap"
-          rel="stylesheet"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-          rel="stylesheet"
-        />
-      </head>
+    <html lang="en" className={`${dmSans.variable} ${plusJakartaSans.variable}`}>
       <body className="h-screen w-screen antialiased">{children}</body>
     </html>
   );
