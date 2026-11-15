@@ -2,6 +2,7 @@
 
 import { references } from '@/utils/data/references';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import Image from 'next/image';
 import { useState } from 'react';
 
 // How many testimonials show per page — adjust per breakpoint once reviewed.
@@ -12,8 +13,14 @@ const PAGE_COUNT = Math.ceil(references.length / PAGE_SIZE);
 function Avatar({ name, photo }: { name: string; photo?: string }) {
   if (photo) {
     return (
-      // eslint-disable-next-line @next/next/no-img-element
-      <img src={photo} alt="" className="h-7 w-7 shrink-0 rounded-full object-cover" />
+      // Decorative: the name is right next to it.
+      <Image
+        src={photo}
+        alt=""
+        width={28}
+        height={28}
+        className="h-7 w-7 shrink-0 rounded-full object-cover"
+      />
     );
   }
 

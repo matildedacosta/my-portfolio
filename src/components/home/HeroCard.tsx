@@ -1,6 +1,7 @@
 'use client';
 
-import { useState } from 'react';
+import { usePathname } from 'next/navigation';
+import { useEffect } from 'react';
 import { Modal } from '@/components/core/Modal';
 import { AboutMeContent } from '@/components/home/AboutMeContent';
 import { ContactFormContent } from '@/components/home/ContactFormContent';
@@ -10,101 +11,74 @@ import { ServicesContent } from '@/components/home/ServicesContent';
 import { SkillsContent } from '@/components/home/SkillsContent';
 import { TaglineMarquee } from '@/components/home/TaglineMarquee';
 import { TestimonialsContent } from '@/components/home/TestimonialsContent';
+import { goTo, linkTo, useRoomPath } from '@/components/home/navigation';
+import { getPage, HOME_TITLE, SITE_NAME, type RoomSlug } from '@/utils/data/pages';
 
-// All nav links live in the one bar below the hero content, in this order —
-// stacked full-width on mobile, a wrapped row from md up. The bar above is
-// kept as an empty accent strip at every breakpoint.
-const ALL_NAV = [
-  'About',
-  'Projects',
-  'Services',
-  'Skills & Technologies',
-  'Testimonials',
-  "Let's work together",
+// The rooms, in nav order (their number is their position). All nav links
+// live in the one bar below the hero content — stacked full-width on mobile,
+// a wrapped row from md up. Each room has its own URL (/about, /projects…),
+// and the open room is whichever one the URL names.
+const ROOMS: {
+  slug: RoomSlug;
+  label: string;
+  title: string;
+  Content: () => React.ReactNode;
+  fixedHeight?: boolean;
+}[] = [
+  { slug: 'about', label: 'About', title: 'About', Content: AboutMeContent },
+  { slug: 'projects', label: 'Projects', title: 'Projects', Content: ProjectsContent },
+  { slug: 'services', label: 'Services', title: 'Services', Content: ServicesContent },
+  {
+    slug: 'skills',
+    label: 'Skills & Technologies',
+    title: 'Skills & Technologies',
+    Content: SkillsContent,
+    fixedHeight: true,
+  },
+  {
+    slug: 'testimonials',
+    label: 'Testimonials',
+    title: 'Testimonials',
+    Content: TestimonialsContent,
+    fixedHeight: true,
+  },
+  { slug: 'contact', label: "Let's work together", title: 'Contact', Content: ContactFormContent },
 ];
 
-export function HeroCard() {
-  const [isAboutOpen, setIsAboutOpen] = useState(false);
-  const [isProjectsOpen, setIsProjectsOpen] = useState(false);
-  const [isServicesOpen, setIsServicesOpen] = useState(false);
-  const [isSkillsOpen, setIsSkillsOpen] = useState(false);
-  const [isTestimonialsOpen, setIsTestimonialsOpen] = useState(false);
-  const [isContactOpen, setIsContactOpen] = useState(false);
+// The server sets the right title when a URL is loaded; moving between rooms
+// in the page doesn't reload it, so keep the tab title in step here.
+function useDocumentTitle() {
+  const pathname = usePathname();
+  useEffect(() => {
+    const page = getPage(pathname);
+    if (page) document.title = page.title ? `${page.title} · ${SITE_NAME}` : HOME_TITLE;
+  }, [pathname]);
+}
 
-  const onNavClick = (label: string) => {
-    if (label === 'About') return () => setIsAboutOpen(true);
-    if (label === 'Projects') return () => setIsProjectsOpen(true);
-    if (label === 'Services') return () => setIsServicesOpen(true);
-    if (label === 'Skills & Technologies') return () => setIsSkillsOpen(true);
-    if (label === 'Testimonials') return () => setIsTestimonialsOpen(true);
-    if (label === "Let's work together") return () => setIsContactOpen(true);
-    return undefined;
-  };
+export function HeroCard() {
+  const { room } = useRoomPath();
+  const activeIndex = ROOMS.findIndex(({ slug }) => slug === room);
+  const active = activeIndex === -1 ? null : ROOMS[activeIndex];
+  useDocumentTitle();
 
   return (
-    <div className="relative z-10 mx-auto flex w-full flex-col overflow-hidden rounded-[8px] border border-[#F4EFF1] bg-[#FDFDFD]/20 shadow-[2px_2px_4px_0_#C7A6AF] backdrop-blur-lg backdrop-saturate-150 md:max-w-[75%] md:rounded-[10px] md:shadow-[3px_3px_6px_0_#C7A6AF] lg:max-w-4xl lg:rounded-[12px] lg:shadow-[4px_4px_8px_0_#C7A6AF]">
-      <Modal
-        isOpen={isAboutOpen}
-        onClose={() => setIsAboutOpen(false)}
-        title="About"
-        roomNumber={1}
-        className="digitalcasa-cursor"
-      >
-        <AboutMeContent />
-      </Modal>
+    <>
+      {/* Outside the card below: its backdrop-blur would otherwise trap the
+          modal's fixed positioning inside the card. */}
+      {active && (
+        <Modal
+          key={active.slug}
+          onClose={() => goTo('/')}
+          title={active.title}
+          roomNumber={activeIndex + 1}
+          className="digitalcasa-cursor"
+          fixedHeight={active.fixedHeight}
+        >
+          <active.Content />
+        </Modal>
+      )}
 
-      <Modal
-        isOpen={isProjectsOpen}
-        onClose={() => setIsProjectsOpen(false)}
-        title="Projects"
-        roomNumber={2}
-        className="digitalcasa-cursor"
-      >
-        <ProjectsContent />
-      </Modal>
-
-      <Modal
-        isOpen={isServicesOpen}
-        onClose={() => setIsServicesOpen(false)}
-        title="Services"
-        roomNumber={3}
-        className="digitalcasa-cursor"
-      >
-        <ServicesContent />
-      </Modal>
-
-      <Modal
-        isOpen={isSkillsOpen}
-        onClose={() => setIsSkillsOpen(false)}
-        title="Skills & Technologies"
-        roomNumber={4}
-        className="digitalcasa-cursor"
-        fixedHeight
-      >
-        <SkillsContent />
-      </Modal>
-
-      <Modal
-        isOpen={isTestimonialsOpen}
-        onClose={() => setIsTestimonialsOpen(false)}
-        title="Testimonials"
-        roomNumber={5}
-        className="digitalcasa-cursor"
-        fixedHeight
-      >
-        <TestimonialsContent />
-      </Modal>
-
-      <Modal
-        isOpen={isContactOpen}
-        onClose={() => setIsContactOpen(false)}
-        title="Contact"
-        roomNumber={6}
-        className="digitalcasa-cursor"
-      >
-        <ContactFormContent />
-      </Modal>
-
+      <div className="relative z-10 mx-auto flex w-full flex-col overflow-hidden rounded-[8px] border border-[#F4EFF1] bg-[#FDFDFD]/20 shadow-[2px_2px_4px_0_#C7A6AF] backdrop-blur-lg backdrop-saturate-150 md:max-w-[75%] md:rounded-[10px] md:shadow-[3px_3px_6px_0_#C7A6AF] lg:max-w-4xl lg:rounded-[12px] lg:shadow-[4px_4px_8px_0_#C7A6AF]">
       {/* Upper nav bar — all nav links live in the bar below, this one just carries the tagline as a continuous scrolling loop */}
       <TaglineMarquee />
 
@@ -151,15 +125,17 @@ export function HeroCard() {
 
       {/* All nav links — stacked full-width column on mobile, a wrapped row from md up */}
       <div className="flex flex-col gap-1.5 border-t border-surface bg-[#F4EFF1] px-3 py-3 md:flex-row md:flex-wrap md:items-center md:justify-center md:gap-2 md:px-4 md:py-2 lg:gap-3 lg:px-6 lg:py-2">
-        {ALL_NAV.map((label) => (
+        {ROOMS.map(({ slug, label }) => (
           <NavPill
-            key={label}
+            key={slug}
             label={label}
-            onClick={onNavClick(label)}
+            href={`/${slug}`}
+            onClick={linkTo(`/${slug}`)}
             className="w-full md:w-auto"
           />
         ))}
       </div>
     </div>
+    </>
   );
 }

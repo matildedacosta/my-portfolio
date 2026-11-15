@@ -10,6 +10,8 @@ interface SelectProps {
   className?: string;
   /** Smaller, light-pink variant (used in the home page's modals). */
   compact?: boolean;
+  /** Accessible name, for selects without a visible <label>. */
+  ariaLabel?: string;
 }
 
 export function Select({
@@ -19,6 +21,7 @@ export function Select({
   defaultValue,
   className,
   compact,
+  ariaLabel,
 }: SelectProps) {
   const isActive = defaultValue !== undefined && value !== defaultValue;
 
@@ -26,6 +29,7 @@ export function Select({
     <div className={`relative w-full ${className ?? ''}`}>
       <select
         value={value}
+        aria-label={ariaLabel}
         onChange={(e) => onChange(e.target.value)}
         className={`w-full appearance-none font-medium cursor-pointer transition-all border focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent
           ${

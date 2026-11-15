@@ -170,15 +170,19 @@ export function ContactFormContent() {
           />
         </div>
 
-        {submitStatus.type && (
-          <p
-            className={`text-sm ${
-              submitStatus.type === 'success' ? 'text-green-700' : 'text-red-700'
-            }`}
-          >
-            {submitStatus.message}
-          </p>
-        )}
+        {/* Always in the DOM so screen readers announce the message when it appears
+            (the negative margin cancels the form gap while it is empty). */}
+        <div role="status" aria-live="polite" className="empty:-mt-4">
+          {submitStatus.type && (
+            <p
+              className={`text-sm ${
+                submitStatus.type === 'success' ? 'text-green-700' : 'text-red-700'
+              }`}
+            >
+              {submitStatus.message}
+            </p>
+          )}
+        </div>
 
         <NavPill
           label={isSubmitting ? 'Sending...' : 'Contact'}

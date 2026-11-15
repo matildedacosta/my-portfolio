@@ -2,6 +2,7 @@
 
 import { ChevronLeft, ChevronRight, ExternalLink, Lock } from 'lucide-react';
 import { useRef, useState } from 'react';
+import { goTo, useRoomPath } from '@/components/home/navigation';
 import { ImageWithFallback } from '@/components/Image/ImageWithFallback';
 import { Select } from '@/components/core/Select';
 import { RoomHeader } from '@/components/home/RoomHeader';
@@ -14,7 +15,23 @@ import {
   type ProjectImage,
 } from '@/utils/data/home-projects';
 
-const FRAMES = PROJECT_GALLERIES.map(({ frame, label }) => ({ src: frame, label }));
+// Opening a frame goes to its first project's URL.
+const galleryHref = (index: number) => `/projects/${PROJECT_GALLERIES[index].projects[0].slug}`;
+
+const FRAMES = PROJECT_GALLERIES.map(({ frame, label }, index) => ({
+  src: frame,
+  label,
+  href: galleryHref(index),
+}));
+
+// Which gallery and project a /projects/<slug> URL points to.
+function findProject(slug?: string) {
+  for (const [galleryIndex, gallery] of PROJECT_GALLERIES.entries()) {
+    const projectIndex = gallery.projects.findIndex((project) => project.slug === slug);
+    if (projectIndex !== -1) return { galleryIndex, projectIndex };
+  }
+  return null;
+}
 
 // Light strip with a lock icon, for things that can't be shown publicly.
 function PrivateNote({ children }: { children: React.ReactNode }) {
@@ -69,12 +86,16 @@ function ProjectPhotos({ images }: { images: ProjectImage[] }) {
                 />
               </div>
             ) : (
-              <ImageWithFallback
-                key={image.src}
-                src={image.src}
-                alt={image.alt}
-                className="h-full w-full shrink-0 snap-center object-cover object-top"
-              />
+              <div key={image.src} className="relative h-full w-full shrink-0 snap-center">
+                <ImageWithFallback
+                  src={image.src}
+                  alt={image.alt}
+                  fill
+                  // The photos take ~45% of the modal from md up, full width below.
+                  sizes="(min-width: 1280px) 30rem, (min-width: 768px) 45vw, 100vw"
+                  className="object-cover object-top"
+                />
+              </div>
             )
           )}
         </div>
@@ -174,16 +195,24 @@ function ProjectLabel({ project }: { project: HomeProject }) {
 }
 
 export function ProjectsContent() {
-  const [selectedGallery, setSelectedGallery] = useState<number | null>(null);
+  // The wall is /projects; each project is /projects/<slug>, which opens its
+  // gallery on that project's tab.
+  const { sub } = useRoomPath();
+  const found = findProject(sub);
+  const gallery = found ? PROJECT_GALLERIES[found.galleryIndex] : null;
+  const activeProject = found?.projectIndex ?? 0;
   // Remembered so the mobile carousel reopens on the frame just visited.
-  const [lastGallery, setLastGallery] = useState(0);
-  const [activeProject, setActiveProject] = useState(0);
-  const gallery = selectedGallery === null ? null : PROJECT_GALLERIES[selectedGallery];
+  const [lastGallery, setLastGallery] = useState(found?.galleryIndex ?? 0);
 
   const openGallery = (index: number) => {
-    setSelectedGallery(index);
     setLastGallery(index);
-    setActiveProject(0);
+    goTo(galleryHref(index));
+  };
+
+  // Switching tabs replaces the URL rather than adding a history entry, so
+  // the back button leaves the gallery instead of stepping through tabs.
+  const openProject = (index: number) => {
+    if (gallery) goTo(`/projects/${gallery.projects[index].slug}`, { replace: true });
   };
 
   return (
@@ -219,22 +248,26 @@ export function ProjectsContent() {
             rootLabel="Gallery"
             currentLabel={gallery.label}
             backLabel="Back to the gallery wall"
-            onBack={() => setSelectedGallery(null)}
+            onBack={() => goTo('/projects')}
           />
           {/* Tab strip from md up, a select on mobile. */}
           <div className="hidden md:block">
             <ScrollTabs
-              tabs={gallery.projects.map(({ tabLabel }) => ({ label: tabLabel }))}
+              tabs={gallery.projects.map(({ tabLabel, slug }) => ({
+                label: tabLabel,
+                href: `/projects/${slug}`,
+              }))}
               activeIndex={activeProject}
-              onChange={setActiveProject}
+              onChange={openProject}
             />
           </div>
           <Select
             className="md:hidden"
             compact
+            ariaLabel="Project"
             value={gallery.projects[activeProject].tabLabel}
             onChange={(label) =>
-              setActiveProject(gallery.projects.findIndex((p) => p.tabLabel === label))
+              openProject(gallery.projects.findIndex((p) => p.tabLabel === label))
             }
             options={gallery.projects.map(({ tabLabel }) => tabLabel)}
           />

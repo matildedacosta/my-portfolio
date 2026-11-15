@@ -18,6 +18,7 @@ export function NavPill({
   variant = 'default',
   size = 'default',
   onClick,
+  href,
   type = 'button',
   disabled = false,
 }: {
@@ -27,25 +28,33 @@ export function NavPill({
   className?: string;
   variant?: keyof typeof VARIANT_CLASSES;
   size?: keyof typeof SIZE_CLASSES;
-  onClick?: () => void;
+  onClick?: (e: React.MouseEvent) => void;
+  /** Renders a link instead of a button (e.g. to a room's URL). */
+  href?: string;
   type?: 'button' | 'submit';
   disabled?: boolean;
 }) {
+  const classes = `whitespace-nowrap rounded-none font-medium transition-opacity hover:opacity-70 disabled:cursor-not-allowed disabled:opacity-50 ${SIZE_CLASSES[size]} ${VARIANT_CLASSES[variant]} ${className}`;
+  const content = icon ? (
+    <span className="flex items-center justify-center gap-1.5">
+      {icon}
+      {label}
+    </span>
+  ) : (
+    label
+  );
+
+  if (href) {
+    return (
+      <a href={href} onClick={onClick} className={`inline-block text-center ${classes}`}>
+        {content}
+      </a>
+    );
+  }
+
   return (
-    <button
-      type={type}
-      onClick={onClick}
-      disabled={disabled}
-      className={`whitespace-nowrap rounded-none font-medium transition-opacity hover:opacity-70 disabled:cursor-not-allowed disabled:opacity-50 ${SIZE_CLASSES[size]} ${VARIANT_CLASSES[variant]} ${className}`}
-    >
-      {icon ? (
-        <span className="flex items-center justify-center gap-1.5">
-          {icon}
-          {label}
-        </span>
-      ) : (
-        label
-      )}
+    <button type={type} onClick={onClick} disabled={disabled} className={classes}>
+      {content}
     </button>
   );
 }

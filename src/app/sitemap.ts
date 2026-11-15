@@ -1,14 +1,8 @@
-import { MetadataRoute } from 'next';
+import type { MetadataRoute } from 'next';
+import { PAGES, SITE_URL } from '@/utils/data/pages';
 
+// Every room, project and service URL. No lastModified: a date that changes
+// on every deploy teaches Google to ignore it.
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://www.digitalcasa.pt';
-
-  return [
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 1,
-    },
-  ];
+  return PAGES.map(({ path }) => ({ url: path === '/' ? SITE_URL : `${SITE_URL}${path}` }));
 }

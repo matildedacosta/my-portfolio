@@ -2,8 +2,10 @@
 
 import { ChevronLeft, ChevronRight, type LucideIcon } from 'lucide-react';
 import { Fragment, useEffect, useRef, useState } from 'react';
+import { isPlainClick } from '@/components/home/navigation';
 
-export type TabItem = { label: string; icon?: LucideIcon };
+// With an href, the tab is a link (e.g. a project's URL) instead of a button.
+export type TabItem = { label: string; icon?: LucideIcon; href?: string };
 
 type ScrollTabsProps = {
   tabs: TabItem[];
@@ -17,7 +19,7 @@ type ScrollTabsProps = {
 // up when there's more to scroll to.
 export function ScrollTabs({ tabs, activeIndex, onChange }: ScrollTabsProps) {
   const trackRef = useRef<HTMLDivElement>(null);
-  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const tabRefs = useRef<(HTMLElement | null)[]>([]);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
 
@@ -71,29 +73,52 @@ export function ScrollTabs({ tabs, activeIndex, onChange }: ScrollTabsProps) {
         ref={trackRef}
         className="flex flex-nowrap items-stretch overflow-x-auto scroll-smooth rounded-[8px] bg-[#F4EFF1] md:rounded-[10px] lg:rounded-[12px]"
       >
-        {tabs.map(({ label, icon: Icon }, index) => (
-          <Fragment key={label}>
-            {index > 0 && (
-              <div className="w-px shrink-0 self-stretch bg-primary/10" aria-hidden="true" />
-            )}
-            <button
-              ref={(el) => {
-                tabRefs.current[index] = el;
-              }}
-              type="button"
-              onClick={() => onChange(index)}
-              aria-pressed={index === activeIndex}
-              className={`flex shrink-0 items-center gap-1 whitespace-nowrap px-2 py-1.5 text-xs font-medium transition-colors md:gap-1.5 md:px-2.5 md:py-1.5 md:text-sm lg:px-3 lg:py-2 ${
-                index === activeIndex
-                  ? 'bg-[#855866] text-[#FDFDFD] shadow-[1.5px_1px_0_0_#E1D2D6] md:shadow-[2px_1px_0_0_#E1D2D6] lg:shadow-[3px_1.5px_0_0_#E1D2D6]'
-                  : 'text-black/70 hover:opacity-70'
-              }`}
-            >
-              {Icon && <Icon size={13} className="shrink-0" />}
-              <span>{label}</span>
-            </button>
-          </Fragment>
-        ))}
+        {tabs.map(({ label, icon: Icon, href }, index) => {
+          const isActive = index === activeIndex;
+          const props = {
+            ref: (el: HTMLElement | null) => {
+              tabRefs.current[index] = el;
+            },
+            className: `flex shrink-0 items-center gap-1 whitespace-nowrap px-2 py-1.5 text-xs font-medium transition-colors md:gap-1.5 md:px-2.5 md:py-1.5 md:text-sm lg:px-3 lg:py-2 ${
+              isActive
+                ? 'bg-[#855866] text-[#FDFDFD] shadow-[1.5px_1px_0_0_#E1D2D6] md:shadow-[2px_1px_0_0_#E1D2D6] lg:shadow-[3px_1.5px_0_0_#E1D2D6]'
+                : 'text-black/70 hover:opacity-70'
+            }`,
+            children: (
+              <>
+                {Icon && <Icon size={13} className="shrink-0" />}
+                <span>{label}</span>
+              </>
+            ),
+          };
+
+          return (
+            <Fragment key={label}>
+              {index > 0 && (
+                <div className="w-px shrink-0 self-stretch bg-primary/10" aria-hidden="true" />
+              )}
+              {href ? (
+                <a
+                  href={href}
+                  aria-current={isActive ? 'page' : undefined}
+                  onClick={(e) => {
+                    if (!isPlainClick(e)) return;
+                    e.preventDefault();
+                    onChange(index);
+                  }}
+                  {...props}
+                />
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => onChange(index)}
+                  aria-pressed={isActive}
+                  {...props}
+                />
+              )}
+            </Fragment>
+          );
+        })}
       </div>
 
       {canScrollRight && (
