@@ -109,7 +109,7 @@ export function HeroCard() {
               // size. Recalibrated for the longer of the two lines below
               // ("Let's build a digital home", 27 characters) now that the
               // phrase breaks in two instead of being one long line.
-              fontSize: 'clamp(0.6rem, 4.2cqw, 2.5rem)',
+              fontSize: 'clamp(0.75rem, 4.2cqw, 2.5rem)',
             }}
           >
             <span className="whitespace-nowrap">Let&apos;s build a digital home</span>
@@ -117,8 +117,9 @@ export function HeroCard() {
             <span className="whitespace-nowrap">for your business</span>
           </h1>
 
-          <p className="text-[10px] font-medium text-[#855866]  lg:text-xs">
-           From Marketing Websites, to Web Apps, and More.
+          <p className="text-center text-xs font-medium text-[#855866]">
+            Websites, landing pages &amp; web apps by Matilde da Costa, freelance web developer
+            in Lisbon.
           </p>
         </div>
       </div>

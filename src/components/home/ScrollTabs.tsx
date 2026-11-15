@@ -71,7 +71,7 @@ export function ScrollTabs({ tabs, activeIndex, onChange }: ScrollTabsProps) {
 
       <div
         ref={trackRef}
-        className="flex flex-nowrap items-stretch overflow-x-auto scroll-smooth rounded-[8px] bg-[#F4EFF1] md:rounded-[10px] lg:rounded-[12px]"
+        className="scrollbar-hide flex flex-nowrap items-stretch overflow-x-auto scroll-smooth rounded-[8px] bg-[#F4EFF1] md:rounded-[10px] lg:rounded-[12px]"
       >
         {tabs.map(({ label, icon: Icon, href }, index) => {
           const isActive = index === activeIndex;

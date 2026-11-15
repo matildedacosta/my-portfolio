@@ -45,9 +45,6 @@ function Avatar({ name, photo }: { name: string; photo?: string }) {
 export function TestimonialsContent() {
   const [page, setPage] = useState(0);
 
-  const start = page * PAGE_SIZE;
-  const visible = references.slice(start, start + PAGE_SIZE);
-
   return (
     <div className="flex min-h-full flex-col justify-between gap-4">
       <div className="flex flex-col gap-4">
@@ -65,13 +62,16 @@ export function TestimonialsContent() {
         <div className="h-px bg-primary/10" aria-hidden="true" />
 
         <div className="flex flex-col gap-4">
-          {visible.map((reference) => (
+          {/* Every testimonial is in the page (so search engines read them all);
+              the ones on other pages are just hidden. */}
+          {references.map((reference, i) => (
             <div
               key={reference.name}
+              hidden={Math.floor(i / PAGE_SIZE) !== page}
               className="flex flex-col gap-1.5 rounded-[8px] bg-[#F4EFF1] py-2 px-3 md:rounded-[10px] lg:rounded-[12px]"
             >
               <p className="text-sm leading-relaxed text-black">&ldquo;{reference.text}&rdquo;</p>
-              <p className="flex flex-wrap items-center gap-1.5 text-[11px] text-black/70">
+              <p className="flex flex-wrap items-center gap-1.5 text-xs text-black/70">
                 <Avatar name={reference.name} photo={reference.photo} />
                 <a
                   href={reference.link}

@@ -54,7 +54,7 @@ export function AboutMeContent() {
       <p className="mb-4">
         Alongside this constant search for improvement, I have 3+ years of experience working as
         a Software Developer at various startup companies, and recently I started my journey as a
-        Freelance Frontend Developer.
+        Freelance Web Developer.
       </p>
 
       <p className="mb-4">

@@ -4,7 +4,7 @@ export function HomeHeader() {
       <span className="text-lg font-[family-name:var(--font-home-logo)] md:text-xl lg:text-2xl">
         digitalcasa
       </span>
-      <span className="font-sans text-[10px] italic md:text-xs">Freelance Product Developer</span>
+      <span className="font-sans text-xs italic">Freelance Web Developer</span>
     </header>
   );
 }

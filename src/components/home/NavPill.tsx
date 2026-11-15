@@ -6,9 +6,9 @@ const VARIANT_CLASSES = {
 const SIZE_CLASSES = {
   // The standard nav-link size: bigger, uppercase, wider tracking.
   default:
-    'px-2 py-1.5 text-[11px] uppercase tracking-wide shadow-[2px_1px_0_0_#E1D2D6] md:px-2.5 md:py-1.5 md:text-xs md:shadow-[3px_1.5px_0_0_#E1D2D6] lg:px-3 lg:py-2 lg:text-sm lg:shadow-[4px_2px_0_0_#E1D2D6]',
+    'px-2 py-1.5 text-xs uppercase tracking-wide shadow-[2px_1px_0_0_#E1D2D6] md:px-2.5 md:py-1.5 md:text-xs md:shadow-[3px_1.5px_0_0_#E1D2D6] lg:px-3 lg:py-2 lg:text-sm lg:shadow-[4px_2px_0_0_#E1D2D6]',
   // Smaller/tighter, normal case — used for the Skills tabs.
-  sm: 'px-1.5 py-1 text-[10px] tracking-normal shadow-[1.5px_1px_0_0_#E1D2D6] md:px-2 md:py-1 md:text-[11px] md:shadow-[2px_1px_0_0_#E1D2D6] lg:px-2.5 lg:py-1.5 lg:text-xs lg:shadow-[3px_1.5px_0_0_#E1D2D6]',
+  sm: 'px-1.5 py-1 text-xs tracking-normal shadow-[1.5px_1px_0_0_#E1D2D6] md:px-2 md:py-1 md:shadow-[2px_1px_0_0_#E1D2D6] lg:px-2.5 lg:py-1.5 lg:text-xs lg:shadow-[3px_1.5px_0_0_#E1D2D6]',
 };
 
 export function NavPill({

@@ -21,7 +21,7 @@ const SERVICE_OPTIONS = [
 ];
 
 const fieldClasses =
-  'w-full rounded-[8px] border border-[#F4EFF1] bg-[#FDFDFD]/75 px-3 py-2 text-sm text-black placeholder:text-black/40 focus:border-primary focus:outline-none transition-colors md:rounded-[10px] lg:rounded-[12px]';
+  'w-full rounded-[8px] border border-[#F4EFF1] bg-[#FDFDFD]/75 px-3 py-2 text-sm text-black placeholder:text-black/60 focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 transition-colors md:rounded-[10px] lg:rounded-[12px]';
 
 export function ContactFormContent() {
   const [formData, setFormData] = useState({

@@ -16,11 +16,11 @@ export function RoomHeader({ rootLabel, currentLabel, backLabel, onBack }: RoomH
         <button
           type="button"
           onClick={onBack}
-          className="text-black/50 transition-colors hover:text-black/70"
+          className="text-black/60 transition-colors hover:text-black/70"
         >
           {rootLabel}
         </button>
-        <ChevronRight size={14} className="shrink-0 text-black/50" aria-hidden="true" />
+        <ChevronRight size={14} className="shrink-0 text-black/60" aria-hidden="true" />
         <span className="text-[#855866]" aria-current="page">
           {currentLabel}
         </span>
