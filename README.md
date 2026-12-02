@@ -1,60 +1,85 @@
-# Matilde da Costa - Portfolio Website
+# digitalcasa — Studio Website
 
-A modern, responsive portfolio website showcasing my work as a freelance frontend developer. Built with Next.js 16, React 19, TypeScript, and Tailwind CSS 4.
+The website for **Digital Casa**, my freelance web studio. "Casa" means *home* in Portuguese, and the whole site is built around that idea: a digital home for your business, where whoever arrives understands straight away what you do and where to go next.
 
-**Note:** This is a private portfolio project and is not open source.
+I designed and built it end to end, from brand concept and copy to code and deployment.
 
-## 🚀 Live Site
+**Live site:** [www.digitalcasa.pt](https://www.digitalcasa.pt)
 
-Visit the live portfolio at: [www.digitalcasa.pt](https://www.digitalcasa.pt)
+<img width="1510" height="766" alt="Captura de ecrã 2026-11-15, às 18 12 44" src="https://github.com/user-attachments/assets/55017d82-5226-4bdf-95f2-d3785cfb6719" />
 
-## 🛠️ Tech Stack
+---
 
-- **Framework:** Next.js 16.0.7 (App Router)
-- **UI Library:** React 19.2.1
-- **Language:** TypeScript 5
-- **Styling:** Tailwind CSS 4
-- **Email Service:** Resend
-- **Deployment:** Vercel
-- **Icons:** Lucide React
+## Highlights
 
-## ✨ Features
+- **Concept-driven structure:** sections are presented as rooms of a house, and services as doors into each way of working together
+- **Custom design system** built on Tailwind CSS v4's `@theme` directive: brand colours, typography and reusable UI primitives
+- **Projects showcase** with category filtering and live demos
+- **Contact form** with a Next.js API route and email delivery through Resend
+- **SEO from day one:** metadata, Open Graph and Twitter cards, generated sitemap
+- **Performance:** optimised images (WebP/AVIF) with a fallback image component
+- Custom 404 and error boundary pages
+- Fully responsive
 
-- Responsive design optimized for all devices
-- Custom design system with brand colors
-- Contact form with email delivery via Resend
-- SEO optimized with Open Graph and Twitter Cards
-- Optimized images with WebP/AVIF support
-- Custom 404 and error pages
-- Projects showcase with live demos and category filtering
-- Services, skills, references, and about sections
+## Tech stack
 
-## 🎨 Design System
+| Area | Tools |
+|---|---|
+| Framework | Next.js 16 (App Router), React 19 |
+| Language | TypeScript 5 |
+| Styling | Tailwind CSS 4 |
+| Email | Resend |
+| Icons | Lucide React |
+| Hosting | Vercel |
 
-The site uses a custom color palette defined in `src/app/globals.css` via Tailwind CSS v4's `@theme` directive:
+## Design system
 
-- **Primary:** Burgundy/Wine `#8b3a52`
-- **Secondary:** Mauve `#b07a8a`
-- **Black:** Near-black `#161c1a`
-- **Off-white:** `#f8f8f8`
-- **Background:** Warm beige `#f4f1ed`
-- **Surface:** Soft beige `#ebe6df`
+Colours are defined as theme tokens in `src/app/globals.css`:
 
-Typography uses three font families:
-- **Cabinet Grotesk** — logo / brand mark
-- **Plus Jakarta Sans** — headings
-- **DM Sans** — body text
+| Token | Value |
+|---|---|
+| Primary (burgundy) | `#8b3a52` |
+| Secondary (mauve) | `#b07a8a` |
+| Black | `#161c1a` |
+| Off-white | `#f8f8f8` |
+| Background (warm beige) | `#f4f1ed` |
+| Surface (soft beige) | `#ebe6df` |
 
-## 📦 Installation
+Typography: **Cabinet Grotesk** (logo), **Plus Jakarta Sans** (headings) and **DM Sans** (body).
 
-1. Clone the repository
-2. Install dependencies:
+## Project structure
+
+```
+src/
+├── app/
+│   ├── api/contact/     # Contact form API route
+│   ├── layout.tsx       # Root layout and metadata
+│   ├── page.tsx         # Home page
+│   ├── sitemap.ts       # Sitemap generation
+│   ├── error.tsx        # Error boundary
+│   ├── not-found.tsx    # 404 page
+│   └── globals.css      # Tailwind theme and global styles
+├── components/
+│   ├── core/            # Reusable UI primitives
+│   ├── hero/            # Hero section and background animation
+│   ├── projects/        # Projects showcase with category filter
+│   ├── services/        # Services section
+│   ├── references/      # Testimonials carousel
+│   └── ...              # About, skills, contact, header, footer
+└── utils/
+    └── data/            # Static content (projects, references)
+```
+
+## Running locally
 
 ```bash
 npm install
+npm run dev
 ```
 
-3. Create a `.env.local` file with the following variables:
+Then open [http://localhost:3000](http://localhost:3000).
+
+The contact form needs a `.env.local` file:
 
 ```env
 RESEND_API_KEY=your_resend_api_key
@@ -64,79 +89,15 @@ NEXT_PUBLIC_GITHUB_URL=https://github.com/yourusername
 NEXT_PUBLIC_LINKEDIN_URL=https://linkedin.com/in/yourusername
 ```
 
-4. Run the development server:
+| Script | Description |
+|---|---|
+| `npm run dev` | Start the development server |
+| `npm run build` | Build for production |
+| `npm start` | Start the production server |
+| `npm run lint` | Run ESLint |
 
-```bash
-npm run dev
-```
+## License
 
-5. Open [http://localhost:3000](http://localhost:3000) in your browser
+© 2026 Matilde da Costa. All rights reserved.
 
-## 📧 Contact Form Setup
-
-The contact form uses [Resend](https://resend.com) for email delivery:
-
-1. Create a free Resend account
-2. Generate an API key
-3. Add the API key to `.env.local`
-4. Verify your email address in Resend dashboard (free tier can only send to verified emails)
-5. When ready for production, add and verify your domain in Resend
-
-## 🚀 Deployment
-
-The site is deployed on Vercel:
-
-1. Push your code to GitHub
-2. Connect your repository to Vercel
-3. Add environment variables in Vercel dashboard
-4. Deploy!
-
-### Environment Variables in Vercel
-
-Make sure to add all environment variables from `.env.local` to your Vercel project settings.
-
-## 📝 Project Structure
-
-```
-src/
-├── app/
-│   ├── api/contact/     # Contact form API route
-│   ├── favicon/         # Favicon assets (multiple sizes)
-│   ├── layout.tsx       # Root layout with metadata
-│   ├── page.tsx         # Home page
-│   ├── sitemap.ts       # Sitemap generation
-│   ├── error.tsx        # Error boundary
-│   ├── not-found.tsx    # 404 page
-│   └── globals.css      # Global styles with Tailwind theme
-├── components/
-│   ├── Image/           # ImageWithFallback component
-│   ├── about/           # About section
-│   ├── carousel/        # Carousel and ReferencesCarousel
-│   ├── contact/         # Contact form component
-│   ├── core/            # Reusable UI primitives (Select, etc.)
-│   ├── footer/          # Footer
-│   ├── header/          # Navigation header
-│   ├── hero/            # Hero section and background animation
-│   ├── projects/        # Projects showcase with category filter
-│   ├── references/      # Testimonials / references section
-│   ├── services/        # Services section
-│   ├── skills/          # Skills section
-│   └── text/            # TypewriterText and other text components
-└── utils/
-    └── data/            # Static data (projects.ts, references.ts)
-```
-
-## 🔧 Available Scripts
-
-- `npm run dev` - Start development server
-- `npm run build` - Build for production
-- `npm start` - Start production server
-- `npm run lint` - Run ESLint
-
-## 📄 License
-
-This is a private portfolio project. All rights reserved.
-
-## 📬 Contact
-
-For inquiries, please use the contact form on the website or reach out directly at matildecosta.freelancing@gmail.com
+This repository is shared publicly for portfolio purposes only. The code, design and content may not be copied, reused or distributed without permission.
