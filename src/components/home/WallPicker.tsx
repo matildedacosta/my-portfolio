@@ -22,7 +22,8 @@ type WallPickerProps = {
   // On touch screens, play the effect once before navigating.
   playOnTap?: boolean;
   mobileItemClassName: string;
-  desktopItemClassName: string;
+  // Leave out when something else takes the wall's place from md up.
+  desktopItemClassName?: string;
 };
 
 // The "wall" a room starts from (plaques in Services, frames in Projects):
@@ -155,12 +156,14 @@ export function WallPicker({
         </div>
       </div>
 
-      <div
-        className="hidden gap-6 py-2 md:grid"
-        style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }}
-      >
-        {items.map((item, index) => renderItem(item, index, `mx-auto ${desktopItemClassName}`))}
-      </div>
+      {desktopItemClassName && (
+        <div
+          className="hidden gap-6 py-2 md:grid"
+          style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }}
+        >
+          {items.map((item, index) => renderItem(item, index, `mx-auto ${desktopItemClassName}`))}
+        </div>
+      )}
     </>
   );
 }

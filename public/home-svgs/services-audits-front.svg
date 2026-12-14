@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 170" width="260" height="170">
+<g fill="none" stroke="#855866" stroke-linecap="round" stroke-linejoin="round">
+<rect x="10" y="10" width="240" height="150" fill="#F8F8F8" stroke-width="4"/>
+<rect x="20" y="20" width="220" height="130" stroke-width="1.5"/>
+<rect x="42.0" y="74" width="176" height="34" rx="2" stroke-width="2.5"/>
+<rect x="46.0" y="78" width="168" height="26" stroke-width="1"/>
+<path d="M92.0 122 L168.0 122" stroke-width="3"/>
+<path d="M98.0 122 Q130.0 148 162.0 122" stroke-width="3.5"/>
+<path d="M109.0 125 Q130.0 138 151.0 125" stroke-width="1.5"/>
+</g>
+<g fill="#855866"><circle cx="35.0" cy="91.0" r="2.5"/><circle cx="225.0" cy="91.0" r="2.5"/><circle cx="94.0" cy="121.5" r="2"/><circle cx="166.0" cy="121.5" r="2"/></g>
+<g fill="none" stroke="#855866" stroke-linecap="round" stroke-linejoin="round"><circle cx="127.0" cy="44" r="8" fill="#F8F8F8" stroke-width="2"/><path d="M133.0 50 L140.0 57" stroke-width="2.8"/><path d="M123.0 44 L126.0 47 L131.0 41" stroke-width="1.8"/></g>
+<path fill="#855866" transform="scale(0.05)" d="m1990 1930l-35 0 0-140 35 0 0-35 70 0 0 35 35 0 0 140-35 0 0-70-70 0 0 70zm0-139l0 34 70 0 0-34-70 0zm320 139l-70 0 0-35-35 0 0-140 35 0 0 140 70 0 0 35zm35-35l-35 0 0-140 35 0 0 140zm215 35l-105 0 0-175 105 0 0 35 35 0 0 105-35 0 0 35zm-70-140l0 105 69 0 0-105-69 0zm250 140l-35 0 0-175 35 0 0 175zm180 0l-35 0 0-140-35 0 0-35 105 0 0 35-35 0 0 140zm285-140l-105 0 0-35 105 0 0 35zm0 105l-35 0 0-35-70 0 0-35-35 0 0-35 35 0 0 35 70 0 0 35 35 0 0 35zm-35 35l-105 0 0-35 105 0 0 35z"/>
+</svg>

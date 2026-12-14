@@ -22,6 +22,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { Fragment, useState } from 'react';
+import { DrawerCabinet } from '@/components/home/DrawerCabinet';
 import { RoomHeader } from '@/components/home/RoomHeader';
 import { ScrollTabs } from '@/components/home/ScrollTabs';
 import { WallPicker } from '@/components/home/WallPicker';
@@ -196,11 +197,19 @@ const makePlaque = (slug: ServiceSlug, src: string, label: string, service: Serv
   href: `/services/${slug}`,
 });
 
+// Below md, the services are plaques in a swipeable carousel.
 const PLAQUES = [
   makePlaque('landing-pages', 'landing-pages-plaque-svg.svg', 'Landing Pages & Marketing Sites', SERVICES[0]),
   makePlaque('frontend', 'frontend-plaque-svg.svg', 'Frontend', FRONTEND_SERVICE),
   makePlaque('audits', 'audits-plaque-svg.svg', 'Audits', SERVICES[3]),
 ];
+
+// From md up, they're drawers in a cabinet — same order as the plaques.
+const DRAWERS = [
+  { front: 'services-landing-pages-front.svg', label: 'Landing Pages service' },
+  { front: 'services-frontend-front.svg', label: 'Frontend service' },
+  { front: 'services-audits-front.svg', label: 'Audits service' },
+].map((drawer, index) => ({ ...drawer, href: PLAQUES[index].href }));
 
 // The tab strip + tab content is hidden for now in favour of the plaques,
 // but kept around since it'll be reused later.
@@ -306,7 +315,7 @@ export function ServicesContent() {
 
   return (
     <div className="flex flex-col gap-2">
-      {/* Intro + divider only on the front desk (the plaques view) — each
+      {/* Intro + divider only on the front desk (the cabinet/plaques view) — each
           service page goes straight to its own copy. */}
       {!current && (
         <>
@@ -324,7 +333,7 @@ export function ServicesContent() {
             </p>
             <p className="hidden text-sm font-light text-black/70 md:block lg:text-base">
               I&apos;m enthusiastic about the possibility of us working together.{' '}
-              <span className="font-semibold">Knock on each door</span> to get a feel for which
+              <span className="font-semibold">Open each drawer</span> to get a feel for which
               kind of project best fits what you have in mind. If you can&apos;t find anything
               here resembling what you need, please don&apos;t feel discouraged.
               <span className="block font-semibold">
@@ -337,7 +346,7 @@ export function ServicesContent() {
         </>
       )}
 
-      {/* Plaques — pick one to see its copy, the breadcrumb/back link returns. */}
+      {/* Drawers or plaques — pick one to see its copy, the breadcrumb/back link returns. */}
       {current ? (
         <div className="flex flex-col gap-3">
           <RoomHeader
@@ -349,15 +358,21 @@ export function ServicesContent() {
           <ServiceRoom service={current.service} />
         </div>
       ) : (
-        <WallPicker
-          items={PLAQUES}
-          onSelect={openPlaque}
-          initialIndex={lastPlaque}
-          effect="plaque"
-          playOnTap
-          mobileItemClassName="max-w-[9rem]"
-          desktopItemClassName="max-w-[10rem]"
-        />
+        <>
+          <div className="hidden pt-5 md:block">
+            <DrawerCabinet drawers={DRAWERS} onSelect={openPlaque} />
+          </div>
+          <div className="md:hidden">
+            <WallPicker
+              items={PLAQUES}
+              onSelect={openPlaque}
+              initialIndex={lastPlaque}
+              effect="plaque"
+              playOnTap
+              mobileItemClassName="max-w-[9rem]"
+            />
+          </div>
+        </>
       )}
 
       {SHOW_TABS && (
