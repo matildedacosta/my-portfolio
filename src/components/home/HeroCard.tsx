@@ -23,7 +23,7 @@ const ROOMS: {
   label: string;
   title: string;
   Content: () => React.ReactNode;
-  fixedHeight?: boolean;
+  fixedHeight?: boolean | 'tall';
 }[] = [
   { slug: 'about', label: 'About', title: 'About', Content: AboutMeContent },
   { slug: 'projects', label: 'Projects', title: 'Projects', Content: ProjectsContent },
@@ -40,7 +40,7 @@ const ROOMS: {
     label: 'Testimonials',
     title: 'Testimonials',
     Content: TestimonialsContent,
-    fixedHeight: true,
+    fixedHeight: 'tall',
   },
   { slug: 'contact', label: "Let's work together", title: 'Contact', Content: ContactFormContent },
 ];

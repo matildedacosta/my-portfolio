@@ -15,15 +15,17 @@ interface ModalProps {
    * content — useful for content whose height changes as you interact with
    * it (pagination, tabs, an accordion) so the dialog doesn't grow/shrink
    * under you. `true` uses the standard 85vh; `'compact'` is for content
-   * that doesn't need a modal as big as the others.
+   * that doesn't need a modal as big as the others. `'tall'` still sizes to
+   * its content, but may use almost the whole screen before it scrolls.
    */
-  fixedHeight?: boolean | 'compact';
+  fixedHeight?: boolean | 'compact' | 'tall';
   children?: React.ReactNode;
 }
 
 const FIXED_HEIGHT_CLASSES = {
   compact: 'lg:h-[55vh]',
   full: 'lg:h-[85vh]',
+  tall: 'lg:h-auto lg:max-h-[calc(100dvh-2rem)]',
   auto: 'lg:h-auto lg:max-h-[85vh]',
 };
 
@@ -113,7 +115,7 @@ export function Modal({
         aria-labelledby={title ? titleId : undefined}
         tabIndex={-1}
         className={`modal-panel-in relative flex h-full w-full flex-col bg-off-white outline-none lg:w-auto lg:min-w-[32rem] lg:max-w-[54rem] lg:rounded-2xl xl:max-w-[68rem] ${
-          FIXED_HEIGHT_CLASSES[fixedHeight === 'compact' ? 'compact' : fixedHeight ? 'full' : 'auto']
+          FIXED_HEIGHT_CLASSES[fixedHeight === true ? 'full' : fixedHeight || 'auto']
         }`}
       >
         {/* Sticky header — title (with the "Room" label) and close button stay put while content scrolls */}
