@@ -7,7 +7,7 @@ import { NavPill } from '@/components/home/NavPill';
 const CONTACT_DETAILS = [
   { Icon: Mail, label: 'matildecosta.freelancing@gmail.com' },
   { Icon: MapPin, label: 'Lisbon, PT · Open to remote work' },
-  { Icon: Clock, label: 'Response within 48 hours' },
+  { Icon: Clock, label: 'Response within 24 hours' },
   { Icon: MessageSquare, label: 'Open to new projects' },
 ];
 
@@ -59,7 +59,7 @@ export function ContactFormContent() {
       if (response.ok) {
         setSubmitStatus({
           type: 'success',
-          message: "Thank you for reaching out! I'll get back to you within 48 hours.",
+          message: "Thank you for reaching out! I'll get back to you within 24 hours.",
         });
         setFormData({ name: '', email: '', service: '', message: '' });
       } else {
@@ -113,7 +113,7 @@ export function ContactFormContent() {
               onChange={handleChange}
               required
               className={fieldClasses}
-              placeholder="Jane Doe"
+              placeholder="Name"
             />
           </div>
 
@@ -129,7 +129,7 @@ export function ContactFormContent() {
               onChange={handleChange}
               required
               className={fieldClasses}
-              placeholder="jane@example.com"
+              placeholder="name@example.com"
             />
           </div>
         </div>

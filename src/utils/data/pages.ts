@@ -74,7 +74,7 @@ const ROOM_PAGES: Record<RoomSlug, { title: string; description: string }> = {
   contact: {
     title: 'Contact',
     description:
-      'Tell me about your project. Freelance web development by Matilde da Costa, based in Lisbon and open to remote work. Replies within 48 hours.',
+      'Tell me about your project. Freelance web development by Matilde da Costa, based in Lisbon and open to remote work. Replies within 24 hours.',
   },
 };
 
