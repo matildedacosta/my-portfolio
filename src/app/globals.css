@@ -279,6 +279,151 @@ h3 {
   }
 }
 
+/* Home — Services cabinet: three drawers, stacked on mobile and side by side
+   from md up. Each drawer is two images in the same 260 × 170 box, the shared
+   inside and its own front on top; only the front moves. Distances are
+   percentages of that box, so they scale with the drawer. The bottom margin
+   leaves room for an open drawer. */
+.cabinet {
+  width: 100%;
+  /* Sized from the screen's height so the whole cabinet shows without
+     scrolling: 322px is everything in the modal that isn't a drawer, and
+     0.51 turns the height left for three drawers into one drawer's width. */
+  max-width: clamp(180px, (100dvh - 322px) * 0.51 + 16px, 300px);
+  margin: 0 auto 16px;
+}
+
+@media (min-width: theme(--breakpoint-md)) {
+  .cabinet {
+    max-width: 836px;
+    margin-bottom: 64px;
+  }
+
+  .cabinet-body {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Heights below don't include the 4px outline. */
+.cabinet-top,
+.cabinet-plinth,
+.cabinet-feet > span {
+  box-sizing: content-box;
+  border: 4px solid #855866;
+}
+
+.cabinet-top {
+  height: 6px;
+  margin: 0 -14px;
+  border-radius: 3px;
+  background: var(--color-off-white);
+  box-shadow: 6px 4px 0 0 #e1d2d6;
+}
+
+.cabinet-body {
+  display: grid;
+  gap: 6px;
+  padding: 6px 4px;
+  border-inline: 4px solid #855866;
+  background: var(--color-off-white);
+  box-shadow: 6px 0 0 0 #e1d2d6;
+}
+
+.cabinet-plinth {
+  height: 10px;
+  margin: 0 -6px;
+  background: var(--color-off-white);
+}
+
+.cabinet-feet {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 14px;
+}
+
+.cabinet-feet > span {
+  width: 26px;
+  height: 10px;
+  border-top: 0;
+  border-radius: 0 0 6px 6px;
+}
+
+.drawer {
+  position: relative;
+  display: block;
+  aspect-ratio: 260 / 170;
+  outline-offset: 6px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.drawer img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.drawer-inside {
+  opacity: 0;
+  transition: opacity 250ms;
+}
+
+.drawer-front {
+  transition:
+    transform 450ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 250ms;
+}
+
+/* Hover and keyboard focus: the drawer eases out a little. */
+@media (hover: hover) {
+  .drawer:hover .drawer-inside {
+    opacity: 1;
+  }
+
+  .drawer:hover .drawer-front {
+    transform: translateY(2.35%);
+    filter: drop-shadow(6px 5px 0 #e1d2d6);
+  }
+}
+
+.drawer:focus-visible {
+  outline: 2px solid #855866;
+}
+
+.drawer:focus-visible .drawer-inside {
+  opacity: 1;
+}
+
+.drawer:focus-visible .drawer-front {
+  transform: translateY(2.35%);
+  filter: drop-shadow(6px 5px 0 #e1d2d6);
+}
+
+.drawer:active .drawer-front {
+  transform: translateY(4.7%);
+}
+
+/* Open (.is-open, set by DrawerCabinet): slides right out over the base. */
+.drawer.is-open {
+  z-index: 2;
+}
+
+.drawer.is-open .drawer-inside {
+  opacity: 1;
+}
+
+.drawer.is-open .drawer-front {
+  transform: translateY(39.4%) scale(1.06);
+  filter: drop-shadow(6px 5px 0 #e1d2d6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawer-inside,
+  .drawer-front {
+    transition: none;
+  }
+}
+
 /* Home — tagline marquee: the track holds several copies of the phrase
    back-to-back, and scrolling by exactly one copy's width (passed in via
    --marquee-shift, since it depends on how many copies are rendered) loops

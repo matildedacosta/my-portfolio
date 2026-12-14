@@ -22,9 +22,9 @@ import {
   Zap,
 } from 'lucide-react';
 import { Fragment, useState } from 'react';
+import { DrawerCabinet } from '@/components/home/DrawerCabinet';
 import { RoomHeader } from '@/components/home/RoomHeader';
 import { ScrollTabs } from '@/components/home/ScrollTabs';
-import { WallPicker } from '@/components/home/WallPicker';
 import { goTo, useRoomPath } from '@/components/home/navigation';
 import type { ServiceSlug } from '@/utils/data/pages';
 
@@ -186,23 +186,25 @@ const FRONTEND_SERVICE: Service = {
   pricingModel: 'Hourly or fixed price · depending on the scope and time frame.',
 };
 
-// Plaque links shown below the divider, each opening its service's room at
-// /services/<slug> (titles and descriptions for search live in pages.ts).
-const makePlaque = (slug: ServiceSlug, src: string, label: string, service: Service) => ({
+// The drawers in the cabinet below the divider, each opening its service's
+// room at /services/<slug> (titles and descriptions for search live in
+// pages.ts). `name` is what the breadcrumb shows.
+const makeDrawer = (slug: ServiceSlug, label: string, name: string, service: Service) => ({
   slug,
-  src,
+  front: `services-${slug}-front.svg`,
   label,
+  name,
   service,
   href: `/services/${slug}`,
 });
 
-const PLAQUES = [
-  makePlaque('landing-pages', 'landing-pages-plaque-svg.svg', 'Landing Pages & Marketing Sites', SERVICES[0]),
-  makePlaque('frontend', 'frontend-plaque-svg.svg', 'Frontend', FRONTEND_SERVICE),
-  makePlaque('audits', 'audits-plaque-svg.svg', 'Audits', SERVICES[3]),
+const DRAWERS = [
+  makeDrawer('landing-pages', 'Landing Pages service', 'Landing Pages & Marketing Sites', SERVICES[0]),
+  makeDrawer('frontend', 'Frontend service', 'Frontend', FRONTEND_SERVICE),
+  makeDrawer('audits', 'Audits service', 'Audits', SERVICES[3]),
 ];
 
-// The tab strip + tab content is hidden for now in favour of the plaques,
+// The tab strip + tab content is hidden for now in favour of the drawers,
 // but kept around since it'll be reused later.
 const SHOW_TABS = false;
 
@@ -238,7 +240,7 @@ function ServiceCopy({ service, minHeight }: { service: Service; minHeight?: boo
   );
 }
 
-// Layout for a service inside a plaque's room: headline on top, copy on the
+// Layout for a service inside a drawer's room: headline on top, copy on the
 // left and the pills wrapping on the right (stacked on mobile), pricing below.
 function ServiceRoom({ service }: { service: Service }) {
   return (
@@ -292,21 +294,13 @@ export function ServicesContent() {
   const [activeIndex, setActiveIndex] = useState(0);
   const active = SERVICES[activeIndex];
 
-  // The front desk is /services; each plaque is /services/<slug>.
+  // The front desk is /services; each drawer is /services/<slug>.
   const { sub } = useRoomPath();
-  const selectedPlaque = PLAQUES.findIndex(({ slug }) => slug === sub);
-  const current = selectedPlaque === -1 ? null : PLAQUES[selectedPlaque];
-  // Remembered so the mobile carousel reopens on the plaque just visited.
-  const [lastPlaque, setLastPlaque] = useState(Math.max(selectedPlaque, 0));
-
-  const openPlaque = (index: number) => {
-    setLastPlaque(index);
-    goTo(PLAQUES[index].href);
-  };
+  const current = DRAWERS.find(({ slug }) => slug === sub);
 
   return (
     <div className="flex flex-col gap-2">
-      {/* Intro + divider only on the front desk (the plaques view) — each
+      {/* Intro + divider only on the front desk (the cabinet view) — each
           service page goes straight to its own copy. */}
       {!current && (
         <>
@@ -316,7 +310,7 @@ export function ServicesContent() {
             </h3>
             <p className="text-sm font-light text-black/70 md:hidden">
               I&apos;d love for us to work together!{' '}
-              <span className="font-semibold">Knock on each door</span> to find the right fit.
+              <span className="font-semibold">Open each drawer</span> to find the right fit.
               Can&apos;t find what you need?
               <span className="block font-semibold">
                 Reach out and let&apos;s see what we can do!
@@ -324,7 +318,7 @@ export function ServicesContent() {
             </p>
             <p className="hidden text-sm font-light text-black/70 md:block lg:text-base">
               I&apos;m enthusiastic about the possibility of us working together.{' '}
-              <span className="font-semibold">Knock on each door</span> to get a feel for which
+              <span className="font-semibold">Open each drawer</span> to get a feel for which
               kind of project best fits what you have in mind. If you can&apos;t find anything
               here resembling what you need, please don&apos;t feel discouraged.
               <span className="block font-semibold">
@@ -337,27 +331,21 @@ export function ServicesContent() {
         </>
       )}
 
-      {/* Plaques — pick one to see its copy, the breadcrumb/back link returns. */}
+      {/* Drawers — pick one to see its copy, the breadcrumb/back link returns. */}
       {current ? (
         <div className="flex flex-col gap-3">
           <RoomHeader
             rootLabel="Office"
-            currentLabel={current.label}
+            currentLabel={current.name}
             backLabel="Back to the front desk"
             onBack={() => goTo('/services')}
           />
           <ServiceRoom service={current.service} />
         </div>
       ) : (
-        <WallPicker
-          items={PLAQUES}
-          onSelect={openPlaque}
-          initialIndex={lastPlaque}
-          effect="plaque"
-          playOnTap
-          mobileItemClassName="max-w-[9rem]"
-          desktopItemClassName="max-w-[10rem]"
-        />
+        <div className="pt-3 md:pt-5">
+          <DrawerCabinet drawers={DRAWERS} onSelect={(index) => goTo(DRAWERS[index].href)} />
+        </div>
       )}
 
       {SHOW_TABS && (

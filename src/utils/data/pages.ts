@@ -21,7 +21,7 @@ export const ROOM_SLUGS = [
 
 export type RoomSlug = (typeof ROOM_SLUGS)[number];
 
-// The plaques in the Services room: /services/<slug>.
+// The drawers in the Services room: /services/<slug>.
 export const SERVICE_PAGES = [
   {
     slug: 'landing-pages',
