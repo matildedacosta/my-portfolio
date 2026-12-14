@@ -286,13 +286,17 @@ h3 {
    leaves room for an open drawer. */
 .cabinet {
   width: 100%;
-  max-width: 300px;
-  margin: 0 auto 64px;
+  /* Sized from the screen's height so the whole cabinet shows without
+     scrolling: 322px is everything in the modal that isn't a drawer, and
+     0.51 turns the height left for three drawers into one drawer's width. */
+  max-width: clamp(180px, (100dvh - 322px) * 0.51 + 16px, 300px);
+  margin: 0 auto 16px;
 }
 
 @media (min-width: theme(--breakpoint-md)) {
   .cabinet {
     max-width: 836px;
+    margin-bottom: 64px;
   }
 
   .cabinet-body {

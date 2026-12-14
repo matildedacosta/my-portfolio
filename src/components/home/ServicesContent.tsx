@@ -343,7 +343,7 @@ export function ServicesContent() {
           <ServiceRoom service={current.service} />
         </div>
       ) : (
-        <div className="pt-5">
+        <div className="pt-3 md:pt-5">
           <DrawerCabinet drawers={DRAWERS} onSelect={(index) => goTo(DRAWERS[index].href)} />
         </div>
       )}
