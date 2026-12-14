@@ -14,9 +14,10 @@ type DrawerCabinetProps = {
   onSelect: (index: number) => void;
 };
 
-// The cabinet in the Services room: three drawers side by side, each a link.
-// Clicking one slides it open, then goes to its page. Each drawer is two
-// images stacked in the same box: the shared inside, and its own front.
+// The cabinet in the Services room: three drawers, side by side (stacked on
+// mobile), each a link. Clicking one slides it open, then goes to its page.
+// Each drawer is two images stacked in the same box: the shared inside, and
+// its own front.
 export function DrawerCabinet({ drawers, onSelect }: DrawerCabinetProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const fallback = useRef<ReturnType<typeof setTimeout>>(undefined);

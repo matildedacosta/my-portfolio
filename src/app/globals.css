@@ -279,14 +279,25 @@ h3 {
   }
 }
 
-/* Home — Services cabinet: three drawers side by side. Each drawer is two
-   images in the same 260 × 170 box, the shared inside and its own front on
-   top; only the front moves. Distances are percentages of that box, so they
-   scale with the drawer. The bottom margin leaves room for an open drawer. */
+/* Home — Services cabinet: three drawers, stacked on mobile and side by side
+   from md up. Each drawer is two images in the same 260 × 170 box, the shared
+   inside and its own front on top; only the front moves. Distances are
+   percentages of that box, so they scale with the drawer. The bottom margin
+   leaves room for an open drawer. */
 .cabinet {
   width: 100%;
-  max-width: 836px;
+  max-width: 300px;
   margin: 0 auto 64px;
+}
+
+@media (min-width: theme(--breakpoint-md)) {
+  .cabinet {
+    max-width: 836px;
+  }
+
+  .cabinet-body {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 /* Heights below don't include the 4px outline. */
@@ -307,7 +318,6 @@ h3 {
 
 .cabinet-body {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 6px;
   padding: 6px 4px;
   border-inline: 4px solid #855866;
