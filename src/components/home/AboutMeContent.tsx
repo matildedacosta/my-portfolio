@@ -1,25 +1,8 @@
-import { ImageWithFallback } from '@/components/Image/ImageWithFallback';
-
 export function AboutMeContent() {
   return (
-    // Plain block layout (not flex) so the image can be floated at lg — floats
-    // are ignored on flex children.
-    <div className="text-sm leading-relaxed text-black md:text-base">
-      <div className="mb-4 w-full max-w-[12rem] md:float-left md:mb-2 md:mr-6 md:w-48 md:max-w-none">
-        <ImageWithFallback
-          src="/matilde-da-costa.jpg"
-          alt="Matilde da Costa"
-          width={917}
-          height={837}
-          // Shown at up to 12rem wide (w-48 from md up).
-          sizes="12rem"
-          // Above the fold whenever /about is opened, so load it straight away.
-          preload
-          className="h-auto w-full rounded-[8px] md:rounded-[10px] lg:rounded-[12px]"
-        />
-      </div>
-
-      <p className="mb-4">Alô! My name is Matilde da Costa.</p>
+    // Capped at a comfortable line length now that no photo sits beside the text.
+    <div className="mx-auto max-w-[68ch] text-sm leading-relaxed text-black md:text-base">
+      <p className="mb-4">Alô! I&apos;m a freelance developer from Lisbon, Portugal.</p>
 
       <p className="mb-4">
         <span className="font-semibold">

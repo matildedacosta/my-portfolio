@@ -27,7 +27,6 @@ const STRUCTURED_DATA = {
       name: 'Matilde da Costa',
       jobTitle: 'Freelance Web Developer',
       url: `${SITE_URL}/about`,
-      image: `${SITE_URL}/matilde-da-costa.jpg`,
       address: { '@type': 'PostalAddress', addressLocality: 'Lisbon', addressCountry: 'PT' },
       sameAs: SOCIAL_PROFILES,
     },
@@ -39,7 +38,7 @@ const STRUCTURED_DATA = {
       image: `${SITE_URL}/og-image.jpg`,
       logo: `${SITE_URL}/icon-512.png`,
       description:
-        'Freelance web development studio by Matilde da Costa: marketing websites, portfolios, blogs, landing pages and web apps, from start to launch.',
+        'Freelance web development studio in Lisbon: marketing websites, portfolios, blogs, landing pages and web apps, from start to launch.',
       email: 'matildecosta.freelancing@gmail.com',
       address: { '@type': 'PostalAddress', addressLocality: 'Lisbon', addressCountry: 'PT' },
       areaServed: 'Worldwide',

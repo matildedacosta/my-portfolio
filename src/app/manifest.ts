@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: 'Digital Casa',
     short_name: 'Digital Casa',
     description:
-      'Marketing websites, portfolios and landing pages by Matilde da Costa, freelance web developer in Lisbon.',
+      'Marketing websites, portfolios and landing pages by Digital Casa, freelance web development in Lisbon.',
     start_url: '/',
     display: 'browser',
     background_color: '#FDFDFD',
