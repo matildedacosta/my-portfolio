@@ -5,6 +5,7 @@ import { useEffect } from 'react';
 import { Modal } from '@/components/core/Modal';
 import { AboutMeContent } from '@/components/home/AboutMeContent';
 import { ContactFormContent } from '@/components/home/ContactFormContent';
+import { HowItWorksContent } from '@/components/home/HowItWorksContent';
 import { NavPill } from '@/components/home/NavPill';
 import { ProjectsContent } from '@/components/home/ProjectsContent';
 import { ServicesContent } from '@/components/home/ServicesContent';
@@ -29,9 +30,16 @@ const ROOMS: {
   { slug: 'projects', label: 'Projects', title: 'Projects', Content: ProjectsContent },
   { slug: 'services', label: 'Services', title: 'Services', Content: ServicesContent },
   {
+    slug: 'how-it-works',
+    label: 'How it works',
+    title: 'How it works',
+    Content: HowItWorksContent,
+    fixedHeight: 'tall',
+  },
+  {
     slug: 'skills',
-    label: 'Skills & Technologies',
-    title: 'Skills & Technologies',
+    label: 'Skills & Tools',
+    title: 'Skills & Tools',
     Content: SkillsContent,
     fixedHeight: true,
   },
@@ -42,7 +50,7 @@ const ROOMS: {
     Content: TestimonialsContent,
     fixedHeight: 'tall',
   },
-  { slug: 'contact', label: "Let's work together", title: 'Contact', Content: ContactFormContent },
+  { slug: 'contact', label: 'Contact', title: 'Contact', Content: ContactFormContent },
 ];
 
 // The server sets the right title when a URL is loaded; moving between rooms

@@ -14,6 +14,7 @@ export const ROOM_SLUGS = [
   'about',
   'projects',
   'services',
+  'how-it-works',
   'skills',
   'testimonials',
   'contact',
@@ -62,7 +63,7 @@ const ROOM_PAGES: Record<RoomSlug, { title: string; description: string }> = {
       'Landing pages and marketing sites, frontend development, and frontend audits with an action plan. Fixed price or hourly, scoped together.',
   },
   skills: {
-    title: 'Skills & Technologies',
+    title: 'Skills & Tools',
     description:
       'React, Next.js, TypeScript, Framer, Figma, Tailwind CSS, Sanity, Jest, Playwright, SEO and analytics: the tools Matilde da Costa works with.',
   },
@@ -70,6 +71,11 @@ const ROOM_PAGES: Record<RoomSlug, { title: string; description: string }> = {
     title: 'Testimonials',
     description:
       'What clients and teammates at Cashflowy, Rauva, Procimo, Daimler Truck and Sky Portugal say about working with Matilde da Costa.',
+  },
+  'how-it-works': {
+    title: 'How it works',
+    description:
+      'From the first call to the keys: discovery, a clear proposal, the build with regular check-ins, and full delivery with documentation. For one project or ongoing work.',
   },
   contact: {
     title: 'Contact',
