@@ -1,4 +1,4 @@
-import { Rubik_Doodle_Shadow, Rubik_Glitch } from 'next/font/google';
+import { Fredericka_the_Great, Rubik_Doodle_Shadow, Rubik_Glitch } from 'next/font/google';
 
 // "digitalcasa" stays on Rubik Doodle Shadow — that's a staple, not part of
 // this font experiment.
@@ -18,9 +18,19 @@ const rubikGlitch = Rubik_Glitch({
   variable: '--font-home-heading',
 });
 
+// Hand-drawn titles in the How it works room.
+const frederickaTheGreat = Fredericka_the_Great({
+  weight: '400',
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-home-display',
+});
+
 export default function HomeLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className={`digitalcasa-cursor ${rubikDoodleShadow.variable} ${rubikGlitch.variable}`}>
+    <div
+      className={`digitalcasa-cursor ${rubikDoodleShadow.variable} ${rubikGlitch.variable} ${frederickaTheGreat.variable}`}
+    >
       {children}
     </div>
   );
