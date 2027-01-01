@@ -13,8 +13,6 @@ export interface ProjectImage {
   // A screen recording instead of a screenshot; shown with player controls.
   video?: {
     poster?: string;
-    // Zooms in slightly from the bottom to hide a browser bar recorded at the top.
-    hideBrowserBar?: boolean;
   };
 }
 
@@ -123,27 +121,6 @@ export const PROJECT_GALLERIES: ProjectGallery[] = [
     frame: 'personal-brands-frame-svg.svg',
     projects: [
       {
-        tabLabel: 'Amar Assim',
-        slug: 'amar-assim',
-        company: 'Amar Assim',
-        title: 'Artist Press & Music Site',
-        description:
-          'Designed and developed a promotional site for a music artist, handling the full process from visual design to deployment. Built with Next.js and pure CSS, with a focus on atmosphere and brand identity.',
-        images: [
-          {
-            src: '/projects/amar-assim/amar-assim-home.jpg',
-            alt: 'Amar Assim home page: cover photo, song title and links to the song, credits and images',
-          },
-          {
-            src: '/projects/amar-assim/amar-assim-song.jpg',
-            alt: 'Amar Assim "A canção" modal with an audio player and the lyrics',
-          },
-        ],
-        tech: ['Next.js', 'CSS', 'Design', 'Vercel', 'Responsive'],
-        url: 'https://matilde-amar-assim.vercel.app',
-        status: 'live',
-      },
-      {
         tabLabel: 'Matilde na Lua',
         slug: 'matilde-na-lua',
         company: 'Matilde na Lua',
@@ -152,14 +129,13 @@ export const PROJECT_GALLERIES: ProjectGallery[] = [
         images: [
           {
             src: '/projects/matilde-na-lua/matilde-na-lua-home.jpg',
-            alt: 'Matilde na Lua home page with a full-screen portrait and the logo',
+            alt: 'Matilde na Lua home page with a full-screen photo of the singer in a pine forest and the logo',
           },
           {
             src: '/projects/matilde-na-lua/matilde-na-lua-tour.mp4',
             alt: 'Screen recording scrolling through the Matilde na Lua website',
             video: {
               poster: '/projects/matilde-na-lua/matilde-na-lua-home.jpg',
-              hideBrowserBar: true,
             },
           },
         ],
@@ -179,9 +155,35 @@ export const PROJECT_GALLERIES: ProjectGallery[] = [
             src: '/projects/lsquare/lsquare-home.jpg',
             alt: 'LSquare home page: Music with intention. Songwriting, production and scoring for artists and filmmakers.',
           },
+          {
+            src: '/projects/lsquare/lsquare-tour.mp4',
+            alt: 'Screen recording scrolling through the LSquare website',
+            video: { poster: '/projects/lsquare/lsquare-home.jpg' },
+          },
         ],
         tech: ['Next.js', 'Design', 'Responsive'],
         status: 'coming-soon',
+      },
+      {
+        tabLabel: 'Amar Assim',
+        slug: 'amar-assim',
+        company: 'Amar Assim',
+        title: 'Artist Press & Music Site',
+        description:
+          'Designed and developed a promotional site for a music artist, handling the full process from visual design to deployment. Built with Next.js and pure CSS, with a focus on atmosphere and brand identity.',
+        images: [
+          {
+            src: '/projects/amar-assim/amar-assim-home.jpg',
+            alt: 'Amar Assim home page: cover photo, song title and links to the song, credits and images',
+          },
+          {
+            src: '/projects/amar-assim/amar-assim-song.jpg',
+            alt: 'Amar Assim "A canção" modal with an audio player and the lyrics',
+          },
+        ],
+        tech: ['Next.js', 'CSS', 'Design', 'Vercel', 'Responsive'],
+        url: 'https://matilde-amar-assim.vercel.app',
+        status: 'live',
       },
       {
         tabLabel: 'RGBored',

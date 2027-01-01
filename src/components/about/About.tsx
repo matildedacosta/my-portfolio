@@ -11,7 +11,6 @@ import {
   Radio,
   Search,
 } from 'lucide-react';
-import { ImageWithFallback } from '../Image/ImageWithFallback';
 
 export function About() {
   return (
@@ -21,7 +20,7 @@ export function About() {
           <h2 className="text-black mb-2 text-lg md:text-xl lg:text-2xl font-semibold">About Me</h2>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-16 items-center">
+        <div className="mx-auto max-w-3xl">
           <div className="space-y-6">
             <div className="space-y-4">
               <p className="text-black text-sm md:text-md lg:text-lg">
@@ -85,19 +84,6 @@ export function About() {
                   </div>
                 </div>
               </div>
-            </div>
-          </div>
-
-          <div className="relative h-full w-full">
-            <div className="absolute inset-0 bg-primary rounded-3xl transform rotate-3"></div>
-            <div className="relative h-full w-full aspect-square rounded-3xl overflow-hidden bg-surface">
-              <ImageWithFallback
-                src="/matilde-da-costa.jpg"
-                alt="portrait-image"
-                width={917}
-                height={837}
-                className="w-full h-full object-cover"
-              />
             </div>
           </div>
         </div>

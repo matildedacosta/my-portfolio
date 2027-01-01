@@ -44,8 +44,9 @@ function PrivateNote({ children }: { children: React.ReactNode }) {
 }
 
 // A project's photos: swipeable (scroll-snap), with arrows over the image and
-// dots below when there's more than one. Screenshots are cropped from the
-// top so the page's header and hero always show.
+// dots below when there's more than one. The frame is 2:1, the shape of the
+// screen recordings, so they show in full; taller screenshots are cropped
+// from the top so the page's header and hero always show.
 function ProjectPhotos({ images }: { images: ProjectImage[] }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
@@ -67,7 +68,7 @@ function ProjectPhotos({ images }: { images: ProjectImage[] }) {
         <div
           ref={trackRef}
           onScroll={onScroll}
-          className="scrollbar-hide flex aspect-video w-full snap-x snap-mandatory overflow-x-auto rounded-[8px] border border-primary/10 md:rounded-[10px]"
+          className="scrollbar-hide flex aspect-[2/1] w-full snap-x snap-mandatory overflow-x-auto rounded-[8px] border border-primary/10 md:rounded-[10px]"
         >
           {images.map((image) =>
             image.video ? (
@@ -80,9 +81,7 @@ function ProjectPhotos({ images }: { images: ProjectImage[] }) {
                   muted
                   playsInline
                   preload="none"
-                  className={`h-full w-full object-cover object-top ${
-                    image.video.hideBrowserBar ? 'origin-bottom scale-[1.07]' : ''
-                  }`}
+                  className="h-full w-full object-cover object-top"
                 />
               </div>
             ) : (

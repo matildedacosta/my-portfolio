@@ -8,7 +8,7 @@ import { PROJECT_GALLERIES } from './home-projects';
 
 export const SITE_URL = 'https://www.digitalcasa.pt';
 export const SITE_NAME = 'Digital Casa';
-export const HOME_TITLE = 'Digital Casa · Websites, Portfolios & Landing Pages by Matilde da Costa';
+export const HOME_TITLE = 'Digital Casa · Websites, Portfolios & Landing Pages';
 
 export const ROOM_SLUGS = [
   'about',
@@ -48,14 +48,14 @@ export type ServiceSlug = (typeof SERVICE_PAGES)[number]['slug'];
 
 const ROOM_PAGES: Record<RoomSlug, { title: string; description: string }> = {
   about: {
-    title: 'About Matilde da Costa',
+    title: 'About',
     description:
-      'Matilde da Costa is a freelance web developer in Lisbon. After 3+ years building web apps at startups, she now builds digital homes for businesses and creatives.',
+      'Digital Casa is run by a freelance web developer in Lisbon. After 3+ years building web apps at startups, I now build digital homes for businesses and creatives.',
   },
   projects: {
     title: 'Projects',
     description:
-      'Marketing websites, blogs, artist sites, landing pages and web apps built by Matilde da Costa, for teams like Cashflowy, Rauva and Procimo.',
+      'Marketing websites, blogs, artist sites, landing pages and web apps built by Digital Casa, for teams like Cashflowy, Rauva and Procimo.',
   },
   services: {
     title: 'Services',
@@ -65,12 +65,12 @@ const ROOM_PAGES: Record<RoomSlug, { title: string; description: string }> = {
   skills: {
     title: 'Skills & Tools',
     description:
-      'React, Next.js, TypeScript, Framer, Figma, Tailwind CSS, Sanity, Jest, Playwright, SEO and analytics: the tools Matilde da Costa works with.',
+      'React, Next.js, TypeScript, Framer, Figma, Tailwind CSS, Sanity, Jest, Playwright, SEO and analytics: the tools behind every Digital Casa project.',
   },
   testimonials: {
     title: 'Testimonials',
     description:
-      'What clients and teammates at Cashflowy, Rauva, Procimo, Daimler Truck and Sky Portugal say about working with Matilde da Costa.',
+      'What clients and teammates at Cashflowy, Rauva, Procimo, Daimler Truck and Sky Portugal say about working together.',
   },
   'how-it-works': {
     title: 'How it works',
@@ -80,7 +80,7 @@ const ROOM_PAGES: Record<RoomSlug, { title: string; description: string }> = {
   contact: {
     title: 'Contact',
     description:
-      'Tell me about your project. Freelance web development by Matilde da Costa, based in Lisbon and open to remote work. Replies within 24 hours.',
+      'Tell me about your project. Freelance web development by Digital Casa, based in Lisbon and open to remote work. Replies within 24 hours.',
   },
 };
 

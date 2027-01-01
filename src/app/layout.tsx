@@ -23,7 +23,7 @@ const DESCRIPTION =
   "Freelance web developer in Lisbon building marketing websites, portfolios, blogs and landing pages with intention, from start to launch. Let's build your digital home.";
 const PREVIEW_TITLE = 'Digital Casa · Your digital home, built with intention';
 const PREVIEW_DESCRIPTION =
-  'Marketing websites, portfolios and landing pages, designed around what you want them to do. Freelance web development by Matilde da Costa, based in Lisbon.';
+  'Marketing websites, portfolios and landing pages, designed around what you want them to do. Freelance web development by Digital Casa, based in Lisbon.';
 
 export const metadata: Metadata = {
   title: HOME_TITLE,
@@ -50,6 +50,8 @@ export const metadata: Metadata = {
     'web designer Lisbon',
     'web designer Portugal',
   ],
+  // The name stays in hidden metadata only (here and in the structured data),
+  // so searching for it still finds the site without it showing on the page.
   authors: [{ name: 'Matilde da Costa' }],
   creator: 'Matilde da Costa',
   openGraph: {

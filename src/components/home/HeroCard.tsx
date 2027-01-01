@@ -126,8 +126,7 @@ export function HeroCard() {
           </h1>
 
           <p className="text-center text-xs font-medium text-[#855866]">
-            Websites, landing pages &amp; web apps by Matilde da Costa, freelance web developer
-            in Lisbon.
+            Websites, landing pages &amp; web apps by a freelance web developer in Lisbon.
           </p>
         </div>
       </div>
